@@ -31,13 +31,14 @@ Use this short approval brief:
 
 - Save the exact analysis or plotted rows and link them with the methodology. Show units, denominator, time period, price basis or index baseline when relevant, and source notes.
 - Reuse the repository's plotting or reporting tools and shared style. For charts, use readable labels and accessible contrast; pair colour with line style, shapes, or direct labels. Do not connect incompatible series or silently mix actuals and forecasts. Include alt text and an accessible data table or CSV.
-- Apply the [data visualization style guide](DATA_VISUALIZATION_STYLE.md) to every final chart in a GitHub report or on a dark-themed site. Load the shared preset when using Matplotlib. Match the guide’s font, colours, chart layout, and export settings in other renderers.
+- Apply the Velocity-based [data visualization style guide](DATA_VISUALIZATION_STYLE.md) to every final chart in a report. Load the [Velocity preset](styles/velocity.mplstyle) when using Matplotlib. Match the guide’s type, colours, chart layout, and export settings in other renderers.
 - Keep the analytical data separate from styling. Use the repository's documented build and existing tests. Where applicable, verify that coverage, labels, source fields, and values agree across outputs, then inspect the rendered result at its intended reading size.
 
 ### GitHub README report
 
 When publishing a data analysis on GitHub, use the adopting repository's root `README.md` as the complete report. State the research questions and the answers the evidence supports. Organize the results around those questions and identify any part the available data leaves unresolved.
 
+- Follow the shared [report and table design guidance](DATA_VISUALIZATION_STYLE.md#reports-and-tables) for headings, captions, and tables. Use native Markdown for the report and apply the Velocity fonts and palette to chart exports.
 - Include every final visualization and results table in the README body where it supports a finding. Use a readable static view for an interactive figure and link to its interactive version. Link to notebooks, code, and supporting material for reproduction and additional detail.
 - Give each figure or table an informative title or caption and explain the pattern, comparison, or uncertainty it shows. Provide meaningful alt text for figures and link the exact plotted or tabulated data and its source. State units, coverage, comparison period, and any scale or baseline the reader needs to interpret the result.
 - Write at an academic standard. Identify the dataset, publisher, release, and series, and explain how the sample or coverage, definitions, denominators, transformations, and calculations affect interpretation. Report uncertainty, limitations, and alternative explanations where the design supports them. Distinguish descriptive comparisons and associations from causal estimates.
@@ -256,4 +257,4 @@ SOFTWARE.
 
 ## Adopt this guide in another repository
 
-Copy this guide together with `DATA_VISUALIZATION_STYLE.md`, `styles/github-dark.mplstyle`, `TOOL_SELECTION.md`, `tools/registry.yml`, and `benchmarks/README.md`, preserving their relative paths. Link the guide and tool-selection workflow from the destination repository’s root `AGENTS.md`. Keep these details local instead of changing the guide: the source snapshot and evidence paths, approved scopes and definitions, build and test commands, preferred rendering tools, output locations, and review requirements. Reuse the destination repository's existing checks before adding new ones.
+Copy this guide together with `DATA_VISUALIZATION_STYLE.md`, `styles/velocity.mplstyle`, `TOOL_SELECTION.md`, `tools/registry.yml`, and `benchmarks/README.md`, preserving their relative paths. Link the guide and tool-selection workflow from the destination repository’s root `AGENTS.md`. Keep these details local instead of changing the guide: the source snapshot and evidence paths, approved scopes and definitions, build and test commands, preferred rendering tools, output locations, and review requirements. Reuse the destination repository's existing checks before adding new ones.
