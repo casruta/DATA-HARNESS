@@ -1,0 +1,21 @@
+# Reader comprehension review
+
+## Questions for the reader
+
+Give the reader only these questions and the published item under review. Ask the reader to identify missing information instead of guessing.
+
+1. In your own words, what does the figure or table tell you?
+2. Who or what does it cover, where and during which years?
+3. What do the numbers measure? What units, population or price adjustments apply?
+4. What is the comparison point? What would a zero, a negative value or a gap mean if shown?
+5. Pick one plotted point or table entry. Explain its value and comparison in a complete sentence.
+6. What conclusion would go beyond the evidence? Which words, if any, were unclear?
+
+## Evidence for the verifier
+
+Record the candidate version, reader and verifier roles, review mode, format and display size. Keep the answer key separate until the reader has responded. Use one row per item and attempt.
+
+| Item and version | Reader’s interpretation and example | Source row, calculation and expected meaning | Disagreement and correction | Retest result and decision |
+| --- | --- | --- | --- | --- |
+
+Record the reader’s summary of the full report, its limits and any unresolved issues. Link the completed record from the project’s release review.

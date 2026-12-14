@@ -1,6 +1,6 @@
 # Independent publication review
 
-Give the reviewer the question, source records, exact plotted rows and proposed publication without a preferred conclusion. Review the standalone release first. Where independent reviewers are unavailable, record the self-review limitation and use a separate calculation path. Repeat the review after material changes.
+Follow the [agent workflow](AGENT_WORKFLOW.md). Give the analyst the research question, source records, plotted rows and proposed publication. Give the general reader the standalone item first. Record the [reader’s interpretation](templates/comprehension-review.md) before revealing the expected answer. Repeat the affected checks after material changes.
 
 | Perspective | Challenge |
 | --- | --- |
