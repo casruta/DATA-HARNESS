@@ -20,7 +20,14 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 ## Use in a project
 
-1. Copy `STATISTICAL_REPORTING.md`, `data-analysis-harness.md`, `DATA_VISUALIZATION_STYLE.md`, `styles/velocity.mplstyle`, `TOOL_SELECTION.md`, `tools/registry.yml`, `PUBLIC_RECORDS.md`, `tools/sources.csv`, `tools/check_sources.py`, and `benchmarks/README.md` into your project’s `docs/` directory, preserving their relative paths.
+1. Copy the files and directories in the following shell command from a reviewed commit. Run it from the harness root with the target docs directory as DEST. Compare existing project files first and preserve local source registers and project-specific material.
+
+    ```sh
+    mkdir -p "${DEST:?Set DEST to the target docs directory}"
+    cp -R data-analysis-harness.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
+    python -B "$DEST/tools/check_release.py"
+    ```
+
 2. Add the following instruction to the project's root `AGENTS.md`.
 3. Record the project's source paths, approved scope, build commands and review requirements in its local instructions.
 
@@ -36,6 +43,14 @@ Use the root README as the report for analyses published on GitHub. Apply the
 ```
 
 The adoption bundle includes the workflow, visualization style guide and preset, tool-selection guide, candidate registry, and pilot plan. The editorial rules and upstream license notice are embedded in the harness. Review updates to this repository before replacing a project's copy.
+
+## Release checks
+
+Use [statistical reporting](STATISTICAL_REPORTING.md), [robustness tests](ROBUSTNESS.md) and [critical review](CRITICAL_REVIEW.md). Follow the [adapter guide](templates/claims.md) to connect project data. Run `python -B tools/check_release.py` for the harness test suite. The suite tests the software only. Run the adapter on each project release in CI.
+
+For a file-based adapter, place observations.json (a list of objects with key, a, b and optional small_base), claims.json, headlines.txt and review.json in a release directory. Run `python -B docs/tools/check_release.py RELEASE_DIR --previous OLD_CLAIMS.json` from the project. Omit the previous file on first use. Alternatively call check(root, expected) from Python with fresh records built from the data. Keep reviewed_files in review.json as a map from relative publication paths to reviewed SHA-256 hashes. Include headlines.txt and all narrative files. Map decisions by claim ID and exact flag to a written resolution. Inspect the diff before changing hashes. Never refresh them as part of routine builds.
+
+A checksum detects edits after review. It cannot establish that prose is true. Record the evidence for other numerical statements and perform a separate [reader review](templates/review.md). Keep the source checker, independent project audits and rendered output checks in the release workflow.
 
 ## Editorial guide
 
