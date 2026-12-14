@@ -1,0 +1,51 @@
+# Velocity White Papers preset for the data analysis harness
+figure.figsize: 6.4, 4.2
+figure.dpi: 100
+figure.facecolor: F7F4ED
+figure.edgecolor: F7F4ED
+figure.titlesize: 18.72
+figure.titleweight: bold
+figure.constrained_layout.use: True
+figure.constrained_layout.w_pad: 0.20
+figure.constrained_layout.h_pad: 0.20
+
+savefig.dpi: 200
+savefig.facecolor: F7F4ED
+savefig.edgecolor: F7F4ED
+savefig.transparent: False
+
+font.family: sans-serif
+font.sans-serif: Inter, DejaVu Sans
+font.monospace: JetBrains Mono, DejaVu Sans Mono
+font.size: 11.52
+font.weight: normal
+text.color: 0B0C0F
+
+axes.facecolor: F7F4ED
+axes.edgecolor: D8D1C2
+axes.spines.top: False
+axes.spines.right: False
+axes.axisbelow: True
+axes.grid: True
+axes.grid.axis: y
+axes.titlelocation: left
+axes.titlesize: 18.72
+axes.titleweight: bold
+axes.titlecolor: 0B0C0F
+axes.labelsize: 11.52
+axes.labelcolor: 0B0C0F
+axes.prop_cycle: cycler('color', ['1A3A6E', 'B23F15', '356B4F', '2E5A9E', '3D3E45'])
+
+xtick.color: 5E5F66
+ytick.color: 5E5F66
+xtick.labelsize: 10.8
+ytick.labelsize: 10.8
+
+grid.color: D8D1C2
+grid.linewidth: 0.6
+lines.linewidth: 1.6
+lines.markersize: 4.5
+
+legend.frameon: False
+legend.fontsize: 10.8
+legend.labelcolor: 0B0C0F

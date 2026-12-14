@@ -11,14 +11,14 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 | Stage | What the harness asks you to do |
 | --- | --- |
 | Question and evidence | Define the question and audience. Record official sources, periods, units, coverage and data status. |
-| Presentation | Choose a format suited to the comparison and apply the shared [visualization style](DATA_VISUALIZATION_STYLE.md). Obtain approval when required. |
+| Presentation | Choose a format suited to the comparison and apply the shared [Velocity visualization style](DATA_VISUALIZATION_STYLE.md). Obtain approval when required. |
 | Analysis and output | Publish the complete GitHub report in the project README, with all final visuals, their data, and the methods and limitations needed to assess the findings. |
 | Writing | State findings directly, preserve qualifications and follow the full Velocity editorial rules. |
 | Review | Check sources, calculations, rendered outputs and unresolved limitations before handoff. |
 
 ## Use in a project
 
-1. Copy `data-analysis-harness.md`, `DATA_VISUALIZATION_STYLE.md`, `styles/github-dark.mplstyle`, `TOOL_SELECTION.md`, `tools/registry.yml`, and `benchmarks/README.md` into your project’s `docs/` directory, preserving their relative paths.
+1. Copy `data-analysis-harness.md`, `DATA_VISUALIZATION_STYLE.md`, `styles/velocity.mplstyle`, `TOOL_SELECTION.md`, `tools/registry.yml`, and `benchmarks/README.md` into your project’s `docs/` directory, preserving their relative paths.
 2. Add the following instruction to the project's root `AGENTS.md`.
 3. Record the project's source paths, approved scope, build commands and review requirements in its local instructions.
 
@@ -47,9 +47,10 @@ The source attribution, pinned revision and MIT notice appear alongside the copi
 
 | File | Purpose |
 | --- | --- |
-| [data-analysis-harness.md](data-analysis-harness.md) | Complete portable workflow and editorial rules |
-| [DATA_VISUALIZATION_STYLE.md](DATA_VISUALIZATION_STYLE.md) | GitHub Dark chart typography, palette, layout, and exports |
-| [styles/github-dark.mplstyle](styles/github-dark.mplstyle) | Reusable Matplotlib settings for the chart style |
+| [data-analysis-harness.md](data-analysis-harness.md) | Complete portable workflow, GitHub report requirements, and Velocity editorial rules |
+| [DATA_VISUALIZATION_STYLE.md](DATA_VISUALIZATION_STYLE.md) | Main visual style reference for chart fonts, colours, layout, tables, and exports |
+| [styles/velocity.mplstyle](styles/velocity.mplstyle) | Default Matplotlib settings for the Velocity chart style |
+| [styles/github-dark.mplstyle](styles/github-dark.mplstyle) | Legacy Matplotlib preset for existing GitHub Dark reports |
 | [AGENTS.md](AGENTS.md) | Instructions for maintaining this repository |
 
 ## Origin

@@ -1,40 +1,42 @@
 # Data visualization style guide
 
-Use this style for every final figure published in a harness project’s GitHub README, its supporting material, or a dark-themed site. Apply it across plotting tools. The chart type, scales, and marks should fit the research question and the data. The font, palette, layout, and export settings stay consistent across the report.
+Use this style for every final figure in a harness project’s report and its supporting material. The chart type, scales, and marks should fit the research question and the data. Apply the same typography, palette, layout, and export settings across plotting tools and reports.
 
-## GitHub Dark palette
+The Government of Alberta’s Velocity White Papers site supplies the colour and type references. The harness uses the site’s default cream paper, dark ink, navy and rust accents, and two type families. Chart dimensions and series order are harness conventions. [Velocity White Papers](https://thevelocitywhitepapers.com/en/) · [Source design tokens](https://github.com/GovAlta/THE-VELOCITY-WHITE-PAPERS/blob/ab4ce6dea46b9a02c065391797e9ffeefcd1446d/app/site/styles/tokens.css)
 
-Use an opaque `#0D1117` background for both the canvas and plot area. These are fixed chart colours aligned with GitHub Dark, with a shared palette for data series. Static exports use the same colours in any GitHub viewing theme. [GitHub Primer theme reference](https://primer.style/product/getting-started/react/theme-reference/)
+## Palette
+
+Use opaque cream paper for the chart canvas and plot area. Static figures have the same colours in both GitHub viewing themes.
 
 | Role | Colour | Use |
 | --- | --- | --- |
-| Canvas and plot area | `#0D1117` | Figure, axes, and legend background |
-| Primary text | `#E6EDF3` | Titles, axis labels, data labels, legend text |
-| Secondary text | `#8B949E` | Ticks, subtitles, source notes |
-| Grid and frame | `#30363D` | Thin guides and borders |
-| Essential reference | `#8B949E` | Zero lines, index baselines, comparators |
-| Series 1 | `#58A6FF` | Default data series |
-| Series 2 | `#E3B341` | Second series |
-| Series 3 | `#56D4DD` | Third series |
-| Series 4 | `#BC8CFF` | Fourth series |
-| Series 5 | `#FF7B72` | Fifth series |
+| Canvas and plot area | `#F7F4ED` | Cream background for the figure and plot |
+| Primary text | `#0B0C0F` | Titles, axis labels, data labels, legend text |
+| Secondary text | `#5E5F66` | Ticks, subtitles, source notes |
+| Grid and frame | `#D8D1C2` | Thin guides and borders |
+| Essential reference | `#5E5F66` | Zero lines, index baselines, comparators |
+| Series 1 | `#1A3A6E` | Navy |
+| Series 2 | `#B23F15` | Rust |
+| Series 3 | `#356B4F` | Green |
+| Series 4 | `#2E5A9E` | Blue |
+| Series 5 | `#3D3E45` | Charcoal |
 
-- Assign each recurring measure the same colour and visual encoding throughout a report. Start a new comparison in palette order. Use blue and gold for a signed comparison when direction matters, with the zero line and signed labels making the direction explicit.
+- Assign each recurring measure the same colour and visual encoding throughout a report. Start a new comparison in palette order. Use navy and rust for signed comparisons, with a visible zero line and signed labels to indicate direction.
 - Distinguish lines through stroke styles or markers. Start with solid and dashed, then use dash-dot or dotted as needed. Pair colours on bars or points with labels, hatch patterns, or shapes. Separate adjacent fills with a contrasting boundary where the separation conveys information.
 - Use primary-colour text for labels even when the marks use different colours. Measure at least **4.5:1** for text and **3:1** for essential marks against adjacent colours in the rendered figure, including any opacity. Keep the muted grid colour for nonessential guides and use the essential reference colour for a meaningful baseline. [W3C guidance on text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [W3C guidance on graphical contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 
 ## Typography
 
-Use **DejaVu Sans** throughout each figure, in regular and bold weights. Verify that the renderer resolves the named font. Load the same font in another renderer before exporting. The sizes below use a 640-pixel design canvas. The Matplotlib values assume a 100 DPI design figure.
+Use **Inter** for titles, labels, and explanatory text. Use **JetBrains Mono** for short figure numbers, source notes, and other compact metadata. Verify that the renderer resolves the font for each role before publishing. The sizes below use a 640-pixel design canvas. The Matplotlib values assume a 100 DPI design figure.
 
-| Text role | Design size | Matplotlib | Weight and colour |
+| Text role | Design size | Matplotlib | Typeface, weight, and colour |
 | --- | ---: | ---: | --- |
-| Title | 26 px | 18.72 pt | Bold, primary |
-| Subtitle | 16 px | 11.52 pt | Regular, secondary |
-| Axis titles | 16 px | 11.52 pt | Regular, primary |
-| Tick labels | 15 px | 10.8 pt | Regular, secondary |
-| Legend and data labels | 15 px | 10.8 pt | Regular, primary |
-| Figure notes | 13 px | 9.36 pt | Regular, secondary |
+| Title | 26 px | 18.72 pt | Inter Bold, primary |
+| Subtitle | 16 px | 11.52 pt | Inter Regular, secondary |
+| Axis titles | 16 px | 11.52 pt | Inter Regular, primary |
+| Tick labels | 15 px | 10.8 pt | Inter Regular, secondary |
+| Legend and data labels | 15 px | 10.8 pt | Inter Regular, primary |
+| Figure metadata | 13 px | 9.36 pt | JetBrains Mono Regular, secondary |
 
 Left-align the title and any subtitle. Use sentence case. Wrap long titles or move supporting details to a subtitle or caption. Put the measure and unit on the relevant axis and show the period, geography, comparison year, or index reference wherever needed to read the chart. Use consistent number formatting within each measure. Round labels from the underlying values.
 
@@ -45,6 +47,12 @@ Left-align the title and any subtitle. Use sentence case. Wrap long titles or mo
 - Start bar lengths at zero and include zero in signed-change charts. Share axis ranges across panels intended for direct comparison. State when panels need separate ranges. Leave gaps where observations are missing. Distinguish observed values and forecasts with a stroke or marker change and a label. Identify uncertainty bands or intervals in the caption.
 - Increase height, use fewer columns, or split dense panels to preserve readable labels at smaller widths. Keep source citations and detailed interpretation in the README caption, with a short source line on the figure when it needs to stand alone.
 
+## Reports and tables
+
+- Use short, descriptive, sentence-case headings. Keep the finding, its supporting figure or table, and the source close together. Use whitespace and consistent alignment to establish hierarchy.
+- Left-align table labels and right-align comparable numbers. State units once in the header or caption, and use light rules and paper tones where the renderer supports custom styling.
+- Use Markdown headings, captions, and native tables in GitHub READMEs. GitHub controls the prose and table fonts and colours. Exported charts carry the Velocity typography and palette in either GitHub theme. [GitHub’s rendering pipeline](https://github.com/github/markup#github-markup)
+
 ## Export and publication
 
 Export the standard GitHub figure as an opaque **2× PNG**, 1280 × 840 px at the default size. For taller figures, retain the 1280 px export width. Use the shared canvas colour, give the figure meaningful alt text, and link its exact plotted data and source beside it in the README. Keep the plot and data generated from the same inputs.
@@ -53,14 +61,16 @@ Inspect the image inside the README at normal width and at roughly **375 px**. C
 
 ## Matplotlib preset
 
-Use the [GitHub Dark preset](styles/github-dark.mplstyle) after any library theme setup. In an adopting repository, run the following from the repository root after copying the bundle to `docs/`. The preset sets the canvas, default sizes, palette, typography, and 2× export. The plotting code chooses series encodings and scales. Set the subtitle, data annotations, and figure notes to the sizes and colours in the typography table.
+Use the [Velocity preset](styles/velocity.mplstyle) after any library theme setup. Install the static Inter Regular and Bold faces and JetBrains Mono Regular in the rendering environment. Where system installation is unavailable, register the local font files with Matplotlib’s `font_manager.fontManager.addfont()` at the start of each plotting process. The preset uses DejaVu fallbacks for previews when the preferred faces are unavailable. Use the preferred faces for final exports. [Inter releases](https://github.com/rsms/inter/releases) · [JetBrains Mono releases](https://github.com/JetBrains/JetBrainsMono/releases)
+
+Run the example from an adopting repository’s root after copying the bundle to `docs/`. The preset applies the canvas, type defaults, palette, spacing, and 2× export. Set the subtitle and data annotations using the typography table. For a short source note, use `fontfamily="monospace"`, `fontsize=9.36`, and `color="#5E5F66"`.
 
 ```python
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-style = Path("docs/styles/github-dark.mplstyle")
+style = Path("docs/styles/velocity.mplstyle")
 with plt.style.context(style):
     fig, ax = plt.subplots()
     ax.plot(years, values, linestyle="-", marker="o")
