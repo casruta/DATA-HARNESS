@@ -20,7 +20,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 ## Use in a project
 
-1. Copy `data-analysis-harness.md`, `DATA_VISUALIZATION_STYLE.md`, `styles/velocity.mplstyle`, `TOOL_SELECTION.md`, `tools/registry.yml`, `PUBLIC_RECORDS.md`, `tools/sources.csv`, `tools/check_sources.py`, and `benchmarks/README.md` into your project’s `docs/` directory, preserving their relative paths.
+1. Copy `STATISTICAL_REPORTING.md`, `data-analysis-harness.md`, `DATA_VISUALIZATION_STYLE.md`, `styles/velocity.mplstyle`, `TOOL_SELECTION.md`, `tools/registry.yml`, `PUBLIC_RECORDS.md`, `tools/sources.csv`, `tools/check_sources.py`, and `benchmarks/README.md` into your project’s `docs/` directory, preserving their relative paths.
 2. Add the following instruction to the project's root `AGENTS.md`.
 3. Record the project's source paths, approved scope, build commands and review requirements in its local instructions.
 
