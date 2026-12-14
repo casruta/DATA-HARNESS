@@ -6,6 +6,8 @@ A reusable workflow for data-heavy projects using official Government of Canada 
 
 Use the [claims adapter](templates/claims.md) for endpoint comparisons. Run the [robustness checks](ROBUSTNESS.md) and [critical review](CRITICAL_REVIEW.md) before publication and after revisions. Connect tools/check_release.py to the project build. Stop publication on mismatches, stale files or unresolved flags. Check independent calculations and prose separately.
 
+For changes over time, follow the [annual trend and sample review](ROBUSTNESS.md#review-annual-trends-and-changing-samples). Record source revisions and changes to previous conclusions before publishing an update.
+
 ## Research tool selection
 
 For every research task, follow [the tool-selection guide](TOOL_SELECTION.md). Use the [capability registry](tools/registry.yml) to select relevant tools and record the selection, acceptance checks and escalation decisions in project research notes. Establish tool fitness through [representative pilots](benchmarks/README.md).
