@@ -81,3 +81,11 @@ with plt.style.context(style):
 ```
 
 For other renderers, use the same palette, role sizes, and typeface in their equivalent theme settings. Compare the exported chart with this guide before publishing.
+
+## Standalone comparison review
+
+Read the exported graphic without its surrounding report. Identify the population, geography, dates, unit, source, baseline and any price adjustment from the image alone. Explain unfamiliar levels or codes in plain language. State the denominator directly. Distinguish percent from percentage points. Review exported slide titles and accompanying posts against the same register.
+
+For categories with different starting sizes, sort on the measure answering the question. Show starting and ending rates, the rate difference and relative growth in aligned columns or paired panels when rankings diverge. Keep the bar scale in one unit. Draw signed differences from zero. Mark undefined growth explicitly. Label a small starting value and show counts if precision is fragile. Avoid naming an overall winner when growth and contribution rankings differ.
+
+For money, label actual spending versus budget, total versus per user, and current versus constant dollars. Show the price reference year. Check whether user growth reverses the interpretation. For charts without room for these distinctions, split the graphic or provide a standalone table. Flag truncated axes, inconsistent scales and dual axes for justification. Review mobile, monochrome and print exports for legibility and overlap. Record the review alongside the plotted data.
