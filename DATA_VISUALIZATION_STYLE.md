@@ -53,6 +53,14 @@ Left-align the title and any subtitle. Use sentence case. Wrap long titles or mo
 - Left-align table labels and right-align comparable numbers. State units once in the header or caption, and use light rules and paper tones where the renderer supports custom styling.
 - Use Markdown headings, captions, and native tables in GitHub READMEs. GitHub controls the prose and table fonts and colours. Exported charts carry the Velocity typography and palette in either GitHub theme. [GitHub’s rendering pipeline](https://github.com/github/markup#github-markup)
 
+### Write captions that stand on their own
+
+Write the explanation in complete sentences. Start with a finding or a question that names what you compared. Give the place, population, period and unit a reader needs to interpret the result. Figure numbers, axis labels and source links can stay short.
+
+Explain how to read the comparison. For a trend, distinguish a fixed reference year from the previous year. For a rate, say what you counted and who is in the denominator. Explain what zero, an index of 100 or a shaded interval means if a reader could mistake it for something else. When a scale is unfamiliar, interpret one actual value in words. Avoid repeating every label or listing every result.
+
+Read the caption without the surrounding section. Ask another reader to describe the comparison and interpret one point. Check that answer against the plotted rows. If the reader has to guess the reference period, unit or direction, revise the caption and repeat the check. Use the [worked caption examples](benchmarks/captions.md) to practise this review.
+
 ## Export and publication
 
 Export the standard GitHub figure as an opaque **2× PNG**, 1280 × 840 px at the default size. For taller figures, retain the 1280 px export width. Use the shared canvas colour, give the figure meaningful alt text, and link its exact plotted data and source beside it in the README. Keep the plot and data generated from the same inputs.
