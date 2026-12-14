@@ -53,6 +53,8 @@ When publishing a data analysis on GitHub, use the adopting repository's root `R
 
 ### Writing and editorial style
 
+Apply the [plain-language standard](PLAIN_LANGUAGE.md) throughout the report. Write complete sentences in explanatory prose, bullets and captions. Name what changed and what the reader should compare it with. When shortening a passage, keep the context needed to interpret the finding. Test comprehension before publication and after substantive edits.
+
 The text below reproduces the editorial sections of Janak Alford's [Velocity White Papers Volume Two style guide](https://github.com/GovAlta/THE-VELOCITY-WHITE-PAPERS/blob/ab4ce6dea46b9a02c065391797e9ffeefcd1446d/style-guide/01-style-guide.md) under the Government of Alberta's MIT license.
 
 For other projects, apply the guide's references to the author, team and source material to the corresponding people and sources in the adopting project. Use the paper structure for white papers and follow this harness for official data sources, verification and presentation approvals.

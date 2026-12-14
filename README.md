@@ -15,7 +15,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 | Question and evidence | Define the question and audience. Record official sources, periods, units, coverage and data status. |
 | Presentation | Choose a format suited to the comparison and apply the shared [Velocity visualization style](DATA_VISUALIZATION_STYLE.md). Obtain approval when required. |
 | Analysis and output | Publish the complete GitHub report in the project README, with all final visuals, their data, and the methods and limitations needed to assess the findings. |
-| Writing | State findings directly, preserve qualifications and follow the full Velocity editorial rules. |
+| Writing | Use [complete sentences](PLAIN_LANGUAGE.md) and preserve the comparisons and qualifications readers need. |
 | Review | Check sources, calculations, rendered outputs and unresolved limitations before handoff. |
 
 ## Use in a project
@@ -24,7 +24,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
     ```sh
     mkdir -p "${DEST:?Set DEST to the target docs directory}"
-    cp -R data-analysis-harness.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
+    cp -R data-analysis-harness.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
     python -B "$DEST/tools/check_release.py"
     ```
 
