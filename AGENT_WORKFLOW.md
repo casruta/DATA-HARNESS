@@ -1,0 +1,18 @@
+# How to review a report with independent agents
+
+## Plan the work
+
+The coordinator lists the questions, intended readers, publication formats and source version. Give the editor, analyst and skeptical reviewer the same draft. Ask them to identify unclear wording, questionable comparisons and plausible misreadings independently. Collect their findings before they discuss solutions. Assign one owner per file and use separate branches for independent changes.
+
+## Draft and test
+
+1. The editor revises the prose and captions. The analyst checks the calculations and prepares a separate answer key from the source rows. The coordinator assembles a single candidate and identifies its version.
+2. Give a fresh reader agent each rendered figure or table with its caption in isolation. Omit the author’s brief, earlier discussion, surrounding paragraphs and answer key. Start with a clean conversation if the agent has seen them. For a text-only reading, supply the published alt text, caption and accessible table. Record which format the reader tested.
+3. Ask the reader the [comprehension questions](templates/comprehension-review.md). Save the first answers before sharing the key. Then ask the reader to summarize the report’s main finding and its limits using the full README.
+4. A verifier who did not draft the passage checks each answer against the source rows and the key. The verifier reviews the final captions, labels and alt text across exports, including the mobile layout. Record discrepancies, missing context and any unsupported inference.
+
+## Resolve objections before release
+
+A material misunderstanding or a missing answer sends the passage back to its owner. Correct the text or underlying analysis, rebuild affected outputs and repeat the test with a fresh reader. Retain the initial misunderstanding and the revised answer. Withhold a finding that still requires guessing. The coordinator closes the review only after the evidence supports the wording and the release checks pass.
+
+If independent agents are unavailable, use a separate human reader where possible. Otherwise record a self-review, reconstruct the comparison from the data by a separate method and document what remains untested. A readability score cannot demonstrate comprehension. Record a text-only review separately from any visual inspection still needed.
