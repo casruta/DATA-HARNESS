@@ -18,6 +18,10 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 | Writing | Use [complete sentences](PLAIN_LANGUAGE.md) and preserve the comparisons and qualifications readers need. |
 | Review | Use the [independent review workflow](AGENT_WORKFLOW.md) to test reader understanding and verify source calculations. |
 
+## Annual trends and revised data
+
+Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends-and-changing-samples) for trend intervals, year-to-year counts, multiple comparisons, fixed geographical weights and changes to earlier findings. The adoption command includes the functions and their regression tests.
+
 ## Use in a project
 
 1. Copy the files and directories in the following shell command from a reviewed commit. Run it from the harness root with the target docs directory as DEST. Compare existing project files first and preserve local source registers and project-specific material.
