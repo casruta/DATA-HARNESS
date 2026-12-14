@@ -19,3 +19,28 @@ Record the candidate version, reader and verifier roles, review mode, format and
 | --- | --- | --- | --- | --- |
 
 Record the reader’s summary of the full report, its limits and any unresolved issues. Link the completed record from the project’s release review.
+
+## Connect the record to release checks
+
+When the release directory contains README.md, add an editorial object to review.json alongside decisions and reviewed_files. Record each standalone Markdown chart by its image path. Follow the report convention of a separate image paragraph followed by a paragraph such as `**Figure 1. How did enrolment change?** The bars show the number of students.` Number the charts consecutively starting at one. Keep the number and first sentence together in bold. Link the plotted data in that same paragraph. Choose meaningful, exact excerpts for subject, comparison and unit. A short verified interpretation must appear verbatim in the review notes.
+
+```json
+{
+  "editorial": {
+    "decision": "pass",
+    "report_sha256": "replace with the reviewed README digest",
+    "record": "review/reading.md",
+    "figures": {
+      "figures/enrolment.png": {
+        "subject": "school enrolment",
+        "comparison": "compared with 2019",
+        "unit": "students",
+        "data": "tables/enrolment.csv",
+        "reading": "The district enrolled more students in 2025 than in 2019."
+      }
+    }
+  }
+}
+```
+
+Include SHA-256 digests for README.md, the notes, each chart and each linked data file in reviewed_files. Use an empty figures object for a text-only report. Only record a pass after checking each item, including tables and any images embedded through HTML. The automated inventory covers standalone Markdown images. It checks approved wording and changed files. Reviewers must still verify meaning and numbers independently.
