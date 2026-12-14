@@ -6,6 +6,8 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 [Read the complete harness](data-analysis-harness.md) · [Data visualization style](DATA_VISUALIZATION_STYLE.md) · [GitHub README reports](data-analysis-harness.md#github-readme-report) · [Writing and editorial rules](data-analysis-harness.md#writing-and-editorial-style) · [Adoption instructions](#use-in-a-project)
 
+[Public records guide](PUBLIC_RECORDS.md) · [Source register](tools/sources.csv) · [Snapshot checker](tools/check_sources.py)
+
 ## Workflow
 
 | Stage | What the harness asks you to do |
@@ -18,7 +20,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 ## Use in a project
 
-1. Copy `data-analysis-harness.md`, `DATA_VISUALIZATION_STYLE.md`, `styles/velocity.mplstyle`, `TOOL_SELECTION.md`, `tools/registry.yml`, and `benchmarks/README.md` into your project’s `docs/` directory, preserving their relative paths.
+1. Copy `data-analysis-harness.md`, `DATA_VISUALIZATION_STYLE.md`, `styles/velocity.mplstyle`, `TOOL_SELECTION.md`, `tools/registry.yml`, `PUBLIC_RECORDS.md`, `tools/sources.csv`, `tools/check_sources.py`, and `benchmarks/README.md` into your project’s `docs/` directory, preserving their relative paths.
 2. Add the following instruction to the project's root `AGENTS.md`.
 3. Record the project's source paths, approved scope, build commands and review requirements in its local instructions.
 
@@ -26,7 +28,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 ## Data analysis
 
 Follow [the data analysis harness](docs/data-analysis-harness.md) for evidence,
-presentation, writing and review. Before research, follow
+presentation, writing and review. Apply the [public records guide](docs/PUBLIC_RECORDS.md). Before research, follow
 [tool selection](docs/TOOL_SELECTION.md). Use the project-specific scope, source paths,
 build commands and review requirements documented in this repository.
 Use the root README as the report for analyses published on GitHub. Apply the
