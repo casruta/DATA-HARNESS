@@ -6,6 +6,7 @@ from pathlib import Path
 import unittest
 
 from check_claims import changes, claim, verify
+from check_editorial import check_editorial
 
 
 def fingerprints(root, paths):
@@ -25,6 +26,7 @@ def check(root, expected, *, previous=None):
     files = decisions['reviewed_files']
     if not files or fingerprints(root, files) != files:
         raise ValueError("Reviewed files changed. Inspect the diff before renewing review.")
+    check_editorial(root, decisions)
 
 
 if __name__ == '__main__':

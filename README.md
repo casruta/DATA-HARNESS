@@ -52,6 +52,12 @@ For a file-based adapter, place observations.json (a list of objects with key, a
 
 A checksum detects edits after review. It cannot establish that prose is true. Record the evidence for other numerical statements and perform a separate [reader review](templates/review.md). Keep the source checker, independent project audits and rendered output checks in the release workflow.
 
+## Check the writing
+
+Run `python -B docs/tools/check_readability.py README.md` from the adopting project. The JSON output lists possible fragments, unclear comparisons, unfamiliar abbreviations and long sentences. Estimated Flesch scores use English vowel groups and treat numbers as one syllable. Review the flagged passages in context. Scores and flags alone never block publication.
+
+**Migration for existing reports.** Before the next release check, follow the [reader review template](templates/comprehension-review.md). Projects with README.md in the checked directory must include the editorial decision, verified interpretations and hashes for the report, charts, data and review notes. The release check rejects missing evidence, incomplete chart reviews and changed text. Use a project adapter for other formats. The [caption examples](benchmarks/captions.md) illustrate the difference between a fixed reference year and a year-over-year change.
+
 ## Editorial guide
 
 The harness includes eleven sections from the Government of Alberta's Velocity White Papers Volume Two style guide. The sections cover purpose, paper structure, voice rules, author voice, forbidden patterns, figures, tables, source fidelity, narration, cross-links and the agent checklist.
