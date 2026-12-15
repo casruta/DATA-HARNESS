@@ -30,7 +30,7 @@ For “How much did Alberta’s average temperature change from one decade to th
 
 ## Read only the first sentences
 
-Run `python -B tools/check_openings.py README.md` from the harness root with the report path, or use the copy in the adopting project. Give a reader the numbered sentences alone. Ask them to reconstruct the conclusions and their limits without the headings, charts or supporting sentences. Then compare each opening with its full paragraph and the section question. Move a buried answer forward, replace a vague reference, or split a paragraph that makes two points. Keep the supporting evidence and citations. Repeat after edits and record the [reader’s interpretation](templates/comprehension-review.md#review-the-first-sentences).
+Run `python -B tools/check_openings.py README.md` from the harness root with the report path, or use the copy in the adopting project. Give a reader the numbered sentences alone. Ask them to reconstruct the conclusions and their limits without the headings, charts or supporting sentences. Then compare each opening with its full paragraph and the section question. Move a buried answer forward, replace a vague reference, or split a paragraph that makes two points. Keep the supporting evidence and citations. Include protected passages in the reading. Flag any concern for the author and leave the wording intact unless the author authorizes a specific revision. Repeat after edits and record the [reader’s interpretation](templates/comprehension-review.md#review-the-first-sentences).
 
 ## Examples
 

@@ -47,6 +47,14 @@ note -->
         self.assertEqual(openings(text + "\n\n" + text),
                          [(1, 'The mean rose 0.31 °C.'), (3, 'The mean rose 0.31 °C.')])
 
+    def test_protected_words_remain_in_the_reading(self):
+        text = ("---\nauthorship: human-written\n---\n"
+                "#!#Prices fell. More.\\#!#\n\n"
+                "The #!#price fell.\\#!# More.\n\n"
+                "<!-- my-words -->\nSales rose. More.\n<!-- /my-words -->")
+        self.assertEqual(openings(text), [(4, 'Prices fell.'), (6, 'The price fell.'),
+                                          (9, 'Sales rose.')])
+
     def test_weak_openings_stay_visible(self):
         self.assertEqual(openings("What happened? Rates fell.\n\nThe size of each change matters. Why?"),
                          [(1, 'What happened?'), (3, 'The size of each change matters.')])

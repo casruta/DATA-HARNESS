@@ -19,6 +19,12 @@ def first_sentence(paragraph):
 
 def openings(report):
     """Keep source line numbers, skipping Markdown structure and source lists."""
+    # Inspect the displayed prose, preserving protected words and source positions.
+    front = re.match(r'\A---[ \t]*\n.*?^(?:---|\.\.\.)[ \t]*$', report, flags=re.S | re.M)
+    if front:
+        report = '\n' * front[0].count('\n') + report[front.end():]
+    report = re.sub(r'`+[^`\n]*`+|\\?#!#',
+                    lambda m: m[0] if m[0].startswith('`') else '', report)
     report = re.sub(r'<!--.*?-->', lambda m: '\n' * m[0].count('\n'), report, flags=re.S)
     report = re.sub(r'(?im)^[ \t]*<details(?: open)?>[ \t]*$|^[ \t]*</details>[ \t]*$|'
                     r'^[ \t]*<summary>.*?</summary>[ \t]*$|^[ \t]*\[[^]\n]+\]:[ \t]+.*$', '', report)
