@@ -1,5 +1,9 @@
 # Reader comprehension review
 
+## Heading review
+
+Show the reader only the [headings](../PLAIN_LANGUAGE.md#compact-headings) for ten seconds. Ask where they would find two specific comparisons. Record any unclear or overlapping labels, revise them and check navigation in each edition.
+
 ## Questions for the reader
 
 Give the reader only these questions and the published item under review. Ask the reader to identify missing information instead of guessing.

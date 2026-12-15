@@ -2,9 +2,17 @@
 
 Write for a colleague who understands the public issue and has no training in statistics. Keep every fact and qualification needed to interpret a finding. Shorten the explanation only when the reader can still tell what changed, by how much and compared with what.
 
+## Compact headings
+
+Use one H1 for the research question or report title (5–12 words). Write H2 section headings as short noun phrases (1–4 words). Use H3 for distinct comparisons within a section (2–5 words). Keep figure titles to 3–8 words. Use sentence case throughout and stop at H3. Treat word counts as targets, especially in translation or when a proper name needs more space.
+
+Name the subject in the heading and give the finding in the opening sentence. Reserve questions for the main research question. Keep the distinction that matters, such as “Spending per resident” and “Funding per pupil”. Drop lead-ins such as “A closer look at”. Use a full caption for the result, period, units and qualifications.
+
+Scan the headings alone for ten seconds. Can a reader locate each comparison and tell adjacent sections apart? Then read the opening sentences alone to check that they convey the findings and limits. Verify links, contents lists and translated headings after renaming a section.
+
 ## Write the report
 
-- Put a section’s question in its heading. Answer it in the first sentence of the first paragraph. If the evidence cannot answer it, lead with what remains uncertain and why.
+- Open each section with the answer to the underlying research question. If the evidence cannot answer it, lead with what remains uncertain and why.
 - Start **every paragraph** with its own point. Give the finding, explanation, methodological choice or limitation that the rest of that paragraph supports. Apply this rule to summaries, explanatory list items, captions and translations too.
 - Use complete sentences in the abstract, summaries, body, captions, explanatory bullets, methods and limitations. Give each statement a clear subject and verb. Headings, axis labels, column names, units and source links may be short. A question should make sense on its own.
 - Name the subject when a phrase such as “the rate” could mean several things. Explain unfamiliar abbreviations and classifications at first use. Describe the practical meaning of a statistical term before relying on it.
@@ -22,7 +30,7 @@ A reader who reads only the opening sentences should understand the argument in 
 - **Explanations.** State the reason first. Replace “The size of each change matters” with “Annual temperatures can rise over time when the increases outweigh more frequent declines.”
 - **Methods.** Say what the choice lets readers compare. “Using the same five stations each year keeps changes in station coverage from affecting the comparison.”
 - **Limitations.** Say what readers cannot infer. “Two years of airport records cannot establish a province-wide trend in heavy rain.”
-- **Captions.** Lead with the chart’s message, then explain how to read the marks. A figure number is a label. A chart title or section heading may ask a question, but the opening sentence must answer it.
+- **Captions.** Lead with the chart’s message, then explain how to read the marks. A figure number is a label. Keep the chart title short and put the answer in the caption.
 
 Use a precise subject and verb. For example, ask “Why did Alberta’s average temperature rise over time despite more year-to-year decreases than increases?” instead of “How can Alberta warm?” Answer with “The temperature increases added up to more than the decreases.”
 
@@ -30,7 +38,7 @@ For “How much did Alberta’s average temperature change from one decade to th
 
 ## Read only the first sentences
 
-Run `python -B tools/check_openings.py README.md` from the harness root with the report path, or use the copy in the adopting project. Give a reader the numbered sentences alone. Ask them to reconstruct the conclusions and their limits without the headings, charts or supporting sentences. Then compare each opening with its full paragraph and the section question. Move a buried answer forward, replace a vague reference, or split a paragraph that makes two points. Keep the supporting evidence and citations. Include protected passages in the reading. Flag any concern for the author and leave the wording intact unless the author authorizes a specific revision. Repeat after edits and record the [reader’s interpretation](templates/comprehension-review.md#review-the-first-sentences).
+Run `python -B tools/check_openings.py README.md` from the harness root with the report path, or use the copy in the adopting project. Give a reader the numbered sentences alone. Ask them to reconstruct the conclusions and their limits without the headings, charts or supporting sentences. Then compare each opening with its full paragraph and the section topic. Move a buried answer forward, replace a vague reference, or split a paragraph that makes two points. Keep the supporting evidence and citations. Include protected passages in the reading. Flag any concern for the author and leave the wording intact unless the author authorizes a specific revision. Repeat after edits and record the [reader’s interpretation](templates/comprehension-review.md#review-the-first-sentences).
 
 ## Examples
 

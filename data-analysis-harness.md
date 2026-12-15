@@ -51,6 +51,8 @@ When publishing a data analysis on GitHub, use the adopting repository's root `R
 
 Apply the [plain-language standard](PLAIN_LANGUAGE.md) throughout the report. Write complete sentences in explanatory prose, bullets and captions. Name what changed and what the reader should compare it with. When shortening a passage, keep the context needed to interpret the finding. Test comprehension before publication and after substantive edits.
 
+Use [compact headings](PLAIN_LANGUAGE.md#compact-headings) for reports and mirrored articles. Give each section a short subject label in sentence case. Keep the main research question in the title and the finding in the opening sentence.
+
 **Put the point first in every paragraph.** Answer a section’s question in the first sentence. Each subsequent paragraph must open with its own finding, reason, method or limit. Keep essential qualifications in that sentence. Follow the [first-sentence review](PLAIN_LANGUAGE.md#read-only-the-first-sentences) before release. Block publication if the openings alone misrepresent the findings or leave the reader guessing. Record the [review evidence](templates/comprehension-review.md#review-the-first-sentences) for each revised report.
 
 The text below reproduces the editorial sections of Janak Alford's [Velocity White Papers Volume Two style guide](https://github.com/GovAlta/THE-VELOCITY-WHITE-PAPERS/blob/ab4ce6dea46b9a02c065391797e9ffeefcd1446d/style-guide/01-style-guide.md) under the Government of Alberta's MIT license.
