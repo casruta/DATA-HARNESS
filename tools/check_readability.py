@@ -35,28 +35,49 @@ def protected_parts(text):
     visible = ['\n'] * start
     blocks = []
     opened = fence = None
+    content = []
+    # Match closing tags first so their leading backslash is never lost.
+    tokens = re.compile(r'(\x60+).*?\1(?!\x60)|\\?#!#')
     for i, line in enumerate(lines[start:], start):
         row = line.strip().lstrip('\ufeff')
+        markers = []
         if fence:
             if re.fullmatch(fence, row):
                 fence = None
-        elif match := re.match(r'(`{3,}|~{3,})', row):
+        elif match := re.match(r'(\x60{3,}|~{3,})', row):
             delimiter = match[1]
             fence = delimiter[0] + '{' + str(len(delimiter)) + ',}'
-        elif row == '<!-- my-words -->':
-            if opened is not None:
-                raise ValueError(f'Nested my-words marker on line {i+1}')
-            opened = i
-        elif row == '<!-- /my-words -->':
-            if opened is None:
-                raise ValueError(f'Unexpected closing my-words marker on line {i+1}')
-            blocks.append(''.join(lines[opened:i+1]))
-            opened = None
+        elif row in ('<!-- my-words -->', '<!-- /my-words -->'):
+            markers = [(0, len(line), 'comment', '/' in row)]
         elif re.match(r'<!--\s*/?my-words\b', row):
             raise ValueError(f'Check my-words marker on line {i+1}')
-        visible.append('\n' if opened is not None else line)
-    if opened is not None:
-        raise ValueError(f'Unclosed my-words marker on line {opened+1}')
+        else:
+            markers = [(m.start(), m.end(), 'short', m[0].startswith('\\'))
+                       for m in tokens.finditer(line) if not m[1]]
+
+        cursor = 0
+        for left, right, kind, closing in markers:
+            if closing:
+                if not opened or opened[0] != kind:
+                    raise ValueError(f'Unexpected closing my-words marker on line {i+1}')
+                content.append(line[cursor:right])
+                blocks.append(''.join(content))
+                content.clear()
+                opened = None
+            else:
+                if opened:
+                    raise ValueError(f'Nested my-words marker on line {i+1}')
+                visible.append(line[cursor:left] + ' ')
+                content.append(line[left:right])
+                opened = (kind, i+1)
+            cursor = right
+        if opened:
+            content.append(line[cursor:])
+        else:
+            visible.append(line[cursor:].rstrip('\r\n'))
+        visible.append('\n')
+    if opened:
+        raise ValueError(f'Unclosed my-words marker on line {opened[1]}')
     return ''.join(visible), blocks
 
 

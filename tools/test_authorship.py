@@ -47,3 +47,24 @@ class Authorship(unittest.TestCase):
                                          str(new), '--before', str(old)], capture_output=True)
                 self.assertEqual(result.returncode, status, result.stderr)
                 self.assertNotIn(b'My own phrasing', result.stdout)
+
+    def test_short_inline(self):
+        text = r"Before #!#my first\#!# between #!#my second\#!# after."
+        self.assertEqual(analyze(text)['words'], 3)
+        self.assertEqual(protected_parts(text)[1], [r'#!#my first\#!#', r'#!#my second\#!#'])
+
+    def test_short_paragraphs(self):
+        text = "#!#\nFirst.\n\nSecond.\n\\#!#"
+        self.assertEqual(protected_parts(text)[1], [text])
+        self.assertEqual(analyze(text)['words'], 0)
+        self.assertEqual(analyze(text + "\nOther draft")['flags'][0]['line'], 6)
+
+    def test_short_errors(self):
+        for text in (r"#!#unclosed", r"\#!#", r"#!#nested #!#\#!#", "#!#\n<!-- /my-words -->"):
+            with self.assertRaises(ValueError):
+                analyze(text)
+
+    def test_short_code_examples(self):
+        text = r"`#!#` and `\#!#`"
+        self.assertFalse(protected_parts(text)[1])
+        self.assertFalse(protected_parts("~~~\n#!#\n~~~")[1])

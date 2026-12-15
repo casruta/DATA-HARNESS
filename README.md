@@ -10,7 +10,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 ## Your own writing
 
-Say **My words:** before your text in chat. To keep the same protection in a saved file, see [Protect my words](data-analysis-harness.md#protect-my-words). Only clear typos and punctuation errors may be corrected unless you specifically request a broader change.
+Wrap your writing in `#!#` and `\#!#` in chat or Markdown. To keep the same protection in a saved file, see [Protect my words](data-analysis-harness.md#protect-my-words). Only clear typos and punctuation errors may be corrected unless you specifically request a broader change.
 
 ## Workflow
 
