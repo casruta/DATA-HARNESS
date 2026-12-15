@@ -8,19 +8,23 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 [Public records guide](PUBLIC_RECORDS.md) · [Source register](tools/sources.csv) · [Snapshot checker](tools/check_sources.py)
 
+## Data report standard
+
+Every public data report follows the same [eight sections](PLAIN_LANGUAGE.md#data-report-structure). Start with the [report template](templates/research-report.md). Keep the original length when editing a published article. Explain transformations and tests in Statistical methods and put each figure next to its result. Check the order with `python -B docs/tools/check_structure.py README.md` in the project. The harness README and technical documentation are outside this rule.
+
 ## Workflow
 
 | Stage | What the harness asks you to do |
 | --- | --- |
 | Question and evidence | Define the question and audience. Record official sources, periods, units, coverage and data status. |
 | Presentation | Create figures in Python using the [Velocity White Papers style](DATA_VISUALIZATION_STYLE.md) for every analysis, including exploration. |
-| Analysis and output | Publish the complete GitHub report in the project README, with all final visuals, their data, and the methods and limitations needed to assess the findings. |
+| Analysis and output | Publish the complete GitHub report in the project README, with all final visuals, their data, and the statistical methods used to calculate the results. |
 | Writing | Use [complete sentences](PLAIN_LANGUAGE.md) and preserve the comparisons and qualifications readers need. |
 | Review | Use the [independent review workflow](AGENT_WORKFLOW.md) to test reader understanding and verify source calculations. |
 
 ## Point-first writing
 
-Use [compact headings](PLAIN_LANGUAGE.md#compact-headings) to name the subject. Open each section with its finding or limitation. Follow the [paragraph layout](PLAIN_LANGUAGE.md#paragraph-layout) for Markdown and web articles. Start every paragraph with the point the reader should remember. Run `python -B tools/check_openings.py path/to/README.md` to read the openings in sequence. Follow the [writing standard](PLAIN_LANGUAGE.md#write-the-point-first) and [review instructions](templates/comprehension-review.md#review-the-first-sentences). Projects upgrading an existing README release must add the reviewed outline to `reviewed_files` and complete `editorial.point_first` in `review.json` before the next release check.
+Use [compact headings](PLAIN_LANGUAGE.md#compact-headings) to name the subject. Open each section with its main point. Follow the [paragraph layout](PLAIN_LANGUAGE.md#paragraph-layout) for Markdown and web articles. Start every paragraph with the point the reader should remember. Run `python -B tools/check_openings.py path/to/README.md` to read the openings in sequence. Follow the [writing standard](PLAIN_LANGUAGE.md#write-the-point-first) and [review instructions](templates/comprehension-review.md#review-the-first-sentences). Projects upgrading an existing README release must add the reviewed outline to `reviewed_files` and complete `editorial.point_first` in `review.json` before the next release check.
 
 ## Trends and revisions
 
@@ -48,7 +52,9 @@ presentation, writing and review. Apply the [public records guide](docs/PUBLIC_R
 build commands and review requirements documented in this repository.
 Create figures in Python by default, including during exploration. Use the Velocity White Papers theme for every graphic. Align bar values below categories or in a right-hand column.
 Keep validated chart inputs in a dedicated folder separate from raw sources.
-Use the root README as the report for analyses published on GitHub. Apply the
+Use the root README as the report for analyses published on GitHub. Follow the
+[data report standard](docs/PLAIN_LANGUAGE.md#data-report-structure) and run
+`python -B docs/tools/check_structure.py README.md` before publishing. Apply the
 [data visualization style guide](docs/DATA_VISUALIZATION_STYLE.md) to final charts.
 ```
 

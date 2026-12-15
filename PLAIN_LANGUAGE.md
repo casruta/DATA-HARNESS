@@ -2,6 +2,27 @@
 
 Write for a colleague who understands the public issue and has no training in statistics. Keep every fact and qualification needed to interpret a finding. Shorten the explanation only when the reader can still tell what changed, by how much and compared with what.
 
+## Data report structure
+
+Use one H1 research question followed by these exact H2 headings in order. The [report template](templates/research-report.md) applies to public data analyses and their mirrored articles. Keep site metadata in the page template. Technical guides, notebooks and the harness overview keep their own layouts.
+
+| Section | What belongs here |
+| --- | --- |
+| Abstract | Give the measured answer first. Identify the population, period and comparison in a short paragraph or two. |
+| Key findings | Give three to five distinct findings in complete sentences with units and reference periods. |
+| Introduction | Define the question, geography and reason for choosing the comparison. |
+| Data sources | Identify the original publishers, releases, coverage, revision status and accessible records. Use source links here and beside the relevant figures. |
+| Statistical methods | Explain selection, matching, missing values, units, denominators and adjustments actually used. Explain the calculation in words, including timing, weighting, uncertainty estimates and statistical tests when used. |
+| Results | Use compact, unnumbered H3 topics here only. State the finding and show the evidence. Give every chart alt text, a sequential Figure number, an adjacent caption and a link to the exact data. |
+| Reproducibility | Link to the inputs, code and commands needed to recreate the results. Move contributor procedures to project documentation. |
+| Disclosures | State verified assistance, review status and relevant interests. Never invent disclosures. |
+
+Keep the focus on the published data. Omit literature reviews, comparisons with prior studies, separate limitations sections, policy recommendations, discussion and conclusions. State any fact needed to interpret a number beside that number, such as a preliminary count or a change in coverage. Keep technical diagnostics in linked records. Distinguish association from cause.
+
+When editing, compare the original and revised prose lengths and keep them close. Reuse space from repeated summaries for the actual calculations. Avoid padding or fixed section quotas. Keep article URLs, figure order and source links stable. Translate headings and content together, then check both editions.
+
+Run `python -B docs/tools/check_structure.py README.md` in the adopting project before publication. The check covers structure and chart placement. Review each source, calculation, caption and link separately.
+
 ## Compact headings
 
 Use one H1 for the research question or report title (5–12 words). Write H2 section headings as short noun phrases (1–4 words). Use H3 for distinct comparisons within a section (2–5 words). Keep figure titles to 3–8 words. Use sentence case throughout and stop at H3. Treat word counts as targets, especially in translation or when a proper name needs more space.
@@ -20,7 +41,7 @@ For web articles, left-align body paragraphs and keep the first line flush with 
 
 - Open each section with the answer to the underlying research question. If the evidence cannot answer it, lead with what remains uncertain and why.
 - Start **every paragraph** with its own point. Give the finding, explanation, methodological choice or limitation that the rest of that paragraph supports. Apply this rule to summaries, explanatory list items, captions and translations too.
-- Use complete sentences in the abstract, summaries, body, captions, explanatory bullets, methods and limitations. Give each statement a clear subject and verb. Headings, axis labels, column names, units and source links may be short. A question should make sense on its own.
+- Use complete sentences in the abstract, summaries, body, captions, explanatory bullets, methods and disclosures. Give each statement a clear subject and verb. Headings, axis labels, column names, units and source links may be short. A question should make sense on its own.
 - Name the subject when a phrase such as “the rate” could mean several things. Explain unfamiliar abbreviations and classifications at first use. Describe the practical meaning of a statistical term before relying on it.
 - Specify the population, place, period and unit. Distinguish total amounts from amounts per person, budgets from spending, and current dollars from amounts adjusted for inflation. Identify the year used to express purchasing power.
 - State the comparison in words. Explain whether each year is compared with the previous year, a fixed year or an average. For a delayed outcome, say when the change happened and which later period was measured.
@@ -35,7 +56,7 @@ A reader who reads only the opening sentences should understand the argument in 
 - **Findings.** Name the measure and comparison. For a “how much” question, give the amount or a useful range when the evidence supports one. For a “why” question, distinguish an observed relationship from a demonstrated cause.
 - **Explanations.** State the reason first. Replace “The size of each change matters” with “Annual temperatures can rise over time when the increases outweigh more frequent declines.”
 - **Methods.** Say what the choice lets readers compare. “Using the same five stations each year keeps changes in station coverage from affecting the comparison.”
-- **Limitations.** Say what readers cannot infer. “Two years of airport records cannot establish a province-wide trend in heavy rain.”
+- **Coverage.** Name the population and period measured. “Two years of airport records cannot establish a province-wide trend in heavy rain.”
 - **Captions.** Lead with the chart’s message, then explain how to read the marks. A figure number is a label. Keep the chart title short and put the answer in the caption.
 
 Use a precise subject and verb. For example, ask “Why did Alberta’s average temperature rise over time despite more year-to-year decreases than increases?” instead of “How can Alberta warm?” Answer with “The temperature increases added up to more than the decreases.”
