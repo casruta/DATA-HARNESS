@@ -7,6 +7,7 @@ import unittest
 
 from check_claims import changes, claim, verify
 from check_editorial import check_editorial
+from check_structure import validate
 
 
 def fingerprints(root, paths):
@@ -26,6 +27,8 @@ def check(root, expected, *, previous=None):
     files = decisions['reviewed_files']
     if not files or fingerprints(root, files) != files:
         raise ValueError("Reviewed files changed. Inspect the diff before renewing review.")
+    if (root / 'README.md').is_file():
+        validate((root / 'README.md').read_text(encoding='utf8'))
     check_editorial(root, decisions)
 
 
