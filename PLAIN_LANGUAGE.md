@@ -14,8 +14,9 @@ Use one H1 research question followed by these exact H2 headings in order. The [
 | Data sources | Identify the original publishers, releases, coverage, revision status and accessible records. Use source links here and beside the relevant figures. |
 | Statistical methods | Explain selection, matching, missing values, units, denominators and adjustments actually used. Explain the calculation in words, including timing, weighting, uncertainty estimates and statistical tests when used. |
 | Results | Use compact, unnumbered H3 topics here only. State the finding and show the evidence. Give every chart alt text, a sequential Figure number, an adjacent caption and a link to the exact data. |
-| Reproducibility | Link to the inputs, code and commands needed to recreate the results. Move contributor procedures to project documentation. |
 | Disclosures | State verified assistance, review status and relevant interests. Never invent disclosures. |
+
+Keep rebuild commands, notebook instructions and replication procedures in contributor documentation. Omit the Reproducibility section from public reports, translations and print editions. Retain data sources, statistical methods and chart data links.
 
 Keep the focus on the published data. Omit literature reviews, comparisons with prior studies, separate limitations sections, policy recommendations, discussion and conclusions. State any fact needed to interpret a number beside that number, such as a preliminary count or a change in coverage. Keep technical diagnostics in linked records. Distinguish association from cause.
 

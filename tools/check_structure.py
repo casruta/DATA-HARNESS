@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 SECTIONS = ('Abstract', 'Key findings', 'Introduction', 'Data sources',
-            'Statistical methods', 'Results', 'Reproducibility', 'Disclosures')
+            'Statistical methods', 'Results', 'Disclosures')
 
 
 def validate(text):

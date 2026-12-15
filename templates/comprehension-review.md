@@ -2,7 +2,7 @@
 
 ## Data report review
 
-Check the [eight sections](../PLAIN_LANGUAGE.md#data-report-structure) in order. Record the original and final length for revisions. Ask a reader to find the input series, explain one calculation and locate its result and reproduction instructions. Check translated headings and links. Keep each source qualification with the number it describes.
+Check the [seven sections](../PLAIN_LANGUAGE.md#data-report-structure) in order. Record the original and final length for revisions. Ask a reader to find the input series, explain one calculation and locate its result. Check translated headings and links. Keep each source qualification with the number it describes.
 
 ## Heading review
 
