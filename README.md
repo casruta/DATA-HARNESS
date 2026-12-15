@@ -10,7 +10,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 ## Data report standard
 
-Every public data report follows the same [eight sections](PLAIN_LANGUAGE.md#data-report-structure). Start with the [report template](templates/research-report.md). Keep the original length when editing a published article. Explain transformations and tests in Statistical methods and put each figure next to its result. Check the order with `python -B docs/tools/check_structure.py README.md` in the project. The harness README and technical documentation are outside this rule.
+Every public data report follows the same [seven sections](PLAIN_LANGUAGE.md#data-report-structure). Start with the [report template](templates/research-report.md). Keep the original length when editing a published article. Explain transformations and tests in Statistical methods and put each figure next to its result. Check the order with `python -B docs/tools/check_structure.py README.md` in the project. The harness README and technical documentation are outside this rule.
 
 ## Workflow
 

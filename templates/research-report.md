@@ -28,10 +28,6 @@
 
 [Lead with the finding. Place the chart here, followed by its numbered caption and a link to the plotted data.]
 
-## Reproducibility
-
-[Link the inputs and code. Give the command or link to the reproduction instructions.]
-
 ## Disclosures
 
 [Record actual authorship, assistance, review status and relevant interests. Verify every statement.]

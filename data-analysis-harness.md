@@ -42,10 +42,10 @@ For every data analysis, including exploratory work, create figures in Python by
 When publishing a data analysis on GitHub, use the adopting repository's root `README.md` as the complete report. Follow the [data report standard](PLAIN_LANGUAGE.md#data-report-structure) and [report template](templates/research-report.md) for the exact order. The data report standard governs these publications, including website mirrors. Keep the original length when revising a report. Run the [structure checker](tools/check_structure.py) before release.
 
 - Follow the shared [report and table design guidance](DATA_VISUALIZATION_STYLE.md#reports-and-tables) for headings, captions, and tables. Use native Markdown for the report and apply the Velocity fonts and palette to chart exports.
-- Include every final visualization and results table in the README body where it supports a finding. Use a readable static view for an interactive figure and link to its interactive version. Link to notebooks, code, and supporting material for reproduction and additional detail.
+- Include every final visualization and results table in the README body where it supports a finding. Use a readable static view for an interactive figure and link to its interactive version.
 - Give each figure or table an informative title or caption and explain the pattern, comparison, or uncertainty it shows. Provide meaningful alt text for figures and link the exact plotted or tabulated data and its source. State units, coverage, comparison period, and any scale or baseline the reader needs to interpret the result.
 - Write at an academic standard. Identify the dataset, publisher, release, and series, and explain how the sample or coverage, definitions, denominators, transformations, and calculations affect interpretation. Explain the statistical calculations, relevant uncertainty and coverage alongside the estimates. Distinguish descriptive comparisons and associations from causal estimates.
-- Include enough source detail, methods and findings for a reader to assess the answers in the README. Link to executable code, data, and any detailed methods or appendices so a reader can reproduce or audit each result.
+- Include enough source detail, methods and findings for a reader to assess the answers in the README. Keep rebuild commands and links to executable notebooks in contributor documentation. Omit the Reproducibility section in every public edition.
 
 ### Writing and editorial style
 

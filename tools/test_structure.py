@@ -12,7 +12,8 @@ class ReportStructure(unittest.TestCase):
         validate(REPORT + '\n```sh\n## Comment\n```\n')
 
     def test_reject(self):
-        for bad in [REPORT.replace('## Introduction', '## Conclusion'),
+        for bad in [REPORT.replace('## Disclosures', '## Reproducibility\nCommands.\n## Disclosures'),
+                    REPORT.replace('## Introduction', '## Conclusion'),
                     REPORT.replace('## Abstract\nText.', '## Abstract'),
                     REPORT.replace('## Results', '## Results\n## Results'),
                     REPORT.replace('## Abstract', '## Data sources', 1).replace(
