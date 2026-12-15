@@ -1,5 +1,7 @@
 # How to review a report with independent agents
 
+Before editing or regenerating text, follow [Protect my words](data-analysis-harness.md#protect-my-words). Keep protected passages out of style rewrites.
+
 ## Plan the work
 
 The coordinator lists the questions, intended readers, publication formats and source version. Give the editor, analyst and skeptical reviewer the same draft. Ask them to identify unclear wording, questionable comparisons and plausible misreadings independently. Collect their findings before they discuss solutions. Assign one owner per file and use separate branches for independent changes.
