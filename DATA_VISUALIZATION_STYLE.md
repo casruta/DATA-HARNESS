@@ -47,6 +47,12 @@ Left-align the title and any subtitle. Use sentence case. Wrap long titles or mo
 - Start bar lengths at zero and include zero in signed-change charts. Share axis ranges across panels intended for direct comparison. State when panels need separate ranges. Leave gaps where observations are missing. Distinguish observed values and forecasts with a stroke or marker change and a label. Identify uncertainty bands or intervals in the caption.
 - Increase height, use fewer columns, or split dense panels to preserve readable labels at smaller widths. Keep source citations and detailed interpretation in the README caption, with a short source line on the figure when it needs to stand alone.
 
+## Aligned bar values
+
+Place values in one level row below the category names on vertical bar charts. Centre each number on its category. On horizontal charts use a right-aligned column outside the plot. Keep signs, precision and units consistent within each measure. Use a dash for missing data and explain it in the caption.
+
+Use [aligned_values](tools/chart_labels.py) with the plotted positions and unrounded values. For grouped columns use group centres and one labelled row per series. For grouped horizontal bars use each bar centre. Reserve space for the longest value and call `check_labels(fig, labels)` with all returned labels before export. Increase margins or link a table for dense series. Keep numbers clear of gridlines and check alignment and values against the source at README width and 375 px.
+
 ## Reports and tables
 
 - Use short, descriptive, sentence-case headings. Keep the finding, its supporting figure or table, and the source close together. Use whitespace and consistent alignment to establish hierarchy.
