@@ -23,22 +23,15 @@ Apply the [statistical reporting standard](STATISTICAL_REPORTING.md) before choo
 
 ## 2. Agree on how to present the findings
 
-Before creating or materially redesigning a table, chart, or other presentation:
+For every data analysis, including exploratory work, create a **Power BI-style dashboard or graphic** by default. Use Python and the [dashboard layout guidance](DATA_VISUALIZATION_STYLE.md#dashboard-layout). This is a visual style. No Power BI account or installation is required.
 
-1. Identify the data structure and the comparison it supports: a time trend, group comparison, distribution, relationship, or exact-value lookup. Account for gaps, changing coverage, sample size, and uncertainty where relevant.
-2. Offer two or three viable formats, including a table or plain-language summary when either would work better than a chart. Explain briefly what each option helps the intended audience see and what it obscures. For example, use lines for comparable time series, bars for categories, and tables for exact values or source review.
-3. Recommend one, explain why, and ask the user to choose before producing the presentation. If the user already specified the audience and format, proceed without asking again unless the data cannot support that choice. Scoped evidence review may continue while the choice is pending.
-
-Use this short approval brief:
-
-- **Audience and question:**
-- **Comparison the data supports and material caveat:**
-- **Options and tradeoffs:**
-- **Recommendation and decision needed:**
+1. Identify the question, audience, comparison and limits of the evidence. Start with a single chart for one comparison. Group related measures in a dashboard when seeing them together helps the reader.
+2. Proceed without asking the user to choose a format again. Follow an explicit request for another format. If the evidence cannot support a meaningful graphic, explain the limitation and show the verified values or gaps.
+3. Keep exploratory graphics with the analysis. For GitHub reports, embed reviewed high-resolution images in the README and link the exact values. A request to explore data does not authorize publication.
 
 ## 3. Build the approved output and make it reproducible
 
-- Save the exact analysis or plotted rows and link them with the methodology. Show units, denominator, time period, price basis or index baseline when relevant, and source notes.
+- Keep validated chart inputs in a dedicated clean-data folder separate from raw sources. Document the row keys, units, missing values and rebuild steps. Save the exact analysis or plotted rows and link them with the methodology. Show units, denominator, time period, price basis or index baseline when relevant, and source notes.
 - Reuse the repository's plotting or reporting tools and shared style. For charts, use readable labels and accessible contrast; pair colour with line style, shapes, or direct labels. Do not connect incompatible series or silently mix actuals and forecasts. Include alt text and an accessible data table or CSV.
 - Apply the Velocity-based [data visualization style guide](DATA_VISUALIZATION_STYLE.md) to every final chart in a report. Load the [Velocity preset](styles/velocity.mplstyle) when using Matplotlib. Match the guide’s type, colours, chart layout, and export settings in other renderers.
 - Keep the analytical data separate from styling. Use the repository's documented build and existing tests. Where applicable, verify that coverage, labels, source fields, and values agree across outputs, then inspect the rendered result at its intended reading size.

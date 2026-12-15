@@ -13,7 +13,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 | Stage | What the harness asks you to do |
 | --- | --- |
 | Question and evidence | Define the question and audience. Record official sources, periods, units, coverage and data status. |
-| Presentation | Choose a format suited to the comparison and apply the shared [Velocity visualization style](DATA_VISUALIZATION_STYLE.md). Obtain approval when required. |
+| Presentation | Create a Power BI-style graphic or dashboard in Python for every analysis, including exploration. Follow the [dashboard layout](DATA_VISUALIZATION_STYLE.md#dashboard-layout). |
 | Analysis and output | Publish the complete GitHub report in the project README, with all final visuals, their data, and the methods and limitations needed to assess the findings. |
 | Writing | Use [complete sentences](PLAIN_LANGUAGE.md) and preserve the comparisons and qualifications readers need. |
 | Review | Use the [independent review workflow](AGENT_WORKFLOW.md) to test reader understanding and verify source calculations. |
@@ -42,6 +42,8 @@ Follow [the data analysis harness](docs/data-analysis-harness.md) for evidence,
 presentation, writing and review. Apply the [public records guide](docs/PUBLIC_RECORDS.md). Before research, follow
 [tool selection](docs/TOOL_SELECTION.md). Use the project-specific scope, source paths,
 build commands and review requirements documented in this repository.
+Create Power BI-style graphics or dashboards in Python by default, including during exploration.
+Keep validated chart inputs in a dedicated folder separate from raw sources.
 Use the root README as the report for analyses published on GitHub. Apply the
 [data visualization style guide](docs/DATA_VISUALIZATION_STYLE.md) to final charts.
 ```

@@ -4,6 +4,15 @@ Use this style for every final figure in a harness project’s report and its su
 
 The Government of Alberta’s Velocity White Papers site supplies the colour and type references. The harness uses the site’s default cream paper, dark ink, navy and rust accents, and two type families. Chart dimensions and series order are harness conventions. [Velocity White Papers](https://thevelocitywhitepapers.com/en/) · [Source design tokens](https://github.com/GovAlta/THE-VELOCITY-WHITE-PAPERS/blob/ab4ce6dea46b9a02c065391797e9ffeefcd1446d/app/site/styles/tokens.css)
 
+## Dashboard layout
+
+Use Python to create Power BI-style visuals for exploratory and published analyses. Keep the palette, typography and export settings below.
+
+- For one question, lead with a single graphic. Use a line for a trend, bars for categories or a heatmap for a grid of comparable values.
+- For related questions, place a few key figures above aligned charts. Label each figure with its unit, time period and comparison. Keep different populations or scales in separate panels.
+- Generate every number and mark from the validated chart inputs. Check the values, filters, signs and dates against the underlying analysis. Keep gaps visible.
+- For static images, show the selected filters and comparison directly. Check labels at full size and phone width. Provide useful alt text and a link to the underlying table.
+
 ## Palette
 
 Use opaque cream paper for the chart canvas and plot area. Static figures have the same colours in both GitHub viewing themes.
