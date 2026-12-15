@@ -20,7 +20,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 ## Point-first writing
 
-Use [compact headings](PLAIN_LANGUAGE.md#compact-headings) to name the subject. Open each section with its finding or limitation. Start every paragraph with the point the reader should remember. Run `python -B tools/check_openings.py path/to/README.md` to read the openings in sequence. Follow the [writing standard](PLAIN_LANGUAGE.md#write-the-point-first) and [review instructions](templates/comprehension-review.md#review-the-first-sentences). Projects upgrading an existing README release must add the reviewed outline to `reviewed_files` and complete `editorial.point_first` in `review.json` before the next release check.
+Use [compact headings](PLAIN_LANGUAGE.md#compact-headings) to name the subject. Open each section with its finding or limitation. Follow the [paragraph layout](PLAIN_LANGUAGE.md#paragraph-layout) for Markdown and web articles. Start every paragraph with the point the reader should remember. Run `python -B tools/check_openings.py path/to/README.md` to read the openings in sequence. Follow the [writing standard](PLAIN_LANGUAGE.md#write-the-point-first) and [review instructions](templates/comprehension-review.md#review-the-first-sentences). Projects upgrading an existing README release must add the reviewed outline to `reviewed_files` and complete `editorial.point_first` in `review.json` before the next release check.
 
 ## Trends and revisions
 

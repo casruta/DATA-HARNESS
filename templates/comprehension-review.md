@@ -4,6 +4,10 @@
 
 Show the reader only the [headings](../PLAIN_LANGUAGE.md#compact-headings) for ten seconds. Ask where they would find two specific comparisons. Record any unclear or overlapping labels, revise them and check navigation in each edition.
 
+## Paragraph spacing
+
+Check [paragraph layout](../PLAIN_LANGUAGE.md#paragraph-layout) in each web edition at 375 px and desktop width. Confirm that consecutive paragraphs align on the left, have no first-line indent and show a single 1em gap. Include a paragraph following a sidenote when available.
+
 ## Questions for the reader
 
 Give the reader only these questions and the published item under review. Ask the reader to identify missing information instead of guessing.

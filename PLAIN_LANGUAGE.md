@@ -10,6 +10,12 @@ Name the subject in the heading and give the finding in the opening sentence. Re
 
 Scan the headings alone for ten seconds. Can a reader locate each comparison and tell adjacent sections apart? Then read the opening sentences alone to check that they convey the findings and limits. Verify links, contents lists and translated headings after renaming a section.
 
+## Paragraph layout
+
+Separate paragraphs with a blank line in Markdown. Let the publishing platform handle line wrapping. Avoid manual line breaks, leading spaces and empty paragraphs for spacing.
+
+For web articles, left-align body paragraphs and keep the first line flush with the rest. Leave 1em between consecutive paragraphs at every screen width, including when a sidenote sits between them. Apply the same layout to translations. Preserve the separate styles for headings, figures, captions, tables and notes. GitHub controls the display of README files.
+
 ## Write the report
 
 - Open each section with the answer to the underlying research question. If the evidence cannot answer it, lead with what remains uncertain and why.
