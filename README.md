@@ -18,6 +18,10 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 | Writing | Use [complete sentences](PLAIN_LANGUAGE.md) and preserve the comparisons and qualifications readers need. |
 | Review | Use the [independent review workflow](AGENT_WORKFLOW.md) to test reader understanding and verify source calculations. |
 
+## Point-first writing
+
+Answer a section’s question immediately. Start every paragraph with the point the reader should remember. Run `python -B tools/check_openings.py path/to/README.md` to read the openings in sequence. Follow the [writing standard](PLAIN_LANGUAGE.md#write-the-point-first) and [review instructions](templates/comprehension-review.md#review-the-first-sentences). Projects upgrading an existing README release must add the reviewed outline to `reviewed_files` and complete `editorial.point_first` in `review.json` before the next release check.
+
 ## Annual trends and revised data
 
 Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends-and-changing-samples) for trend intervals, year-to-year counts, multiple comparisons, fixed geographical weights and changes to earlier findings. The adoption command includes the functions and their regression tests.
