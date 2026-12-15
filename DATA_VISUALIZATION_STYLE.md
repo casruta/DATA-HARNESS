@@ -4,25 +4,6 @@ Use this style for every final figure in a harness project’s report and its su
 
 The Government of Alberta’s Velocity White Papers site supplies the colour and type references. The harness uses the site’s default cream paper, dark ink, navy and rust accents, and two type families. Chart dimensions and series order are harness conventions. [Velocity White Papers](https://thevelocitywhitepapers.com/en/) · [Source design tokens](https://github.com/GovAlta/THE-VELOCITY-WHITE-PAPERS/blob/ab4ce6dea46b9a02c065391797e9ffeefcd1446d/app/site/styles/tokens.css)
 
-## Dashboard layout
-
-**Velocity sets the visual identity. Power BI guides the layout.** Use Python to render exploratory and published charts with the Velocity palette, typefaces and export settings below. Carry the same theme into any interactive view, including its controls, tooltips and selected states. Keep styling in the renderer so the same clean numeric data can support tables, charts and downloads.
-
-### Summary cards and panels
-
-- Start with a left-aligned title and a short line stating the population, coverage and comparison. Give the most important measure the clearest position.
-- For a dashboard, group related metrics into aligned cards on cream paper. Use thin rules, a restrained accent and an Inter label above a large value. Put the unit and comparison period on the card or in a shared heading. Reserve JetBrains Mono for compact metadata and panel numbers.
-- Place the chart that explains the cards directly below them. Introduce a new heading when the time window, denominator or population changes. Keep the same visual meaning for each accent across panels. Show direction with words or signs as well as colour.
-- Keep the editorial layout flat. Avoid gradients, drop shadows, decorative gauges and simulated controls on static graphics. If cards become crowded at phone width, stack or split panels.
-- Review the rendered output against the Velocity preset. Check the actual fonts, background, contrast, card values and date ranges at desktop and phone widths. A reader should be able to match each card to the right chart and identify its baseline.
-
-### Choosing a view
-
-- For one question, lead with a single graphic. Use a line for a trend, bars for categories or a heatmap for a grid of comparable values.
-- For related questions, place a few key figures above aligned charts. Label each figure with its unit, time period and comparison. Keep different populations or scales in separate panels.
-- Generate every number and mark from the validated chart inputs. Check the values, filters, signs and dates against the underlying analysis. Keep gaps visible.
-- For static images, show the selected filters and comparison directly. Check labels at full size and phone width. Provide useful alt text and a link to the underlying table.
-
 ## Palette
 
 Use opaque cream paper for the chart canvas and plot area. Static figures have the same colours in both GitHub viewing themes.

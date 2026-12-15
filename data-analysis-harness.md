@@ -23,9 +23,9 @@ Apply the [statistical reporting standard](STATISTICAL_REPORTING.md) before choo
 
 ## 2. Agree on how to present the findings
 
-For every data analysis, including exploratory work, create a **Power BI-style dashboard or graphic** by default. Use Python and the [dashboard layout guidance](DATA_VISUALIZATION_STYLE.md#dashboard-layout). Keep the Velocity White Papers visual identity across charts, dashboards and interactive views. Use Power BI conventions for information hierarchy, summary cards and aligned panels. No Power BI account or installation is required.
+For every data analysis, including exploratory work, create figures in Python by default. Follow the [Velocity White Papers style guide](DATA_VISUALIZATION_STYLE.md). Use the shared preset for typography, colours and spacing.
 
-1. Identify the question, audience, comparison and limits of the evidence. Start with a single chart for one comparison. Group related measures in a dashboard when seeing them together helps the reader.
+1. Identify the question, audience, comparison and limits of the evidence. Start with a single chart for one comparison. Group related charts in one figure when seeing them together helps the reader.
 2. Proceed without asking the user to choose a format again. Follow an explicit request for another format. If the evidence cannot support a meaningful graphic, explain the limitation and show the verified values or gaps.
 3. Keep exploratory graphics with the analysis. For GitHub reports, embed reviewed high-resolution images in the README and link the exact values. A request to explore data does not authorize publication.
 
