@@ -20,9 +20,15 @@ Record the candidate version, reader and verifier roles, review mode, format and
 
 Record the reader’s summary of the full report, its limits and any unresolved issues. Link the completed record from the project’s release review.
 
+## Review the first sentences
+
+Run `python -B docs/tools/check_openings.py README.md > review/openings.txt` from the project root after creating the review directory. Adjust the path if the harness lives elsewhere. The tool prints the opening of each prose paragraph in order, with its source line number. It skips Markdown headings, code blocks, images and table rows. Check the output against the rendered report for unusual markup, abbreviations and missing or split sentences. Correct extraction errors before approval.
+
+Record the reader’s unaided summary in the notes. For each unclear opening, record the line number, the point the reader missed, the revision and the retest result. Check that every question receives an immediate answer and each opening faithfully represents its paragraph. A reviewer decides whether the argument holds together. The software checks that the reviewed outline matches the current report.
+
 ## Connect the record to release checks
 
-When the release directory contains README.md, add an editorial object to review.json alongside decisions and reviewed_files. Record each standalone Markdown chart by its image path. Follow the report convention of a separate image paragraph followed by a paragraph such as `**Figure 1. How did enrolment change?** The bars show the number of students.` Number the charts consecutively starting at one. Keep the number and first sentence together in bold. Link the plotted data in that same paragraph. Choose meaningful, exact excerpts for subject, comparison and unit. A short verified interpretation must appear verbatim in the review notes.
+When the release directory contains README.md, add an editorial object to review.json alongside decisions and reviewed_files. Record each standalone Markdown chart by its image path. Follow the report convention of a separate image paragraph followed by a paragraph such as `**Figure 1. District school enrolment rose by 400 students in 2025 compared with 2019.** The bars show annual totals.` Number the charts consecutively starting at one. Keep the number and first sentence together in bold. Link the plotted data in that same paragraph. Choose meaningful, exact excerpts for subject, comparison and unit. A short verified interpretation must appear verbatim in the review notes.
 
 ```json
 {
@@ -30,6 +36,11 @@ When the release directory contains README.md, add an editorial object to review
     "decision": "pass",
     "report_sha256": "replace with the reviewed README digest",
     "record": "review/reading.md",
+    "point_first": {
+      "outline": "review/openings.txt",
+      "decision": "pass",
+      "reading": "The district enrolled 400 more students in 2025 than in 2019."
+    },
     "figures": {
       "figures/enrolment.png": {
         "subject": "school enrolment",
@@ -43,4 +54,4 @@ When the release directory contains README.md, add an editorial object to review
 }
 ```
 
-Include SHA-256 digests for README.md, the notes, each chart and each linked data file in reviewed_files. Use an empty figures object for a text-only report. Only record a pass after checking each item, including tables and any images embedded through HTML. The automated inventory covers standalone Markdown images. It checks approved wording and changed files. Reviewers must still verify meaning and numbers independently.
+Copy the reader’s actual summary verbatim from the notes into `point_first.reading`. Include SHA-256 digests for README.md, the first-sentence outline, the notes, each chart and each linked data file in reviewed_files. Use an empty figures object for a text-only report. Only record a pass after checking each item, including tables and any images embedded through HTML. The automated inventory covers standalone Markdown images. It checks approved wording and changed files. Reviewers must still verify meaning and numbers independently.

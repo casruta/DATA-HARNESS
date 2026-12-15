@@ -4,7 +4,8 @@ Write for a colleague who understands the public issue and has no training in st
 
 ## Write the report
 
-- Open each section with a specific question or finding. Give the answer early, explain how to read the evidence, then state any limit that changes the interpretation. Use this order to guide the narrative without repeating the same headings.
+- Put a section’s question in its heading. Answer it in the first sentence of the first paragraph. If the evidence cannot answer it, lead with what remains uncertain and why.
+- Start **every paragraph** with its own point. Give the finding, explanation, methodological choice or limitation that the rest of that paragraph supports. Apply this rule to summaries, explanatory list items, captions and translations too.
 - Use complete sentences in the abstract, summaries, body, captions, explanatory bullets, methods and limitations. Give each statement a clear subject and verb. Headings, axis labels, column names, units and source links may be short. A question should make sense on its own.
 - Name the subject when a phrase such as “the rate” could mean several things. Explain unfamiliar abbreviations and classifications at first use. Describe the practical meaning of a statistical term before relying on it.
 - Specify the population, place, period and unit. Distinguish total amounts from amounts per person, budgets from spending, and current dollars from amounts adjusted for inflation. Identify the year used to express purchasing power.
@@ -13,13 +14,31 @@ Write for a colleague who understands the public issue and has no training in st
 - Explain a result once in the body. Use the caption to help readers interpret the chart. Keep technical detail in linked methods when the main text already gives enough information to understand the finding.
 - Preserve uncertainty and describe the limits of the evidence. Say when a comparison cannot establish why something happened. Check the [statistical reporting standard](STATISTICAL_REPORTING.md) before simplifying a technical claim.
 
+## Write the point first
+
+A reader who reads only the opening sentences should understand the argument in order. Give each paragraph one job. If a later sentence introduces a second finding, start another paragraph with that finding. If a later qualification would reverse or narrow the opening claim, move it into the opening sentence.
+
+- **Findings.** Name the measure and comparison. For a “how much” question, give the amount or a useful range when the evidence supports one. For a “why” question, distinguish an observed relationship from a demonstrated cause.
+- **Explanations.** State the reason first. Replace “The size of each change matters” with “Annual temperatures can rise over time when the increases outweigh more frequent declines.”
+- **Methods.** Say what the choice lets readers compare. “Using the same five stations each year keeps changes in station coverage from affecting the comparison.”
+- **Limitations.** Say what readers cannot infer. “Two years of airport records cannot establish a province-wide trend in heavy rain.”
+- **Captions.** Lead with the chart’s message, then explain how to read the marks. A figure number is a label. A chart title or section heading may ask a question, but the opening sentence must answer it.
+
+Use a precise subject and verb. For example, ask “Why did Alberta’s average temperature rise over time despite more year-to-year decreases than increases?” instead of “How can Alberta warm?” Answer with “The temperature increases added up to more than the decreases.”
+
+For “How much did Alberta’s average temperature change from one decade to the next?” lead with “Alberta’s average temperature rose by 0.05 °C to 0.84 °C in the six comparisons between complete calendar decades.” Follow with the decades that had the smallest and largest increases. Verify all values against the project’s own data before using them.
+
+## Read only the first sentences
+
+Run `python -B tools/check_openings.py README.md` from the harness root with the report path, or use the copy in the adopting project. Give a reader the numbered sentences alone. Ask them to reconstruct the conclusions and their limits without the headings, charts or supporting sentences. Then compare each opening with its full paragraph and the section question. Move a buried answer forward, replace a vague reference, or split a paragraph that makes two points. Keep the supporting evidence and citations. Include protected passages in the reading. Flag any concern for the author and leave the wording intact unless the author authorizes a specific revision. Repeat after edits and record the [reader’s interpretation](templates/comprehension-review.md#review-the-first-sentences).
+
 ## Examples
 
 These examples use hypothetical figures. Replace them with checked observations in a report.
 
 **“How far was each year from 2019?”** The question leaves readers to guess what the chart measures. A complete caption could read as follows.
 
-> **How did annual school enrolment in the district compare with 2019?** For each year from 2015 to 2025, the chart shows the percentage difference from the number of students enrolled in 2019. At 0%, enrolment matched the 2019 total. Enrolment fell from 5,600 students in 2024 to 5,400 in 2025. It was still 8% above the 2019 total of 5,000 students.
+> District enrolment in 2025 was 8% above its 2019 level despite a fall from 5,600 students in 2024 to 5,400 in 2025. The chart compares each year from 2015 to 2025 with the 2019 total of 5,000 students. At 0%, enrolment matched the 2019 total.
 
 **“The rate ended below where it started.”** Name the rate and both points in time.
 

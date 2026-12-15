@@ -2,6 +2,7 @@
 import re
 
 from check_readability import analyze
+from check_openings import verify_openings
 
 
 def check_editorial(root, review):
@@ -45,6 +46,7 @@ def check_editorial(root, review):
         answer = item.get('reading', '').strip()
         if not answer or answer not in notes:
             raise ValueError(f"Missing verified reading for {path}")
+    verify_openings(root, report, files, record, notes)
     result = analyze(report)
     print(f"Editorial review covers {len(images)} figures. Estimated grade {result['grade_level']}, "
           f"reading ease {result['flesch_ease']}, {len(result['flags'])} advisory flags.")

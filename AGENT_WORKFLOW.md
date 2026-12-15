@@ -11,6 +11,10 @@ The coordinator lists the questions, intended readers, publication formats and s
 3. Ask the reader the [comprehension questions](templates/comprehension-review.md). Save the first answers before sharing the key. Then ask the reader to summarize the report’s main finding and its limits using the full README.
 4. A verifier who did not draft the passage checks each answer against the source rows and the key. The verifier reviews the final captions, labels and alt text across exports, including the mobile layout. Record discrepancies, missing context and any unsupported inference.
 
+## Test whether the openings tell the story
+
+Give an independent reader the [first sentences](PLAIN_LANGUAGE.md#read-only-the-first-sentences) in order before revealing the full draft. Keep this task separate from the isolated figure test so neither exercise gives away the other’s answers. Ask what changed, by how much, and what remains uncertain. The verifier compares that reading with the source data and each complete paragraph. Flag the line number of any missing point or misleading simplification. Return revisions to the author and repeat the reading. Record the result in the [review notes](templates/comprehension-review.md#review-the-first-sentences).
+
 ## Resolve objections before release
 
 A material misunderstanding or a missing answer sends the passage back to its owner. Correct the text or underlying analysis, rebuild affected outputs and repeat the test with a fresh reader. Retain the initial misunderstanding and the revised answer. Withhold a finding that still requires guessing. The coordinator closes the review only after the evidence supports the wording and the release checks pass.

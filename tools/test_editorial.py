@@ -11,12 +11,14 @@ class Editorial(unittest.TestCase):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        self.text = ('![Crime](plot.png)\n\n**Figure 1. How did crime rates change?** '
+        self.text = ('![Crime](plot.png)\n\n**Figure 1. Reported crime rates rose.** '
                      'The rate rose 7.2% compared with 2019. [Data](data.csv)')
         self.answer = 'The rate was higher than in 2019.'
         self.entry = dict(subject='crime rates', unit='%', comparison='compared with 2019',
                           data='data.csv', reading=self.answer)
         self.record = dict(decision='pass', record='notes.md', figures={'plot.png': self.entry})
+        self.record['point_first'] = dict(outline='openings.txt', decision='pass', reading=self.answer)
+        (self.root / 'openings.txt').write_text('3. Reported crime rates rose.\n')
         for path in ['plot.png', 'data.csv', 'notes.md']:
             (self.root / path).write_text(self.answer)
 
@@ -44,7 +46,7 @@ class Editorial(unittest.TestCase):
 
     def test_unclosed_title(self):
         with self.assertRaisesRegex(ValueError, 'caption'):
-            self.run_check(self.text.replace('?**', '?'))
+            self.run_check(self.text.replace('rose.**', 'rose.'))
 
     def test_link_only(self):
         self.entry['subject'] = 'Data'
@@ -58,3 +60,19 @@ class Editorial(unittest.TestCase):
         self.record['decision'] = 'revise'
         with self.assertRaisesRegex(ValueError, 'Unresolved'):
             self.run_check(self.text)
+
+    def test_outline_required(self):
+        del self.record["point_first"]
+        with self.assertRaisesRegex(ValueError, "outline"):
+            self.run_check(self.text)
+
+    def test_new_paragraph_requires_review_even_with_new_report_hash(self):
+        with self.assertRaisesRegex(ValueError, "outline"):
+            self.run_check(self.text + "\n\nThe city added 20 officers.")
+
+    def test_outline_needs_a_verified_reading(self):
+        for field, value in [('decision', 'revise'), ('reading', 'Not in the notes'), ('reading', '')]:
+            with self.subTest(field=field, value=value):
+                self.record["point_first"][field] = value
+                with self.assertRaisesRegex(ValueError, 'interpretation'):
+                    self.run_check(self.text)
