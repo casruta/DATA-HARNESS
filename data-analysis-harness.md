@@ -34,6 +34,7 @@ For every data analysis, including exploratory work, create figures in Python by
 - Keep validated chart inputs in a dedicated clean-data folder separate from raw sources. Document the row keys, units, missing values and rebuild steps. Save the exact analysis or plotted rows and link them with the methodology. Show units, denominator, time period, price basis or index baseline when relevant, and source notes.
 - Reuse the repository's plotting or reporting tools and shared style. For charts, use readable labels and accessible contrast; pair colour with line style, shapes, or direct labels. Do not connect incompatible series or silently mix actuals and forecasts. Include alt text and an accessible data table or CSV.
 - Apply the Velocity-based [data visualization style guide](DATA_VISUALIZATION_STYLE.md) to every final chart in a report. Load the [Velocity preset](styles/velocity.mplstyle) when using Matplotlib. Match the guide’s type, colours, chart layout, and export settings in other renderers.
+- Follow the [aligned bar values rule](DATA_VISUALIZATION_STYLE.md#aligned-bar-values) for exploratory and published charts. Check the rendered row or column before release.
 - Keep the analytical data separate from styling. Use the repository's documented build and existing tests. Where applicable, verify that coverage, labels, source fields, and values agree across outputs, then inspect the rendered result at its intended reading size.
 
 ### GitHub README report

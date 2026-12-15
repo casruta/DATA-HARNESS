@@ -42,7 +42,7 @@ Follow [the data analysis harness](docs/data-analysis-harness.md) for evidence,
 presentation, writing and review. Apply the [public records guide](docs/PUBLIC_RECORDS.md). Before research, follow
 [tool selection](docs/TOOL_SELECTION.md). Use the project-specific scope, source paths,
 build commands and review requirements documented in this repository.
-Create figures in Python by default, including during exploration. Use the Velocity White Papers theme for every graphic.
+Create figures in Python by default, including during exploration. Use the Velocity White Papers theme for every graphic. Align bar values below categories or in a right-hand column.
 Keep validated chart inputs in a dedicated folder separate from raw sources.
 Use the root README as the report for analyses published on GitHub. Apply the
 [data visualization style guide](docs/DATA_VISUALIZATION_STYLE.md) to final charts.
