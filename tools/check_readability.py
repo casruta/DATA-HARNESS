@@ -15,6 +15,51 @@ FRAGMENT = re.compile(r"^(?:changes? (?:in|from|since)|(?:each|both) \w+ compare
                       r"an? (?:increase|decline|decrease) of)\b", re.I)
 
 
+def protected_parts(text):
+    """Return style-checkable lines and protected passages in source order."""
+    lines = text.splitlines(keepends=True)
+    start = 0
+    whole = False
+    if lines and lines[0].strip().lstrip('\ufeff') == '---':
+        for i, line in enumerate(lines[1:], 1):
+            if line.strip() in ('---', '...'):
+                start = i + 1
+                break
+        field = r"""^authorship\s*:\s*(['"]?)human-written\1\s*(?:#.*)?$"""
+        whole = any(re.fullmatch(field, line.rstrip()) for line in lines[1:start-1 if start else None])
+        if whole and not start:
+            raise ValueError('Unclosed human-written front matter')
+    first = next((s.strip().lstrip('\ufeff') for s in lines[start:] if s.strip()), '')
+    if whole or first == '<!-- my-words-file -->':
+        return '', [text]
+    visible = ['\n'] * start
+    blocks = []
+    opened = fence = None
+    for i, line in enumerate(lines[start:], start):
+        row = line.strip().lstrip('\ufeff')
+        if fence:
+            if re.fullmatch(fence, row):
+                fence = None
+        elif match := re.match(r'(`{3,}|~{3,})', row):
+            delimiter = match[1]
+            fence = delimiter[0] + '{' + str(len(delimiter)) + ',}'
+        elif row == '<!-- my-words -->':
+            if opened is not None:
+                raise ValueError(f'Nested my-words marker on line {i+1}')
+            opened = i
+        elif row == '<!-- /my-words -->':
+            if opened is None:
+                raise ValueError(f'Unexpected closing my-words marker on line {i+1}')
+            blocks.append(''.join(lines[opened:i+1]))
+            opened = None
+        elif re.match(r'<!--\s*/?my-words\b', row):
+            raise ValueError(f'Check my-words marker on line {i+1}')
+        visible.append('\n' if opened is not None else line)
+    if opened is not None:
+        raise ValueError(f'Unclosed my-words marker on line {opened+1}')
+    return ''.join(visible), blocks
+
+
 def prose(text):
     """Yield paragraphs with their starting line, including list items and captions."""
     fence, lines, start = '', [], 0
@@ -53,6 +98,7 @@ def syllables(token):
 
 
 def analyze(text):
+    text, blocks = protected_parts(text)
     flags, seen = [], set()
     words = sentences = sounds = 0
     for line, paragraph in prose(text):
@@ -86,11 +132,19 @@ def analyze(text):
         length, density = words / sentences, sounds / words
         ease = round(206.835 - 1.015 * length - 84.6 * density, 1)
         grade = round(0.39 * length + 11.8 * density - 15.59, 1)
-    return dict(words=words, sentences=sentences, flesch_ease=ease, grade_level=grade, flags=flags)
+    return dict(protected_blocks=len(blocks), words=words, sentences=sentences, flesch_ease=ease, grade_level=grade, flags=flags)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('report', type=Path)
+    parser.add_argument('--before', type=Path, help='Compare protected text against the original')
     args = parser.parse_args()
-    print(json.dumps(analyze(args.report.read_text(encoding='utf8')), indent=2, ensure_ascii=False))
+    text = args.report.read_text(encoding='utf8')
+    result = analyze(text)
+    if args.before:
+        original = args.before.read_text(encoding='utf8')
+        result['protected_changes'] = protected_parts(original)[1] != protected_parts(text)[1]
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    if result.get('protected_changes'):
+        parser.exit(1, 'Review protected changes against the author’s instructions.\n')

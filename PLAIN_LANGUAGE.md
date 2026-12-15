@@ -1,5 +1,7 @@
 # Writing for readers who are new to the data
 
+Before editing or regenerating text, follow [Protect my words](data-analysis-harness.md#protect-my-words). Keep protected passages out of style rewrites.
+
 Write for a colleague who understands the public issue and has no training in statistics. Keep every fact and qualification needed to interpret a finding. Shorten the explanation only when the reader can still tell what changed, by how much and compared with what.
 
 ## Write the report

@@ -8,6 +8,10 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 [Public records guide](PUBLIC_RECORDS.md) · [Source register](tools/sources.csv) · [Snapshot checker](tools/check_sources.py)
 
+## Your own writing
+
+Say **My words:** before your text in chat. To keep the same protection in a saved file, see [Protect my words](data-analysis-harness.md#protect-my-words). Only clear typos and punctuation errors may be corrected unless you specifically request a broader change.
+
 ## Workflow
 
 | Stage | What the harness asks you to do |
@@ -38,6 +42,7 @@ Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends
 ```markdown
 ## Data analysis
 
+Apply [Protect my words](docs/data-analysis-harness.md#protect-my-words) before editing or regenerating text.
 Follow [the data analysis harness](docs/data-analysis-harness.md) for evidence,
 presentation, writing and review. Apply the [public records guide](docs/PUBLIC_RECORDS.md). Before research, follow
 [tool selection](docs/TOOL_SELECTION.md). Use the project-specific scope, source paths,
