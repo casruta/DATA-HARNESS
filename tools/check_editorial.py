@@ -1,7 +1,7 @@
 """Check reviewed Markdown, chart captions and their linked evidence."""
 import re
 
-from check_readability import analyze, GROUP_QUESTION, GROUP_QUESTION_FR, show_attribution, show_voice
+from check_readability import analyze, ATTRIBUTION_PATTERNS, show_attribution, show_voice
 from check_openings import verify_openings
 
 
@@ -48,8 +48,8 @@ def check_editorial(root, review):
             raise ValueError(f"Missing verified reading for {path}")
     verify_openings(root, report, files, record, notes)
     result = analyze(report)
-    show_attribution(root / 'README.md', [flag for flag in result['flags']
-                     if flag['issue'] in (GROUP_QUESTION, GROUP_QUESTION_FR)])
+    questions = {question for _, question in ATTRIBUTION_PATTERNS}
+    show_attribution(root / 'README.md', [flag for flag in result['flags'] if flag['issue'] in questions])
     show_voice(root / 'README.md', result['flags'])
     print(f"Editorial review covers {len(images)} figures. Estimated grade {result['grade_level']}, "
           f"reading ease {result['flesch_ease']}, {len(result['flags'])} advisory flags.")

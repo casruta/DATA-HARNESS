@@ -53,6 +53,8 @@ When publishing a data analysis on GitHub, use the adopting repository's root `R
 
 **Write in the active voice whenever possible.** Ask “Who did what?” Name the actor and use a direct verb. Follow the [active voice rules](PLAIN_LANGUAGE.md#active-voice) when drafting and reviewing each language edition. Never invent an actor or turn an association into a cause.
 
+**Lead findings about decisions with the people or institutions that acted.** Ask “Who made the decision?” An opening such as “I identified 14 proposals that stopped” names the researcher and hides the decision makers. Reserve first person for the author’s work and the limits of the evidence. Check the opening on its own in every edition.
+
 **When a draft credits “a group” with an outcome, stop and ask “A group of who, or a group of what?”** Answer from the primary record in the passage itself. Identify the participants, what they did and who made the decision. [Review attribution](templates/comprehension-review.md#review-attribution) before approving the draft.
 
 Apply the [plain-language standard](PLAIN_LANGUAGE.md) throughout the report. Write complete sentences in explanatory prose, bullets and captions. Name what changed and what the reader should compare it with. When shortening a passage, keep the context needed to interpret the finding. Test comprehension before publication and after substantive edits.

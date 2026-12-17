@@ -42,6 +42,8 @@ Read the headline, first sentences and captions alone. Ask a reader to name the 
 
 Prefer active voice in titles, summaries, findings, methods, captions, tables and translations. Ask “Who did what?” Put the person or institution that acted before the verb. For your own calculations, use “I” in English and “je” in French. A measurement can also take an active verb, as in “Spending fell 6%.”
 
+When a finding reports a decision, ask “Who made the decision?” Read the opening on its own. “I identified six proposals that stopped” puts the researcher first and hides the decision. Write “Ministers refused six proposals” if the record supports it. For a mixed total, identify the kinds of decision makers in the opening and immediately give the names, actions and counts for each category. Separate the person who objected from the authority that ruled and anyone who later ended the project. Keep “I” for methods and limits such as “I found no evidence that the objections caused the withdrawal.”
+
 | Draft | Revision when the record supports it |
 | --- | --- |
 | The permit was revoked. | Ontario’s Environmental Review Tribunal revoked the permit. |

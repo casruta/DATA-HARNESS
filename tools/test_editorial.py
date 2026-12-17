@@ -42,6 +42,11 @@ class Editorial(unittest.TestCase):
         self.assertIn('README.md:3: Who did what?', output.getvalue())
         self.assertIn('The permit was revoked.', output.getvalue())
 
+    def test_decision_question_reaches_editor(self):
+        with redirect_stdout(StringIO()) as output:
+            self.run_check(self.text.replace(' [Data]', ' I identified two projects that stopped. [Data]'))
+        self.assertIn('README.md:3: Who made the decision?', output.getvalue())
+
     def test_stale(self):
         self.run_check(self.text)
         with self.assertRaisesRegex(ValueError, 'Renew'):

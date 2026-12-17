@@ -40,6 +40,8 @@ Run `python -B docs/tools/check_readability.py --check-attribution README.md` on
 2. Check each answer against the primary record. Distinguish filing an objection, winning a ruling and causing the final outcome. A missing name or an unsupported link between events requires a revision or an explicit statement of the evidence limit.
 3. Record the passage, source location, correction and reader’s second answer. If the wording is justified, record why, for example a verbatim quotation or a defined aggregate. Withhold approval while any attribution remains unresolved.
 
+The attribution scan also asks “Who made the decision?” for common English and French findings that put the author before a decision, such as “I identified proposals that stopped.” Cover the rest of the paragraph and ask the reader who acted and what they did. For a total, verify the breakdown immediately after the opening. Keep methods, quotations and statements about missing evidence accurate. Review the meaning even when no pattern matches.
+
 ## Review active voice
 
 Run `python -B docs/tools/check_readability.py --check-active-voice README.md` on each draft and translation. The tool prints a question and the passage for common passive constructions in English and French. It can miss indirect wording or flag a description of a state.

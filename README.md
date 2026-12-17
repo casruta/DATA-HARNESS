@@ -74,9 +74,9 @@ A checksum detects edits after review. It cannot establish that prose is true. R
 
 ## Check the writing
 
-Before approving a draft, run `python -B docs/tools/check_readability.py --check-attribution README.md`. The command asks “A group of who, or a group of what?” and exits 1 when it finds a possible unnamed group. It recognizes common English and French phrases. Follow the [attribution review](templates/comprehension-review.md#review-attribution) to resolve each question. The regular editorial check also prints these questions. A reviewer decides whether the evidence supports the attribution.
+Before approving a draft, run `python -B docs/tools/check_readability.py --check-attribution README.md`. The command asks “A group of who, or a group of what?” for unnamed groups and “Who made the decision?” when the author’s wording obscures a decision. Either prompt returns exit status 1. It recognizes common English and French phrases. Follow the [attribution review](templates/comprehension-review.md#review-attribution) to resolve each question. The regular editorial check also prints these questions. A reviewer decides whether the evidence supports the attribution.
 
-Use [active voice](PLAIN_LANGUAGE.md#active-voice) whenever possible. Run `python -B docs/tools/check_readability.py --check-active-voice README.md` to inspect possible passive sentences in English or French. You can combine this option with `--check-attribution`. Voice prompts are advisory. The attribution check still exits 1 for unresolved group labels.
+Use [active voice](PLAIN_LANGUAGE.md#active-voice) whenever possible. Run `python -B docs/tools/check_readability.py --check-active-voice README.md` to inspect possible passive sentences in English or French. You can combine this option with `--check-attribution`. Voice prompts are advisory.
 
 Run `python -B docs/tools/check_readability.py README.md` from the adopting project. The JSON output lists possible fragments, unclear comparisons, unfamiliar abbreviations and long sentences. Estimated Flesch scores use English vowel groups and treat numbers as one syllable. Review the flagged passages in context. Scores and flags alone never block publication.
 

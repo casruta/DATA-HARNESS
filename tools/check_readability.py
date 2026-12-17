@@ -90,8 +90,26 @@ def review_flags(text, patterns):
                     break
 
 
+# A grammatically active author can still hide the actor behind a decision.
+# Limit this to reported outcomes so methods and observations remain in first person.
+DECISION_QUESTION = 'Who made the decision? Lead with the actor and the outcome.'
+DECISION_QUESTION_FR = 'Qui a pris la décision ? Nommez d’abord le responsable et précisez sa décision.'
+INDIRECT_DECISION = re.compile(
+    r"^I (?:identified|found|counted|recorded|noted)\s+(?:that\s+)?"
+    r"(?:\w+\s+){0,4}(?:proposals?|projects?|permits?|applications?|approvals?)\s+"
+    r"(?:(?:that|which)\s+)?(?:stopped|ended|lost approval|fell through|"
+    r"(?:was|were|had been) (?:rejected|approved|denied|withdrawn|overturned|revoked|abandoned))\b", re.I)
+INDIRECT_DECISION_FR = re.compile(
+    r"^J['’]ai (?:recensé|identifié|relevé|compté|constaté)\s+(?:que\s+)?"
+    r"(?:\w+\s+){0,4}(?:projets?|propositions?|permis|demandes?|autorisations?)\s+"
+    r"(?:qui\s+)?(?:(?:a|ont) (?:pris fin|perdu leur autorisation|perdu son autorisation)|"
+    r"(?:(?:a|ont) été )?(?:rejeté|refusé|annulé|retiré|abandonné|approuvé)e?s?)\b", re.I)
+ATTRIBUTION_PATTERNS = ((GROUP, GROUP_QUESTION), (GROUP_FR, GROUP_QUESTION_FR),
+                        (INDIRECT_DECISION, DECISION_QUESTION), (INDIRECT_DECISION_FR, DECISION_QUESTION_FR))
+
+
 def attribution_flags(text):
-    return review_flags(text, ((GROUP, GROUP_QUESTION), (GROUP_FR, GROUP_QUESTION_FR)))
+    return review_flags(text, ATTRIBUTION_PATTERNS)
 
 
 def active_voice_flags(text):
@@ -107,7 +125,7 @@ def show_voice(path, flags):
 def show_attribution(path, flags):
     for flag in flags:
         print(f"{path}:{flag['line']}: {flag['issue']} {flag['text']}")
-    if flags:
+    if any(flag['issue'] in (GROUP_QUESTION, GROUP_QUESTION_FR) for flag in flags):
         print("Identify the people or organizations, their actions and who decided. "
               "Check the source. If it does not identify them, say so.")
 
@@ -163,7 +181,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('report', type=Path)
     parser.add_argument('--check-attribution', action='store_true',
-                        help='Print group questions only and exit 1 if any need review.')
+                        help='Print attribution questions and exit 1 if any need review.')
     parser.add_argument('--check-active-voice', action='store_true',
                         help='Print possible passive sentences for editorial review (advisory).')
     args = parser.parse_args()
