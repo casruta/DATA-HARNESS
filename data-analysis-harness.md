@@ -51,6 +51,8 @@ When publishing a data analysis on GitHub, use the adopting repository's root `R
 
 **Use “I” for the author’s own work in a single-author analysis.** Name the people or institutions responsible for other actions. The [author voice and attribution rules](PLAIN_LANGUAGE.md#author-voice-and-attribution) take precedence over the government team voice and pronoun checklist in the reproduced Velocity guide below. Preserve the wording of direct quotations.
 
+**Write in the active voice whenever possible.** Ask “Who did what?” Name the actor and use a direct verb. Follow the [active voice rules](PLAIN_LANGUAGE.md#active-voice) when drafting and reviewing each language edition. Never invent an actor or turn an association into a cause.
+
 **When a draft credits “a group” with an outcome, stop and ask “A group of who, or a group of what?”** Answer from the primary record in the passage itself. Identify the participants, what they did and who made the decision. [Review attribution](templates/comprehension-review.md#review-attribution) before approving the draft.
 
 Apply the [plain-language standard](PLAIN_LANGUAGE.md) throughout the report. Write complete sentences in explanatory prose, bullets and captions. Name what changed and what the reader should compare it with. When shortening a passage, keep the context needed to interpret the finding. Test comprehension before publication and after substantive edits.

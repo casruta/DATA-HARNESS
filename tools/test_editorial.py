@@ -36,6 +36,12 @@ class Editorial(unittest.TestCase):
         self.assertIn('README.md:3: A group of who, or a group of what? A group appealed.',
                       output.getvalue())
 
+    def test_active_voice_review_shows_the_sentence(self):
+        with redirect_stdout(StringIO()) as output:
+            self.run_check(self.text.replace(' [Data]', ' The permit was revoked. [Data]'))
+        self.assertIn('README.md:3: Who did what?', output.getvalue())
+        self.assertIn('The permit was revoked.', output.getvalue())
+
     def test_stale(self):
         self.run_check(self.text)
         with self.assertRaisesRegex(ValueError, 'Renew'):

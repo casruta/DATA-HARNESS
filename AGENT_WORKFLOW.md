@@ -15,6 +15,10 @@ The coordinator lists the questions, intended readers, publication formats and s
 
 Before sign-off, run the [attribution review](templates/comprehension-review.md#review-attribution). When the draft says “a group”, ask “A group of who, or a group of what?” The editor checks the primary record first. Ask the author only if the evidence available leaves a material question unanswered. The reader must be able to identify who acted and who decided from the passage. Return unclear claims for revision and verify each correction against its source.
 
+## Prefer active sentences
+
+The writer follows the [active voice rules](PLAIN_LANGUAGE.md#active-voice) from the first draft. The editor [reviews possible passive sentences](templates/comprehension-review.md#review-active-voice) and checks the rest of the text for hidden actors and weak verbs. The verifier checks that each revision preserves the source’s meaning, uncertainty and assignment of responsibility.
+
 ## Test whether the openings tell the story
 
 Give an independent reader the [first sentences](PLAIN_LANGUAGE.md#read-only-the-first-sentences) in order before revealing the full draft. Keep this task separate from the isolated figure test so neither exercise gives away the other’s answers. Ask what changed, by how much, and what remains uncertain. The verifier compares that reading with the source data and each complete paragraph. Flag the line number of any missing point or misleading simplification. Return revisions to the author and repeat the reading. Record the result in the [review notes](templates/comprehension-review.md#review-the-first-sentences).

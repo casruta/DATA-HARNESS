@@ -38,6 +38,20 @@ For an aggregate, define who the count includes. If the source withholds names, 
 
 Read the headline, first sentences and captions alone. Ask a reader to name the actor, the action and the limit on attribution. Check plural pronouns flagged by the English readability scan in context, including quoted speech and collective bylines. Review tables and translations separately.
 
+## Active voice
+
+Prefer active voice in titles, summaries, findings, methods, captions, tables and translations. Ask “Who did what?” Put the person or institution that acted before the verb. For your own calculations, use “I” in English and “je” in French. A measurement can also take an active verb, as in “Spending fell 6%.”
+
+| Draft | Revision when the record supports it |
+| --- | --- |
+| The permit was revoked. | Ontario’s Environmental Review Tribunal revoked the permit. |
+| A comparison was made between the two years. | I compared the two years. |
+| Les résultats ont été publiés par Statistique Canada. | Statistique Canada a publié les résultats. |
+
+Replace vague subjects and phrases like “a decision was made” with a named actor and the action. Check whether the record supports “requested”, “recommended”, “approved” or “withdrew”. Keep the distinction between participating, deciding and causing an outcome. If the evidence only shows that two measures moved together, describe that relationship.
+
+Keep direct quotations intact. Use passive voice when the evidence leaves the actor unknown, identifying someone would breach privacy, or the result matters more and readers can still tell who acted. Check the meaning in context. For example, “The rate was lower” describes a state. Review [possible passive sentences](templates/comprehension-review.md#review-active-voice) before publication.
+
 ## Compact headings
 
 Use one H1 for the research question or report title (5–12 words). Write H2 section headings as short noun phrases (1–4 words). Use H3 for distinct comparisons within a section (2–5 words). Keep figure titles to 3–8 words. Use sentence case throughout and stop at H3. Treat word counts as targets, especially in translation or when a proper name needs more space.

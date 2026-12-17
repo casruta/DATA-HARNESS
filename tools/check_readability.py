@@ -1,4 +1,4 @@
-"""Report advisory English prose diagnostics for a Markdown file.
+"""Check English and French attribution and voice, and estimate English readability.
 
 This is a heuristic scan, not a grammar test. Vowel groups approximate syllables.
 Numbers count as one word and one syllable. Check the rendered text separately.
@@ -64,16 +64,44 @@ def prose(text, *, include_labels=False):
             lines.append(row)
 
 
-def attribution_flags(text):
-    """Ask for identification without trying to infer names or causality."""
+VOICE_QUESTION = 'Who did what? Use active voice if the record identifies the actor.'
+VOICE_QUESTION_FR = 'Qui a fait quoi ? Privilégiez la voix active si la source identifie la personne ou l’organisme.'
+# Look for common passive constructions. Linking verbs and active French
+# compounds such as "est passé" need no rewrite. A reviewer makes the final call.
+PASSIVE = re.compile(
+    r"\b(?:am|is|are|was|were|be|been|being)\s+(?:(?:not|never|[a-z]+ly)\s+){0,2}"
+    r"(?:[a-z]{2,}ed|given|made|taken|written|shown|built|held|sent|paid|spent|"
+    r"chosen|overseen|found|set|put|led|won|done|known|brought|cut|drawn|kept|told)\b", re.I)
+PASSIVE_FR = re.compile(
+    r"(?<!\bse )(?<!s’)(?<!s')\b(?:est|sont|était|étaient|été|être|sera|seront|serait|seraient)\s+"
+    r"(?:(?:pas|jamais|[a-zéè]+ment)\s+){0,2}"
+    r"(?!ltée\b)(?:(?!(?:pass|entr|rest|arriv|tomb|all|mont|retourn|décéd)é)[a-zÀ-ÿ]{2,}é|"
+    r"pris|mis|soumis|admis|exclu|inclus|fait|écrit|construit|rendu|retenu|prévu|défini)e?s?\b", re.I)
+
+
+def review_flags(text, patterns):
+    """Show editors the original sentence, even when it contains a quotation."""
     for line, paragraph in prose(text, include_labels=True):
-        # Mask quoted speech without changing offsets for the displayed excerpt.
         masked = re.sub(r'“[^”]*”|"[^"]*"|«[^»]*»', lambda m: '_' * len(m[0]), paragraph)
         for sentence in re.finditer(r'\S.*?(?:[.!?](?=\s)|$)', masked):
-            for pattern, question in ((GROUP, GROUP_QUESTION), (GROUP_FR, GROUP_QUESTION_FR)):
+            for pattern, question in patterns:
                 if pattern.search(sentence[0]):
                     yield dict(line=line, issue=question, text=paragraph[sentence.start():sentence.end()])
                     break
+
+
+def attribution_flags(text):
+    return review_flags(text, ((GROUP, GROUP_QUESTION), (GROUP_FR, GROUP_QUESTION_FR)))
+
+
+def active_voice_flags(text):
+    return review_flags(text, ((PASSIVE, VOICE_QUESTION), (PASSIVE_FR, VOICE_QUESTION_FR)))
+
+
+def show_voice(path, flags):
+    for flag in flags:
+        if flag['issue'] in (VOICE_QUESTION, VOICE_QUESTION_FR):
+            print(f"{path}:{flag['line']}: {flag['issue']} {flag['text']}")
 
 
 def show_attribution(path, flags):
@@ -92,7 +120,7 @@ def syllables(token):
 
 
 def analyze(text):
-    flags, seen = list(attribution_flags(text)), set()
+    flags, seen = [*attribution_flags(text), *active_voice_flags(text)], set()
     words = sentences = sounds = 0
     for line, paragraph in prose(text):
         for sentence in re.split(r'(?<=[.!?])\s+', paragraph):
@@ -136,10 +164,16 @@ if __name__ == '__main__':
     parser.add_argument('report', type=Path)
     parser.add_argument('--check-attribution', action='store_true',
                         help='Print group questions only and exit 1 if any need review.')
+    parser.add_argument('--check-active-voice', action='store_true',
+                        help='Print possible passive sentences for editorial review (advisory).')
     args = parser.parse_args()
     text = args.report.read_text(encoding='utf8')
-    if args.check_attribution:
-        flags = list(attribution_flags(text))
-        show_attribution(args.report, flags)
-        raise SystemExit(1 if flags else 0)
-    print(json.dumps(analyze(text), indent=2, ensure_ascii=False))
+    questions = list(attribution_flags(text)) if args.check_attribution else []
+    if questions:
+        show_attribution(args.report, questions)
+    if args.check_active_voice:
+        show_voice(args.report, active_voice_flags(text))
+    if not args.check_attribution and not args.check_active_voice:
+        print(json.dumps(analyze(text), indent=2, ensure_ascii=False))
+    if questions:
+        raise SystemExit(1)
