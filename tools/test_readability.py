@@ -25,6 +25,15 @@ class Readability(unittest.TestCase):
         self.assertEqual(data['flesch_ease'], 118.2)
         self.assertEqual(data['grade_level'], -2.2)
 
+    def test_single_author_voice(self):
+        def voice(text):
+            return [f for f in analyze(text)['flags'] if 'author voice' in f['issue']]
+
+        self.assertFalse(voice('I checked my estimates against US records.'))
+        self.assertFalse(voice('The court granted permission. [Source](https://example.org/we)'))
+        self.assertEqual(len(voice('We checked our totals. The error surprised us.')), 2)
+        self.assertEqual(len(voice('We’ve compared the samples.')), 1)
+
     def test_advisories(self):
         data = analyze('- Changes in crime.\n- EPS ' + 'and ' * 31 + 'more.')
         self.assertEqual(len(data['flags']), 3)

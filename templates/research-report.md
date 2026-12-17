@@ -12,7 +12,7 @@
 
 ## Introduction
 
-[Explain the question, scope and reason for choosing this comparison.]
+[Explain the question, scope and reason for choosing this comparison. Use “I” for your own work as a single author.]
 
 ## Data sources
 
@@ -26,7 +26,7 @@
 
 ### [Subject of comparison]
 
-[Lead with the finding. Place the chart here, followed by its numbered caption and a link to the plotted data.]
+[Lead with the finding. Where relevant, identify who asked for what, who decided and what happened next. Place the chart here, followed by its numbered caption and a link to the plotted data.]
 
 ## Disclosures
 

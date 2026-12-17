@@ -70,6 +70,9 @@ def analyze(text):
                 issues.append('over 30 words')
             if VAGUE.search(sentence):
                 issues.append('check comparison or referent')
+            # A quotation or genuine team byline may justify the plural.
+            if re.search(r'\b(?!(?:US)\b)(?i:we|us|our|ours|ourselves)\b', sentence):
+                issues.append('check author voice and use I for single-author work')
             for match in re.finditer(r'\b[A-Z]{2,}\b', sentence):
                 acronym = match.group()
                 if acronym in seen:

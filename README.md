@@ -24,6 +24,8 @@ Every public data report follows the same [seven sections](PLAIN_LANGUAGE.md#dat
 
 ## Point-first writing
 
+Use [first-person singular](PLAIN_LANGUAGE.md#author-voice-and-attribution) for a single author’s methods. Name each decision-maker and describe the outcome. Check the wording against the scope of the question, especially when several parties share a result.
+
 Use [compact headings](PLAIN_LANGUAGE.md#compact-headings) to name the subject. Open each section with its main point. Follow the [paragraph layout](PLAIN_LANGUAGE.md#paragraph-layout) for Markdown and web articles. Start every paragraph with the point the reader should remember. Run `python -B tools/check_openings.py path/to/README.md` to read the openings in sequence. Follow the [writing standard](PLAIN_LANGUAGE.md#write-the-point-first) and [review instructions](templates/comprehension-review.md#review-the-first-sentences). Projects upgrading an existing README release must add the reviewed outline to `reviewed_files` and complete `editorial.point_first` in `review.json` before the next release check.
 
 ## Trends and revisions

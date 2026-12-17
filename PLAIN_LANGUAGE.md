@@ -24,6 +24,16 @@ When editing, compare the original and revised prose lengths and keep them close
 
 Run `python -B docs/tools/check_structure.py README.md` in the adopting project before publication. The check covers structure and chart placement. Review each source, calculation, caption and link separately.
 
+## Author voice and attribution
+
+Use “I”, “me” and “my” when describing your own analysis as a single author. In French use “je”, “j’” and the corresponding singular forms. State findings directly when the subject is known. Describe assistance and independent checks accurately. AI assistance does not create a plural byline. Reserve “we” for actual joint authorship. Preserve quotations and official names.
+
+Match the question to the evidence. If you selected disputed cases, say how many and identify the period. If a reader asks who changed an outcome, name the participant, the request, the authority, the action taken and what happened next. Link the ruling or primary record. Separate evidence that a group participated from evidence that its request affected the result.
+
+For example, replace “The records show which decisions changed” with a specific account such as “The tribunal revoked the permit after the association appealed. The company obtained a new permit the following year.” A reader should be able to identify the outcome and tell whether it lasted.
+
+Read the headline, first sentences and captions alone. Ask a reader to name the actor, the action and the limit on attribution. Check plural pronouns flagged by the English readability scan in context, including quoted speech and collective bylines. Review tables and translations separately.
+
 ## Compact headings
 
 Use one H1 for the research question or report title (5–12 words). Write H2 section headings as short noun phrases (1–4 words). Use H3 for distinct comparisons within a section (2–5 words). Keep figure titles to 3–8 words. Use sentence case throughout and stop at H3. Treat word counts as targets, especially in translation or when a proper name needs more space.
@@ -82,7 +92,7 @@ These examples use hypothetical figures. Replace them with checked observations 
 
 **“Both endpoint years are available.”** Explain what the missing information allows the reader to compare.
 
-> The district reported its spending in 2019 and 2025, so we can compare those two years. The district did not report spending in 2022, so we cannot calculate how much spending changed from 2022 to 2023.
+> The district reported its spending in 2019 and 2025, so I can compare those two years. The district did not report spending in 2022, so I cannot calculate how much spending changed from 2022 to 2023.
 
 ## Decide whether the draft is ready
 
