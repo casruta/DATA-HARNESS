@@ -65,6 +65,8 @@ Use [compact headings](PLAIN_LANGUAGE.md#compact-headings) for reports and mirro
 
 **Put the point first in every paragraph.** Answer a section’s question in the first sentence. Each subsequent paragraph must open with its own finding, reason, method or limit. Keep essential qualifications in that sentence. Follow the [first-sentence review](PLAIN_LANGUAGE.md#read-only-the-first-sentences) before release. Block publication if the openings alone misrepresent the findings or leave the reader guessing. Record the [review evidence](templates/comprehension-review.md#review-the-first-sentences) for each revised report.
 
+**Check meaning in context.** Build a [source lexicon](LEXICON.md) before drafting. Check the unit, actor, action, object and subsequent outcome. Follow the [semantic review](SEMANTIC_REVIEW.md) for paragraph logic and bilingual checks.
+
 The text below reproduces the editorial sections of Janak Alford's [Velocity White Papers Volume Two style guide](https://github.com/GovAlta/THE-VELOCITY-WHITE-PAPERS/blob/ab4ce6dea46b9a02c065391797e9ffeefcd1446d/style-guide/01-style-guide.md) under the Government of Alberta's MIT license.
 
 For other projects, apply the guide's references to the author, team and source material to the corresponding people and sources in the adopting project. Use the paper structure for white papers and follow this harness for official data sources, verification and presentation approvals.

@@ -38,7 +38,7 @@ Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends
 
     ```sh
     mkdir -p "${DEST:?Set DEST to the target docs directory}"
-    cp -R data-analysis-harness.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
+    cp -R data-analysis-harness.md LEXICON.md SEMANTIC_REVIEW.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
     python -B "$DEST/tools/check_release.py"
     ```
 
@@ -75,6 +75,8 @@ A checksum detects edits after review. It cannot establish that prose is true. R
 ## Check the writing
 
 Before approving a draft, run `python -B docs/tools/check_readability.py --check-attribution README.md`. The command asks “A group of who, or a group of what?” for unnamed groups and “Who made the decision?” when the author’s wording obscures a decision. Either prompt returns exit status 1. It recognizes common English and French phrases. Follow the [attribution review](templates/comprehension-review.md#review-attribution) to resolve each question. The regular editorial check also prints these questions. A reviewer decides whether the evidence supports the attribution.
+
+Build a [source lexicon](LEXICON.md) before drafting. Connect the [semantic review](SEMANTIC_REVIEW.md) to the project adapter to check terminology, paragraph logic and independent readings.
 
 Use [active voice](PLAIN_LANGUAGE.md#active-voice) whenever possible. Run `python -B docs/tools/check_readability.py --check-active-voice README.md` to inspect possible passive sentences in English or French. You can combine this option with `--check-attribution`. Voice prompts are advisory.
 
