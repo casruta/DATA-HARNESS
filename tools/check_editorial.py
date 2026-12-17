@@ -1,6 +1,7 @@
 """Check reviewed Markdown, chart captions and their linked evidence."""
 import re
 
+from check_ai_writing import passages, show_flags, writing_flags
 from check_readability import analyze, ATTRIBUTION_PATTERNS, show_attribution, show_voice
 from check_openings import verify_openings
 
@@ -47,6 +48,7 @@ def check_editorial(root, review):
         if not answer or answer not in notes:
             raise ValueError(f"Missing verified reading for {path}")
     verify_openings(root, report, files, record, notes)
+    show_flags(root / 'README.md', writing_flags(passages(report)))
     result = analyze(report)
     questions = {question for _, question in ATTRIBUTION_PATTERNS}
     show_attribution(root / 'README.md', [flag for flag in result['flags'] if flag['issue'] in questions])

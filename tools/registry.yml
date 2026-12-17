@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "review_date": "2026-12-08",
+  "review_date": "2026-12-17",
   "tools": [
     {
       "id": "statcan-wds",
@@ -89,6 +89,28 @@
       "tested_version": null,
       "benchmark": null,
       "installation_policy": "Install only for a selected task after compatibility review."
+    },
+    {
+      "id": "tmr-onnx",
+      "capability": "Optional local English AI text classifier",
+      "source": "https://huggingface.co/onnx-community/tmr-ai-text-detector-ONNX",
+      "status": "candidate",
+      "use_when": "Choose passages for manual review of English prose.",
+      "limitations": "Unknown false positive and false negative rates on edited Canadian research articles. Never use to assign authorship.",
+      "tested_version": "b9aa251e5bcda7e429fcc936767d921435945b60",
+      "benchmark": null,
+      "installation_policy": "Explicit preparation only. Verify pinned hashes before offline inference."
+    },
+    {
+      "id": "mmbert-fr-onnx",
+      "capability": "Optional local French AI text classifier",
+      "source": "https://huggingface.co/alexis974/detecteur-ia-fr",
+      "status": "candidate",
+      "use_when": "Choose passages for manual review of French prose.",
+      "limitations": "Unknown false positive and false negative rates on edited Canadian research articles. Never use to assign authorship.",
+      "tested_version": "d0de1a6b784671d31dc726dc0b782f604a8bca63",
+      "benchmark": null,
+      "installation_policy": "Explicit preparation only. Verify pinned hashes before offline inference."
     }
   ]
 }

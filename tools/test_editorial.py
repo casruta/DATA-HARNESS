@@ -47,6 +47,13 @@ class Editorial(unittest.TestCase):
             self.run_check(self.text.replace(' [Data]', ' I identified two projects that stopped. [Data]'))
         self.assertIn('README.md:3: Who made the decision?', output.getvalue())
 
+    def test_assistant_remnant_is_advisory(self):
+        with (self.root / 'openings.txt').open('a') as outline:
+            outline.write('5. As an AI assistant, I can help.\n')
+        with redirect_stdout(StringIO()) as output:
+            self.run_check(self.text + '\n\nAs an AI assistant, I can help.')
+        self.assertIn('README.md:5: assistant_reply', output.getvalue())
+
     def test_stale(self):
         self.run_check(self.text)
         with self.assertRaisesRegex(ValueError, 'Renew'):

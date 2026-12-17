@@ -78,6 +78,10 @@ Before approving a draft, run `python -B docs/tools/check_readability.py --check
 
 Use [active voice](PLAIN_LANGUAGE.md#active-voice) whenever possible. Run `python -B docs/tools/check_readability.py --check-active-voice README.md` to inspect possible passive sentences in English or French. You can combine this option with `--check-attribution`. Voice prompts are advisory.
 
+## AI writing review
+
+Run `python -B tools/check_ai_writing.py --language en draft.md` to find stray assistant replies, citation placeholders and repetitive prose. See the [review instructions and optional local detectors](templates/ai-writing-review.md) for English and French. Verify assistance from the drafting record. No classifier sets a publication label or decides whether a draft can ship.
+
 Run `python -B docs/tools/check_readability.py README.md` from the adopting project. The JSON output lists possible fragments, unclear comparisons, unfamiliar abbreviations and long sentences. Estimated Flesch scores use English vowel groups and treat numbers as one syllable. Review the flagged passages in context. Scores and flags alone never block publication.
 
 **Migration for existing reports.** Before the next release check, follow the [reader review template](templates/comprehension-review.md). Projects with README.md in the checked directory must include the editorial decision, verified interpretations and hashes for the report, charts, data and review notes. The release check rejects missing evidence, incomplete chart reviews and changed text. Use a project adapter for other formats. The [caption examples](benchmarks/captions.md) illustrate the difference between a fixed reference year and a year-over-year change.
