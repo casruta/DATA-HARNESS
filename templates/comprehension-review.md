@@ -32,6 +32,14 @@ Record the candidate version, reader and verifier roles, review mode, format and
 
 Record the reader’s summary of the full report, its limits and any unresolved issues. Link the completed record from the project’s release review.
 
+## Review attribution
+
+Run `python -B docs/tools/check_readability.py --check-attribution README.md` on each Markdown draft, adjusting the path for your project. Exit status 1 means the scan found wording to review. It prints the paragraph’s starting line and the sentence. Check every edition, including summaries, headings, captions and tables, even when the scan finds nothing.
+
+1. Ask **“A group of who, or a group of what?”** Ask the reader to name the party, its action, the decision maker and the result for each case without opening another section.
+2. Check each answer against the primary record. Distinguish filing an objection, winning a ruling and causing the final outcome. A missing name or an unsupported link between events requires a revision or an explicit statement of the evidence limit.
+3. Record the passage, source location, correction and reader’s second answer. If the wording is justified, record why, for example a verbatim quotation or a defined aggregate. Withhold approval while any attribution remains unresolved.
+
 ## Review the first sentences
 
 Run `python -B docs/tools/check_openings.py README.md > review/openings.txt` from the project root after creating the review directory. Adjust the path if the harness lives elsewhere. The tool prints the opening of each prose paragraph in order, with its source line number. It skips Markdown headings, code blocks, images and table rows. Check the output against the rendered report for unusual markup, abbreviations and missing or split sentences. Correct extraction errors before approval.

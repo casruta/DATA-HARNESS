@@ -15,7 +15,22 @@ FRAGMENT = re.compile(r"^(?:changes? (?:in|from|since)|(?:each|both) \w+ compare
                       r"an? (?:increase|decline|decrease) of)\b", re.I)
 
 
-def prose(text):
+GROUP_QUESTION = 'A group of who, or a group of what?'
+GROUP_QUESTION_FR = 'Un groupe de qui ou de quoi ?'
+# Prompt for indefinite labels. A later "the group" can have a clear antecedent.
+GROUP = re.compile(
+    r"\b(?:a|an|one|some|several|multiple|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+"
+    r"(?:(?:local|community|environmental|advocacy|opposition|unnamed)\s+)?"
+    r"(?:groups?|organi[sz]ations?|coalitions?)\b"
+    r"(?:\s+of\s+(?:people|residents|protesters|opponents|citizens|locals)\b)?"
+    r"(?!\s+(?:called|named|known as|of|to|and|or)\b)", re.I)
+GROUP_FR = re.compile(
+    r"\b(?:un|une|des|plusieurs|certains|certaines|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|\d+)\s+"
+    r"(?:groupes?|organismes?|organisations?|coalitions?)\b"
+    r"(?!\s+(?:appelé|nommé|de\b|d['’]))", re.I)
+
+
+def prose(text, *, include_labels=False):
     """Yield paragraphs with their starting line, including list items and captions."""
     fence, lines, start = '', [], 0
     for i, raw in enumerate(text.splitlines() + [''], 1):
@@ -26,23 +41,47 @@ def prose(text):
             continue
         if row.startswith(('~~~', '```')):
             fence, row = row[:3], ''
-        if row.startswith(('#', '|', '![', '<!--')):
+        label = row.startswith(('#', '|', '!['))
+        if row.startswith('<!--') or (label and not include_labels) or (include_labels and row.startswith('>')):
             row = ''
         item = re.match(r'^(?:[-+*]|\d+[.)])\s+', row)
-        if lines and (item or not row):
+        if lines and (item or label or not row):
             yield start, ' '.join(lines)
             lines = []
         if item:
             row = row[item.end():]
         # Drop trailing source lists, but retain link labels used within prose.
-        row = re.sub(r'(?:\[([^\]]+)\]\([^)]+\)\s*·?\s*)+$', '', row)
+        if not include_labels:
+            row = re.sub(r'(?:\[([^\]]+)\]\([^)]+\)\s*·?\s*)+$', '', row)
         row = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', row)
         row = re.sub(r'`[^`]*`|https?://\S+|[*_]', '', row).strip()
         row = re.sub(r'^(?:Figure|Table) \d+\.\s*', '', row)
-        if row:
+        if label and row:
+            yield i, row
+        elif row:
             if not lines:
                 start = i
             lines.append(row)
+
+
+def attribution_flags(text):
+    """Ask for identification without trying to infer names or causality."""
+    for line, paragraph in prose(text, include_labels=True):
+        # Mask quoted speech without changing offsets for the displayed excerpt.
+        masked = re.sub(r'“[^”]*”|"[^"]*"|«[^»]*»', lambda m: '_' * len(m[0]), paragraph)
+        for sentence in re.finditer(r'\S.*?(?:[.!?](?=\s)|$)', masked):
+            for pattern, question in ((GROUP, GROUP_QUESTION), (GROUP_FR, GROUP_QUESTION_FR)):
+                if pattern.search(sentence[0]):
+                    yield dict(line=line, issue=question, text=paragraph[sentence.start():sentence.end()])
+                    break
+
+
+def show_attribution(path, flags):
+    for flag in flags:
+        print(f"{path}:{flag['line']}: {flag['issue']} {flag['text']}")
+    if flags:
+        print("Identify the people or organizations, their actions and who decided. "
+              "Check the source. If it does not identify them, say so.")
 
 
 def syllables(token):
@@ -53,7 +92,7 @@ def syllables(token):
 
 
 def analyze(text):
-    flags, seen = [], set()
+    flags, seen = list(attribution_flags(text)), set()
     words = sentences = sounds = 0
     for line, paragraph in prose(text):
         for sentence in re.split(r'(?<=[.!?])\s+', paragraph):
@@ -95,5 +134,12 @@ def analyze(text):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('report', type=Path)
+    parser.add_argument('--check-attribution', action='store_true',
+                        help='Print group questions only and exit 1 if any need review.')
     args = parser.parse_args()
-    print(json.dumps(analyze(args.report.read_text(encoding='utf8')), indent=2, ensure_ascii=False))
+    text = args.report.read_text(encoding='utf8')
+    if args.check_attribution:
+        flags = list(attribution_flags(text))
+        show_attribution(args.report, flags)
+        raise SystemExit(1 if flags else 0)
+    print(json.dumps(analyze(text), indent=2, ensure_ascii=False))

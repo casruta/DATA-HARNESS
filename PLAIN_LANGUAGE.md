@@ -30,7 +30,11 @@ Use “I”, “me” and “my” when describing your own analysis as a single
 
 Match the question to the evidence. If you selected disputed cases, say how many and identify the period. If a reader asks who changed an outcome, name the participant, the request, the authority, the action taken and what happened next. Link the ruling or primary record. Separate evidence that a group participated from evidence that its request affected the result.
 
-For example, replace “The records show which decisions changed” with a specific account such as “The tribunal revoked the permit after the association appealed. The company obtained a new permit the following year.” A reader should be able to identify the outcome and tell whether it lasted.
+When a draft says “a group”, ask **“A group of who, or a group of what?”** Apply the same test to “three organizations”, “the authorities”, “the developer” and “someone else”. Name each party where the claim appears. If several cases share a sentence, pair each participant with the right case. Use “the group” later only when a reader can tell which group you mean.
+
+For example, replace “A group stopped a wind farm” with “The Prince Edward County Field Naturalists appealed the Ostrander Point wind farm approval. Ontario’s Environmental Review Tribunal [revoked the approval](https://www.omb.gov.on.ca/e-decisions/ERT_eDecisions/201606/ERT13003d1%20%281%29.pdf#page=48).” If a ruling only reopened a hearing, say so. Identify who made any later decision to withdraw or refuse the project.
+
+For an aggregate, define who the count includes. If the source withholds names, give the most specific description it supports and state the limit. Withhold unsupported claims of responsibility. Preserve quotations and clarify ambiguous wording outside them.
 
 Read the headline, first sentences and captions alone. Ask a reader to name the actor, the action and the limit on attribution. Check plural pronouns flagged by the English readability scan in context, including quoted speech and collective bylines. Review tables and translations separately.
 

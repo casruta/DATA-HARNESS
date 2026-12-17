@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -27,6 +29,12 @@ class Editorial(unittest.TestCase):
         files = fingerprints(self.root, [p.name for p in self.root.iterdir()])
         self.record.setdefault('report_sha256', files['README.md'])
         check_editorial(self.root, dict(reviewed_files=files, editorial=self.record))
+
+    def test_group_question_reaches_editor(self):
+        with redirect_stdout(StringIO()) as output:
+            self.run_check(self.text.replace(' [Data]', ' A group appealed. [Data]'))
+        self.assertIn('README.md:3: A group of who, or a group of what? A group appealed.',
+                      output.getvalue())
 
     def test_stale(self):
         self.run_check(self.text)

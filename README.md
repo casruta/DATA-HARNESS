@@ -56,7 +56,9 @@ Create figures in Python by default, including during exploration. Use the Veloc
 Keep validated chart inputs in a dedicated folder separate from raw sources.
 Use the root README as the report for analyses published on GitHub. Follow the
 [data report standard](docs/PLAIN_LANGUAGE.md#data-report-structure) and run
-`python -B docs/tools/check_structure.py README.md` before publishing. Apply the
+`python -B docs/tools/check_structure.py README.md` before publishing.
+Run `python -B docs/tools/check_readability.py --check-attribution README.md`
+on drafts and [resolve attribution questions](docs/templates/comprehension-review.md#review-attribution) before sign-off. Apply the
 [data visualization style guide](docs/DATA_VISUALIZATION_STYLE.md) to final charts.
 ```
 
@@ -71,6 +73,8 @@ For a file-based adapter, place observations.json (a list of objects with key, a
 A checksum detects edits after review. It cannot establish that prose is true. Record the evidence for other numerical statements and perform a separate [reader review](templates/review.md). Keep the source checker, independent project audits and rendered output checks in the release workflow.
 
 ## Check the writing
+
+Before approving a draft, run `python -B docs/tools/check_readability.py --check-attribution README.md`. The command asks “A group of who, or a group of what?” and exits 1 when it finds a possible unnamed group. It recognizes common English and French phrases. Follow the [attribution review](templates/comprehension-review.md#review-attribution) to resolve each question. The regular editorial check also prints these questions. A reviewer decides whether the evidence supports the attribution.
 
 Run `python -B docs/tools/check_readability.py README.md` from the adopting project. The JSON output lists possible fragments, unclear comparisons, unfamiliar abbreviations and long sentences. Estimated Flesch scores use English vowel groups and treat numbers as one syllable. Review the flagged passages in context. Scores and flags alone never block publication.
 
