@@ -10,6 +10,9 @@ import sys
 
 from ai_detectors import MODELS, detect, prepare
 from check_readability import prose
+from pangram_review import diagnostic
+from style_profile import compare
+from writing_style import analyze_style
 
 CAUTION = ('Advisory only. Model margins and writing patterns cannot establish authorship '
            'or measure the share of AI writing. Verify the disclosure against the drafting history.')
@@ -43,6 +46,8 @@ def passages(text):
         if re.match(r'^##\s+(?:Disclosures|Déclarations)\s*$', paragraph, re.I):
             break
         raw = rows[line - 1].strip()
+        if re.match(r'^\[[^\]]+\]:\s', raw):
+            continue
         if raw.startswith(('#', '|', '![', '<')) or re.match(r'^[*_]*Figure \d+\.', raw):
             continue
         if re.fullmatch(r'(?:\[[^\]]+\]\([^)]+\)\s*·?\s*)+', raw):
@@ -73,10 +78,13 @@ def show_flags(path, flags):
         print(f"{path}:{lines}: {flag['rule']} — {flag['review']}")
 
 
-def review(text, language, cache=None):
+def review(text, language, cache=None, *, profile=None, pangram=None):
     paragraphs = list(passages(text))
+    style, prompts = analyze_style(text, paragraphs, language)
     result = dict(language=language, sha256=hashlib.sha256(text.encode()).hexdigest(),
-                  paragraphs=len(paragraphs), flags=list(writing_flags(paragraphs)),
+                  paragraphs=len(paragraphs), flags=list(writing_flags(paragraphs)) + prompts,
+                  style=style, profile=compare(profile, paragraphs, language, style),
+                  pangram=diagnostic(pangram, paragraphs) if pangram is not None else {'status': 'not_requested'},
                   detector={'status': 'not_requested'}, notice=CAUTION)
     if cache is not None:
         result['detector'] = detect(paragraphs, language, cache)
@@ -89,19 +97,43 @@ def main():
     parser.add_argument('--language', choices=MODELS, required=True)
     parser.add_argument('--cache', type=Path, default=Path(os.getenv('XDG_CACHE_HOME', Path.home()/'.cache')) / 'ai-review')
     parser.add_argument('--json', action='store_true')
+    parser.add_argument('--profile', type=Path, help='Private reference measurements for this language')
+    files = parser.add_mutually_exclusive_group()
+    files.add_argument('--pangram-result', type=Path, help='Read a completed local JSON response')
+    files.add_argument('--export-prose', type=Path, help='Write eligible prose to a new local file for manual review')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--prepare', action='store_true', help='Download and verify model assets only')
     mode.add_argument('--models', action='store_true', help='Score locally using verified cached assets')
     args = parser.parse_args()
     if (args.prepare and args.report) or (not args.prepare and not args.report):
         parser.error('Supply either a report or --prepare on its own.')
+    if args.prepare and (args.profile or args.pangram_result or args.export_prose):
+        parser.error('Setup cannot read or export review files.')
+
+    def read_object(path):
+        if path is None:
+            return None
+        data = json.loads(path.read_text(encoding='utf8'))
+        if not isinstance(data, dict):
+            raise ValueError('Expected an object in the review file.')
+        return data
+
     try:
         if args.prepare:
             prepare(args.language, args.cache)
             print(f'Verified {args.language} model files in {args.cache}')
             return
         text = (sys.stdin.buffer.read() if args.report == '-' else Path(args.report).read_bytes()).decode('utf8')
-        result = review(text, args.language, args.cache if args.models else None)
+        result = review(text, args.language, args.cache if args.models else None,
+                        profile=read_object(args.profile), pangram=read_object(args.pangram_result))
+        if args.export_prose:
+            content = '\n\n'.join(paragraph for _, paragraph in passages(text))
+            if not content:
+                raise ValueError('No eligible prose to export.')
+            args.export_prose.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            with open(args.export_prose, 'x', encoding='utf8',
+                      opener=lambda path, flags: os.open(path, flags, 0o600)) as target:
+                target.write(content)
     except ImportError as exc:
         parser.error(f'{exc}. Install tools/ai-requirements.txt to use --models.')
     except (ValueError, OSError) as exc:
@@ -110,9 +142,17 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     model = result['detector']
-    print(f"{args.language}: {result['paragraphs']} prose blocks, {len(result['flags'])} prompts. "
+    count = len(result['flags'])
+    print(f"{args.language}: {result['paragraphs']} prose blocks, {count} {'prompt' if count == 1 else 'prompts'}. "
           f"Detector: {model['status']}")
+    style, baseline = result['style'], result['profile']
+    print(f"{style['words']} words, {style['sentences']} sentences. Profile: {baseline['status']}")
     show_flags(args.report, result['flags'])
+    for name, values in baseline.get('comparisons', {}).items():
+        if values['review']:
+            print(f"  {name}: {values['draft']} (reference range {values['low']}–{values['high']})")
+    for window in result['pangram'].get('windows', []):
+        print(f"Pangram {result['pangram']['version']} · {window['lines']} · {window['label']} · {window['confidence']}")
     if model['status'] == 'scanned':
         print(f"{model['model']} — raw AI minus human logit, positive favours the AI class")
         for row in model['windows']:

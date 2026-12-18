@@ -22,6 +22,43 @@ The routine editorial check also prints these prompts. It works without download
 
 The scanner targets ordinary Markdown prose and list items. It skips common headings, tables, chart captions, code, quotations, link lists and the final disclosures section. Unusual markup, nested quotations or text in graphics require manual review. Absence of prompts says nothing about authorship.
 
+## Reading the style report
+
+The checker asks editorial questions in English and French. Each flag identifies the Markdown lines where the relevant paragraphs start. Read the passage aloud before deciding what to change. A technical term often deserves repetition. Preserve the author’s first person when it identifies who did the analysis.
+
+| Signal | When the checker prompts | Editorial question |
+| --- | --- | --- |
+| Sentence openings | Three consecutive sentences of at least five words share their first three words. | Does the repetition make a sequence clearer? |
+| Sentence patterns | Three sentences in a row share a recognized form, such as “I counted”, “I compared”, “I checked”. | Could the reader follow the method more easily if a sentence led with the result? |
+| Generic transitions and balanced constructions | At least three of six consecutive sentences use transitions such as “Moreover” or parallel contrasts such as “not only … but also”. The checks count the two categories separately. | What connects these claims? Does the evidence justify the contrast? |
+| Recurring phrases | A seven-word lowercase sequence recurs inside three or more paragraphs. | Is it a necessary technical term or a repeated explanation? |
+| Abstract claims | A phrase such as “these findings demonstrate” occurs in a paragraph without a recognized number, attribution or source link. | What observation supports the inference? Check neighbouring evidence too. |
+| Uniform lengths | Five sentences of at least eight words differ by at most two words, or four paragraphs of at least 30 words share a sentence count and differ by at most six words. | Does the rhythm obscure a change in emphasis? |
+
+These local checks use the existing Markdown reader and Python’s standard library. They approximate sentence breaks and recognize selected patterns. They can miss paraphrases, cross a section break, mistake a year for evidence or flag deliberate parallelism. Use the [semantic review](../SEMANTIC_REVIEW.md) to verify an argument.
+
+The JSON report includes mean sentence and paragraph lengths, the standard deviation of sentence length in words, and the average percentage of distinct words across sliding 50-word windows. Shorter texts omit that last metric. It also reports percentages of sentences with first-person markers or generic transitions and paragraphs with possible evidence markers. These are descriptive measurements. They cannot establish whether evidence is correct or identify the writer.
+
+## Personal writing profile
+
+Use independently written samples of similar genre in their original language. Keep English and French separate. Leave out translations, co-written work, AI-assisted drafts, quotations and the target of the review. Confirm authorship from the writing history. The tool cannot verify it for you.
+
+    python -B tools/build_style_profile.py --language en --confirm-independent --output .ai-review/profiles/en.json essay1.md essay2.md essay3.md
+    python -B tools/check_ai_writing.py --language en --profile .ai-review/profiles/en.json draft.md --json
+
+Keep samples and profiles private and outside version control. The builder refuses to overwrite an existing profile. It stores hashes of normalized prose and measurements, without sample text or filenames. For each language use at least three distinct documents with at least 200 eligible words, eight sentences and three paragraphs each. These are practical minimums for a comparison. Reliability depends on the samples.
+
+The tool reports the median and observed range for each metric. It prompts only beyond that range plus a tolerance of four words for sentence length, three for its standard deviation, 15 for paragraph length, eight percentage points for vocabulary or transitions, 12 for first person and 20 for evidence markers. These are editorial defaults, without statistical calibration. There is no target score. The checker skips comparisons for short drafts and exact reference samples. Without a profile, ordinary prompts still work.
+
+## Optional Pangram comparison
+
+The checker makes no requests to Pangram. A local export contains the eligible prose in plain text. Keep that file private. Sending it to a service is a separate decision that may incur charges. The ordinary check and local classifiers require no export.
+
+    python -B tools/check_ai_writing.py --language en --export-prose .ai-review/draft.txt draft.md
+    python -B tools/check_ai_writing.py --language en --pangram-result .ai-review/result.json draft.md --json
+
+For the second command, supply the completed [Pangram 4 API task response](https://docs.pangram.com/api-reference/ai-detection) for the exported prose. A screenshot, dashboard summary or percentage alone cannot identify the passages. The importer checks the text, accepting differences in whitespace between words. It validates each window against the provider’s returned text, then maps the window to paragraph lines. It rejects stale text, failed tasks and malformed offsets. Overlapping windows may refer to the same line. Keep the original response private because it contains the submitted text. The review displays only the version, lines, labels and confidence categories.
+
 ## Optional local classifiers
 
 Use these experimental tools to choose passages for a second reading. Both run on the CPU. The [English TMR model](https://huggingface.co/onnx-community/tmr-ai-text-detector-ONNX) uses a quantized RoBERTa classifier. The [French detector](https://huggingface.co/alexis974/detecteur-ia-fr) uses a quantized mmBERT classifier. Neither has an established error rate for this publication. Translation, editing, technical language and passage boundaries can change a classification. Do not compare scores between models or combine them into an article score.
