@@ -1,6 +1,6 @@
-# Reviewing AI assistance in a draft
+# Reviewing draft quality
 
-Start with the author's account, original notes and revision history. Record which parts involved research, drafting, editing, translation or verification. A detector cannot determine any of that from wording alone. Keep the disclosure accurate even when a classifier favours the human class. Leave the author's label alone when evidence is missing.
+Check the draft against the sources and correct concrete editorial problems. A detector cannot establish who wrote a passage.
 
 ## Editorial checks
 
@@ -83,4 +83,4 @@ The checker divides the remaining prose into balanced segments of at most 512 to
 
 ## Review record
 
-Record the edition, input hash, author's disclosure, model and revision if used, lines inspected, evidence checked, any concrete corrections and unresolved questions. Keep prompts and draft history private. Before treating a model as a default, test it on held-out writing with documented origins in each language and genre. Include human, generated, translated and mixed drafts. Report missed detections and false alarms separately, including how often an edited or translated passage changes the result. Follow the [benchmark plan](../benchmarks/README.md).
+Record the edition, input hash, model and revision if used, lines inspected, evidence checked, any concrete corrections and unresolved questions. Keep prompts and draft history private. Before treating a model as a default, test it on held-out writing with documented origins in each language and genre. Include human, generated, translated and mixed drafts. Report missed detections and false alarms separately, including how often an edited or translated passage changes the result. Follow the [benchmark plan](../benchmarks/README.md).

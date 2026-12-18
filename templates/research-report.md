@@ -26,4 +26,4 @@
 
 [Answer the opening question for the same population, place and period. Return to the expectation or uncertainty in the Introduction. Explain which result confirmed or changed that assessment and what remains unresolved. Use only evidence presented above.]
 
-[End with a separate, unheaded note disclosing actual authorship, assistance, review status and relevant interests.]
+[End with a separate, unheaded note disclosing actual authorship, review status and relevant interests.]

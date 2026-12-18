@@ -68,6 +68,7 @@ An AI assistant helped. As an AI assistant.
         self.assertEqual(result['sha256'], hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(result['detector'], {'status': 'not_requested'})
         self.assertIn('cannot establish authorship', result['notice'])
+        self.assertNotIn('disclos', result['notice'].lower())
         self.assertEqual(len(result['flags']), 1)
 
     def test_prepare_verifies_download_and_cache_before_use(self):

@@ -15,7 +15,7 @@ from style_profile import compare
 from writing_style import analyze_style
 
 CAUTION = ('Advisory only. Model margins and writing patterns cannot establish authorship '
-           'or measure the share of AI writing. Verify the disclosure against the drafting history.')
+           'or measure the share of AI writing.')
 RULES = {
     'assistant_reply': re.compile(
         r"\b(?:as an AI (?:language model|assistant)|en tant qu['’](?:IA|intelligence artificielle))\b"

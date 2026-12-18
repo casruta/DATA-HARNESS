@@ -48,7 +48,7 @@ Run `python -B docs/tools/check_readability.py --check-attribution README.md` on
 
 The attribution scan also asks “Who made the decision?” for common English and French findings that put the author before a decision, such as “I identified proposals that stopped.” Cover the rest of the paragraph and ask the reader who acted and what they did. For a total, verify the breakdown immediately after the opening. Keep methods, quotations and statements about missing evidence accurate. Review the meaning even when no pattern matches.
 
-Run the [AI writing review](ai-writing-review.md) separately. Verify what assistance the author received against notes or version history. Record only concrete editorial issues and how the reviewer resolved them. A detector cannot certify authorship.
+Run the [AI writing review](ai-writing-review.md) separately. Record only concrete editorial issues and how the reviewer resolved them. A detector cannot certify authorship.
 
 ## Review active voice
 

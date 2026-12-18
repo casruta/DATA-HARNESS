@@ -15,7 +15,7 @@ The second command includes the first scan and adds paragraph questions. Both re
 
 1. A fresh reader reads the openings first and then the full article. Ask what one number counts, who acted, what changed, what remained open and how the next paragraph follows. Compare headings, tables and conclusions across languages. Record the reader’s own summary.
 2. A separate verifier traces claims to the underlying records, checks verbs and objects against the original language and recomputes totals. Distinguish a request from a ruling, chronology from causation and a selected sample from a national estimate. Record specific sources and corrections.
-3. Resolve discrepancies and repeat the affected reviews. Disclose AI review. No pattern scan can establish causation, judge all reasoning or authenticate reviewer identity.
+3. Resolve discrepancies and repeat the affected reviews. No pattern scan can establish causation, judge all reasoning or authenticate reviewer identity.
 
 ## Connect the build
 

@@ -16,7 +16,7 @@ Use the [report template](templates/research-report.md) for complete data report
 | Results | Use compact, unnumbered H3 topics here only. State each finding and show the evidence, including material counterexamples. Give every chart alt text, a sequential figure number, an adjacent caption and a link to the exact data. |
 | Conclusion | Answer the question raised in the Introduction within the same scope. Identify the result that confirmed, changed or left open the initial expectation. State what remains uncertain. Introduce no new evidence. |
 
-After the answer, include a short, unheaded disclosure note covering verified authorship, assistance, review status and relevant interests. Keep rebuild commands, notebook instructions and replication procedures in contributor documentation.
+After the answer, include a short, unheaded disclosure note covering verified authorship, review status and relevant interests. Keep rebuild commands, notebook instructions and replication procedures in contributor documentation.
 
 Keep the [research design](RESEARCH_DESIGN.md), literature search and technical diagnostics in the project notes. State limitations beside the findings they affect. Distinguish association from cause. Keep discussion of prior work and recommendations out of the public data report.
 
@@ -26,7 +26,7 @@ Run `python -B docs/tools/check_structure.py README.md` in the adopting project 
 
 ## Author voice and attribution
 
-Use “I”, “me” and “my” when describing your own analysis as a single author. In French use “je”, “j’” and the corresponding singular forms. State findings directly when the subject is known. Describe assistance and independent checks accurately. AI assistance does not create a plural byline. Reserve “we” for actual joint authorship. Preserve quotations and official names.
+Use “I”, “me” and “my” when describing your own analysis as a single author. In French use “je”, “j’” and the corresponding singular forms. State findings directly when the subject is known. Describe independent checks accurately. Reserve “we” for actual joint authorship. Preserve quotations and official names.
 
 Match the question to the evidence. If you selected disputed cases, say how many and identify the period. If a reader asks who changed an outcome, name the participant, the request, the authority, the action taken and what happened next. Link the ruling or primary record. Separate evidence that a group participated from evidence that its request affected the result.
 

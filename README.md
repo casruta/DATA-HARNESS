@@ -107,7 +107,7 @@ Use [active voice](PLAIN_LANGUAGE.md#active-voice) whenever possible. Run `pytho
 
 Use the [style checks](templates/ai-writing-review.md#reading-the-style-report) to review sentence rhythm, repeated constructions, transitions and evidence. Compare with a [personal profile](templates/ai-writing-review.md#personal-writing-profile) only when independent samples are available. The optional [Pangram importer](templates/ai-writing-review.md#optional-pangram-comparison) reads local files.
 
-Run `python -B tools/check_ai_writing.py --language en draft.md` to find stray assistant replies, citation placeholders and repetitive prose. See the [review instructions and optional local detectors](templates/ai-writing-review.md) for English and French. Verify assistance from the drafting record. No classifier sets a publication label or decides whether a draft can ship.
+Run `python -B tools/check_ai_writing.py --language en draft.md` to find stray assistant replies, citation placeholders and repetitive prose. See the [review instructions and optional local detectors](templates/ai-writing-review.md) for English and French. No classifier sets a publication label or decides whether a draft can ship.
 
 Run `python -B docs/tools/check_readability.py README.md` from the adopting project. The JSON output lists possible fragments, unclear comparisons, unfamiliar abbreviations and long sentences. Estimated Flesch scores use English vowel groups and treat numbers as one syllable. Review the flagged passages in context. Scores and flags alone never block publication.
 
