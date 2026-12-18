@@ -2,6 +2,8 @@
 
 The shared aim is to understand the available evidence and answer the question as well as that evidence allows. Each project supplies its own reason for asking. A useful answer can be a description of what a dataset contains, a revised understanding of a pattern or an explanation of why the evidence leaves the question open.
 
+For articles, follow [question confirmation](RESEARCH_DESIGN.md#confirm-the-article-question) first. Use the original answers when deciding what to explain and which evidence to lead with. If parents want to know whether spending kept up with enrolment and prices, compare total spending with inflation-adjusted spending per student and explain why the trends can differ. Report the result even when it contradicts the user's expectation. Keep the writing brief internal and omit any recap of the user's answers.
+
 ## Compose one sentence at a time
 
 Use [sentence-by-sentence composition](templates/research/COMPOSITION.md) by default for research articles. Read the accepted text and reader context before drafting each sentence. Introduce unfamiliar names with their role and relevance. Review each paragraph, section and manuscript, then obtain a fresh reading. For research JSON releases with a report or article, include the four composition records and the reviewed manuscript.

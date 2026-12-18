@@ -2,6 +2,8 @@
 
 A reusable workflow for data-heavy projects using official Government of Canada and Government of Alberta sources. Apply it to briefings, reports, tables, charts, and exploratory analysis. This guide is independent of the repository's topic, folder layout, and plotting library.
 
+Before starting an article, follow [question confirmation](RESEARCH_DESIGN.md#confirm-the-article-question). Wait for explicit confirmation of the question alone. Apply the user's answers directly without summarizing them or asking for approval of a brief.
+
 ## Publication checks
 
 Use the [claims adapter](templates/claims.md) for endpoint comparisons. Run the [robustness checks](ROBUSTNESS.md) and [critical review](CRITICAL_REVIEW.md) before publication and after revisions. Connect tools/check_release.py to the project build. Stop publication on mismatches, stale files or unresolved flags. Check independent calculations and prose separately.

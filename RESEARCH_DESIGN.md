@@ -1,5 +1,23 @@
 # Research design
 
+## Confirm the article question
+
+Before starting a new article, ask the user to confirm the question it should investigate and answer. Quote their question exactly. If they gave only a topic, suggest one neutral question based on the request. If you cannot propose one, ask what the article should answer, then confirm their wording.
+
+Ask for any missing context in the same exchange. For example, for a topic alone you might ask the following.
+
+> Should the article answer “How has Alberta’s school spending per student changed over time?”
+>
+> What should I focus on? Who should the article help, and what should they understand or decide? Is there a claim you hope to test? You can leave any of these open.
+
+Only the question needs explicit confirmation. Wait before planning, choosing tools, gathering evidence, delegating or writing. If the user changes the question, confirm the new wording alone. Clarify ambiguous replies, wait through silence and stop on cancellation. Once confirmed, proceed directly. Never summarize the answers or ask the user to approve a brief.
+
+Use the original answers throughout the work. Let the angle guide the choice of groups, measures and comparisons. Let the purpose guide the examples and explanations. Treat a hoped-for finding as a hypothesis and identify evidence that would contradict it. Leave unspecified preferences open.
+
+Record the exact question and confirmation date in the research notes. Resume an unchanged question without asking again. Apply later guidance directly unless it materially changes the question or scope. In that case pause and confirm only the revised question.
+
+## Plan the investigation
+
 Start each investigation with a dated plan in the project's research notes. Write it before inspecting outcomes or choosing a headline. A short comparison can use a few sentences. Use the same plan for a [full report](templates/research-report.md) and any [narrative article](NARRATIVE_STYLE.md) drawn from it.
 
 If work has already begun, identify the results you have seen. Keep the initial plan and date subsequent changes. Explain why each change was necessary and how it affected the answer. Label questions prompted by the results as exploratory.

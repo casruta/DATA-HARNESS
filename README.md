@@ -22,6 +22,7 @@ Check the English outline with `python -B docs/tools/check_structure.py README.m
 
 | Stage | What the harness asks you to do |
 | --- | --- |
+| Article question | [Confirm the question](RESEARCH_DESIGN.md#confirm-the-article-question) before work begins. Invite the user to suggest a focus, purpose and claim to test. Use their answers directly. |
 | Research design | [Plan the investigation](RESEARCH_DESIGN.md) before choosing tools or inspecting results. Define the question, scope, competing explanations and evidence that would change the answer. |
 | Evidence | Record sources, periods, units, coverage, exclusions and data status. Seek evidence for and against each explanation. |
 | Presentation | Create figures in Python using the [Velocity White Papers style](DATA_VISUALIZATION_STYLE.md) for every analysis, including exploration. |
@@ -60,7 +61,9 @@ Use [sentence-by-sentence composition](templates/research/COMPOSITION.md) by def
 ## Data analysis
 
 Follow [the data analysis harness](docs/data-analysis-harness.md) for evidence,
-presentation, writing and review. Start with [research design](docs/RESEARCH_DESIGN.md).
+presentation, writing and review.
+Before starting an article, follow [question confirmation](docs/RESEARCH_DESIGN.md#confirm-the-article-question). Wait for explicit confirmation of the question alone. Apply the user's answers directly without summarizing them or asking for approval of a brief.
+Start research with [research design](docs/RESEARCH_DESIGN.md).
 Use the [writing guide](docs/WRITING_GUIDE.md) with this project’s question, motivation and audience.
 Use [sequential composition](docs/templates/research/COMPOSITION.md) for research articles.
 Review each sentence in context before writing the next and introduce unfamiliar names at first use.

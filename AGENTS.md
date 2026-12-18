@@ -8,4 +8,6 @@ Preserve the verbatim Velocity editorial sections and their attribution and lice
 
 Before publishing documentation changes, review the complete diff, check Markdown links and heading anchors, and confirm that the README's adoption instructions still work with the file layout.
 
+Before starting an article, follow [question confirmation](RESEARCH_DESIGN.md#confirm-the-article-question). Wait for explicit confirmation of the question alone. Apply the user's answers directly without summarizing them or asking for approval of a brief.
+
 For research tasks, start with [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) and follow [TOOL_SELECTION.md](TOOL_SELECTION.md) before choosing tools. Consult relevant entries in [tools/registry.yml](tools/registry.yml), document selection and acceptance criteria, and use [benchmarks/README.md](benchmarks/README.md) before promoting a candidate to a default.

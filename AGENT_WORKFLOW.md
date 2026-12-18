@@ -2,6 +2,8 @@
 
 ## Plan the work
 
+For an article, the coordinator verifies [question confirmation](RESEARCH_DESIGN.md#confirm-the-article-question) before assigning work. Check the draft against the original answers. Does the main comparison address the requested focus? Can the intended reader use the explanation? Does the conclusion account for contrary evidence? Revise the relevant passage instead of adding a summary of the user's answers. Keep the fresh reader blind.
+
 The coordinator lists the questions, intended readers, publication formats and source version. Give the editor, analyst and skeptical reviewer the same draft. Ask them to identify unclear wording, questionable comparisons and plausible misreadings independently. Collect their findings before they discuss solutions. Assign one owner per file and use separate branches for independent changes.
 
 ## Draft and test

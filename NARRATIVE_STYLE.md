@@ -2,6 +2,8 @@
 
 Choose this format when a reader wants to understand a finding through events, comparisons or decisions. Keep a complete report available when one exists. An essay can be shorter and follow its own sequence. Identify the format and the actual drafts in the adopting project.
 
+[Confirm the question](RESEARCH_DESIGN.md#confirm-the-article-question) before starting. Choose an opening example that makes the user's focus concrete for the intended reader. End by answering the question and explaining what the evidence means for that reader. Do not retell the intake conversation.
+
 ## Build the argument
 
 1. Open with the author's question and why it mattered. Use “I” for personal observations, methods and changes of mind the author can attest to. A personal opening may pose the question before revealing the answer.
