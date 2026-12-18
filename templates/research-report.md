@@ -1,33 +1,29 @@
-# [Research question]
-
-## Abstract
-
-[Give the answer first. Identify the population, period and comparison.]
-
-## Key findings
-
-- [Report a measured change with units.]
-- [Give a different result with its baseline.]
-- [Name a relevant contrast across groups or periods.]
+# [Research Question]
 
 ## Introduction
 
-[Explain the question, scope and reason for choosing this comparison. Use “I” for your own work as a single author.]
+[What prompted the question? Explain why the answer matters, who or what you studied, where, over what period and what you compared. State the expectation or uncertainty you will return to at the end.]
 
-## Data sources
+## Key Findings
 
-[Name the publisher, series, release, dates and coverage. Link the original records.]
+- [Give the strongest supported answer with its unit, period and comparison.]
+- [Quantify a second finding against its baseline.]
+- [State a distinct result, exception or limit that affects the answer.]
 
-## Statistical methods
+## Data
 
-[Explain how records were selected, matched, transformed and compared. Give the equation in words, the denominator and reference period. Explain any statistical test and what its output measures.]
+[Link the original records. Identify the publishers, releases, coverage, revision status and gaps. Explain what one observation represents, which observations you included or excluded and why.]
+
+[Explain how you matched and transformed the records, handled missing values and calculated the measures. Give units, denominators, assumptions and any adjustments, tests or uncertainty estimates. Link the exact data and detailed methods.]
 
 ## Results
 
 ### [Subject of comparison]
 
-[Lead with the finding. Where relevant, identify who asked for what, who decided and what happened next. Place the chart here, followed by its numbered caption and a link to the plotted data.]
+[Lead with the result and show the supporting evidence. For a decision, identify who asked for what, who decided and what happened next. Explain any credible alternative or counterexample that affects the interpretation. Place each chart beside its finding with alt text, a numbered caption and a link to the plotted data.]
 
-## Disclosures
+## Conclusion
 
-[Record actual authorship, assistance, review status and relevant interests. Verify every statement.]
+[Answer the opening question for the same population, place and period. Return to the expectation or uncertainty in the Introduction. Explain which result confirmed or changed that assessment and what remains unresolved. Use only evidence presented above.]
+
+[End with a separate, unheaded note disclosing actual authorship, assistance, review status and relevant interests.]

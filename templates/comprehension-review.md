@@ -6,7 +6,9 @@ Use the [reverse outline](../COHERENCE.md#reverse-outline) for the editor’s re
 
 ## Data report review
 
-Check the [seven sections](../PLAIN_LANGUAGE.md#data-report-structure) in order. Record the original and final length for revisions. Ask a reader to find the input series, explain one calculation and locate its result. Check translated headings and links. Keep each source qualification with the number it describes.
+Check the [research question and five section headings](../PLAIN_LANGUAGE.md#data-report-structure) in order. Record the original and final length for revisions. Ask a reader to find the input series in Data, explain one calculation and locate its result. Check translated headings and links. Keep each qualification with the number it describes.
+
+Have the reader read the Introduction and Conclusion together. Ask what question or expectation opened the report, what the answer is and what remains uncertain. Record the reader’s answers. Have the verifier locate the supporting result and check that the population, place, period and comparison stayed the same. If the conclusion changes the question, adds evidence or claims more than the results support, revise and repeat this check.
 
 ## Heading review
 

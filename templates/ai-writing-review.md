@@ -20,7 +20,7 @@ The routine editorial check also prints these prompts. It works without download
 | Generic lead | Can the author start with the specific finding or actor? |
 | Repeated opening | Three or more blocks start with the same five words. Keep deliberate repetition when it clarifies comparisons. |
 
-The scanner targets ordinary Markdown prose and list items. It skips common headings, tables, chart captions, code, quotations, link lists and the final disclosures section. Unusual markup, nested quotations or text in graphics require manual review. Absence of prompts says nothing about authorship.
+The scanner targets ordinary Markdown prose and list items, including an unheaded disclosure note. It skips common headings, tables, chart captions, code, quotations, link lists and older reports’ separate disclosures sections. Unusual markup, nested quotations or text in graphics require manual review. Absence of prompts says nothing about authorship.
 
 ## Reading the style report
 

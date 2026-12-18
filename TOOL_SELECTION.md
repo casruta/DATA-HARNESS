@@ -4,7 +4,7 @@ Apply this workflow at the start of research and whenever a source, method or to
 
 ## Research brief
 
-State the question, intended audience, population, geography, period, measures and output. Identify the analytical purpose, such as description, association, causal inference or forecasting. Define source inclusion criteria, required coverage and what evidence would answer the question. Record uncertainty, missing evidence and known comparability limits.
+Use the [research design](RESEARCH_DESIGN.md) in the project notes as the brief. State the question, intended audience, population, geography, period, measures and output. Identify the analytical purpose, such as description, association, causal inference or forecasting. Define source inclusion criteria, required coverage and what evidence would answer the question. Record uncertainty, missing evidence and known comparability limits.
 
 Agree on a practical time or compute budget when the task requires one. Use the user's stated constraints. Ordinary selection and validation within an authorized task can proceed autonomously.
 

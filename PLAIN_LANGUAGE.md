@@ -6,25 +6,23 @@ For standalone [narrative articles](NARRATIVE_STYLE.md), follow the essay guidan
 
 ## Data report structure
 
-Use one H1 research question followed by these exact H2 headings in order. The [report template](templates/research-report.md) applies to complete reports and their direct mirrors. Keep site metadata in the page template. Technical guides, notebooks and the harness overview keep their own layouts.
+Use the [report template](templates/research-report.md) for complete data reports and their direct mirrors. Write the research question itself as the only H1 and end it with a question mark. Use the following five H2 headings in this exact order and capitalization in English. Translate them together in other editions. Keep site metadata in the page template. Technical guides, notebooks and the harness overview keep their own layouts.
 
-| Section | What belongs here |
+| Heading | What belongs here |
 | --- | --- |
-| Abstract | Give the measured answer first. Identify the population, period and comparison in a short paragraph or two. |
-| Key findings | Give three to five distinct findings in complete sentences with units and reference periods. |
-| Introduction | Define the question, geography and reason for choosing the comparison. |
-| Data sources | Identify the original publishers, releases, coverage, revision status and accessible records. Use source links here and beside the relevant figures. |
-| Statistical methods | Explain selection, matching, missing values, units, denominators and adjustments actually used. Explain the calculation in words, including timing, weighting, uncertainty estimates and statistical tests when used. |
-| Results | Use compact, unnumbered H3 topics here only. State the finding and show the evidence. Give every chart alt text, a sequential Figure number, an adjacent caption and a link to the exact data. |
-| Disclosures | State verified assistance, review status and relevant interests. Never invent disclosures. |
+| Introduction | Explain what prompted the question, why it matters and what the reader should expect to learn. Define the population, place, period and reason for the comparison. |
+| Key Findings | Give three to five distinct findings in complete sentences. Lead with the answer and include the relevant units, baselines and periods. |
+| Data | Link original publishers and records. Give releases, coverage, revision status and gaps. Explain selection, matching, missing values, transformations, units, denominators and adjustments. Describe the calculation in words, including timing, weighting, uncertainty and statistical tests when used. |
+| Results | Use compact, unnumbered H3 topics here only. State each finding and show the evidence, including material counterexamples. Give every chart alt text, a sequential figure number, an adjacent caption and a link to the exact data. |
+| Conclusion | Answer the question raised in the Introduction within the same scope. Identify the result that confirmed, changed or left open the initial expectation. State what remains uncertain. Introduce no new evidence. |
 
-Keep rebuild commands, notebook instructions and replication procedures in contributor documentation. Omit the Reproducibility section from public reports, translations and print editions. Retain data sources, statistical methods and chart data links.
+After the answer, include a short, unheaded disclosure note covering verified authorship, assistance, review status and relevant interests. Keep rebuild commands, notebook instructions and replication procedures in contributor documentation.
 
-Keep the focus on the published data. Omit literature reviews, comparisons with prior studies, separate limitations sections, policy recommendations, discussion and conclusions. State any fact needed to interpret a number beside that number, such as a preliminary count or a change in coverage. Keep technical diagnostics in linked records. Distinguish association from cause.
+Keep the [research design](RESEARCH_DESIGN.md), literature search and technical diagnostics in the project notes. State limitations beside the findings they affect. Distinguish association from cause. Keep discussion of prior work and recommendations out of the public data report.
 
 When editing, compare the original and revised prose lengths and keep them close. Reuse space from repeated summaries for the actual calculations. Avoid padding or fixed section quotas. Keep article URLs, figure order and source links stable. Translate headings and content together, then check both editions.
 
-Run `python -B docs/tools/check_structure.py README.md` in the adopting project before publication. The check covers structure and chart placement. Review each source, calculation, caption and link separately.
+Run `python -B docs/tools/check_structure.py README.md` in the adopting project before publication. The checker verifies the outline and chart placement. A [reader and verifier](templates/comprehension-review.md#data-report-review) check that the ending answers the opening question and that each claim follows from the evidence.
 
 ## Author voice and attribution
 
@@ -58,7 +56,7 @@ Keep direct quotations intact. Use passive voice when the evidence leaves the ac
 
 ## Compact headings
 
-Use one H1 for the research question or report title (5–12 words). Write H2 section headings as short noun phrases (1–4 words). Use H3 for distinct comparisons within a section (2–5 words). Keep figure titles to 3–8 words. Use sentence case throughout and stop at H3. Treat word counts as targets, especially in translation or when a proper name needs more space.
+Use one H1 for the research question (aim for 5–12 words). In a full report, keep the fixed H2 headings above and use H3 only for comparisons within Results (2–5 words). Keep figure titles to 3–8 words. Use sentence case for headings you write and stop at H3. Treat word counts as targets, especially in translation or when a proper name needs more space.
 
 Name the subject in the heading and give the finding in the opening sentence. In full reports, reserve questions for the main research question. Keep the distinction that matters, such as “Spending per resident” and “Funding per pupil”. Drop lead-ins such as “A closer look at”. Use a full caption for the result, period, units and qualifications.
 
@@ -72,9 +70,9 @@ For web articles, left-align body paragraphs and keep the first line flush with 
 
 ## Write the report
 
-- Open each section with the answer to the underlying research question. If the evidence cannot answer it, lead with what remains uncertain and why.
+- Open the Introduction with the problem or uncertainty. Lead Key Findings and the Conclusion with the answer. If the evidence cannot answer the question, explain what remains uncertain and why.
 - Start **every paragraph** with its own point. Give the finding, explanation, methodological choice or limitation that the rest of that paragraph supports. Apply this rule to summaries, explanatory list items, captions and translations too.
-- Use complete sentences in the abstract, summaries, body, captions, explanatory bullets, methods and disclosures. Give each statement a clear subject and verb. Headings, axis labels, column names, units and source links may be short. A question should make sense on its own.
+- Use complete sentences in findings, explanations, captions, bullets, methods and disclosures. Give each statement a clear subject and verb. Headings, axis labels, column names, units and source links may be short. A question should make sense on its own.
 - Name the subject when a phrase such as “the rate” could mean several things. Explain unfamiliar abbreviations and classifications at first use. Describe the practical meaning of a statistical term before relying on it.
 - Specify the population, place, period and unit. Distinguish total amounts from amounts per person, budgets from spending, and current dollars from amounts adjusted for inflation. Identify the year used to express purchasing power.
 - State the comparison in words. Explain whether each year is compared with the previous year, a fixed year or an average. For a delayed outcome, say when the change happened and which later period was measured.

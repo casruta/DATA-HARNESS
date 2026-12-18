@@ -6,7 +6,7 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 [Read the complete harness](data-analysis-harness.md) · [Data visualization style](DATA_VISUALIZATION_STYLE.md) · [GitHub README reports](data-analysis-harness.md#github-readme-report) · [Writing and editorial rules](data-analysis-harness.md#writing-and-editorial-style) · [Adoption instructions](#use-in-a-project)
 
-[Public records guide](PUBLIC_RECORDS.md) · [Source register](tools/sources.csv) · [Snapshot checker](tools/check_sources.py)
+[Research design](RESEARCH_DESIGN.md) · [Report template](templates/research-report.md) · [Public records guide](PUBLIC_RECORDS.md) · [Source register](tools/sources.csv) · [Snapshot checker](tools/check_sources.py)
 
 ## Narrative articles
 
@@ -14,13 +14,16 @@ For a standalone essay, use the [narrative standard](NARRATIVE_STYLE.md), [citat
 
 ## Data report standard
 
-Every public data report follows the same [seven sections](PLAIN_LANGUAGE.md#data-report-structure). Start with the [report template](templates/research-report.md). Keep the original length when editing a full report. Explain transformations and tests in Statistical methods and put each figure next to its result. Check the order with `python -B docs/tools/check_structure.py README.md` in the project. The harness README and technical documentation are outside this rule.
+Use the [research question as the title](PLAIN_LANGUAGE.md#data-report-structure), followed by **Introduction**, **Key Findings**, **Data**, **Results** and **Conclusion**. The [report template](templates/research-report.md) combines sources and methods in Data. Each result sits beside its evidence. The conclusion answers the question raised in the introduction. Keep disclosures in a short note after the answer.
+
+Check the English outline with `python -B docs/tools/check_structure.py README.md` in the adopting project. Ask a [reader](templates/comprehension-review.md#data-report-review) to explain how the ending resolves the opening question. The harness README and technical documentation keep their own layouts.
 
 ## Workflow
 
 | Stage | What the harness asks you to do |
 | --- | --- |
-| Question and evidence | Define the question and audience. Record official sources, periods, units, coverage and data status. |
+| Research design | [Plan the investigation](RESEARCH_DESIGN.md) before choosing tools or inspecting results. Define the question, scope, competing explanations and evidence that would change the answer. |
+| Evidence | Record sources, periods, units, coverage, exclusions and data status. Seek evidence for and against each explanation. |
 | Presentation | Create figures in Python using the [Velocity White Papers style](DATA_VISUALIZATION_STYLE.md) for every analysis, including exploration. |
 | Analysis and output | Keep the full report, visuals, data and methods together. Link the supporting records from a narrative article. |
 | Writing | Use [complete sentences](PLAIN_LANGUAGE.md) and preserve the comparisons and qualifications readers need. |
@@ -42,7 +45,7 @@ Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends
 
     ```sh
     mkdir -p "${DEST:?Set DEST to the target docs directory}"
-    cp -R data-analysis-harness.md NARRATIVE_STYLE.md COHERENCE.md CITATION_STYLE.md LEXICON.md SEMANTIC_REVIEW.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
+    cp -R data-analysis-harness.md RESEARCH_DESIGN.md NARRATIVE_STYLE.md COHERENCE.md CITATION_STYLE.md LEXICON.md SEMANTIC_REVIEW.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
     python -B "$DEST/tools/check_release.py"
     ```
 
@@ -53,8 +56,9 @@ Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends
 ## Data analysis
 
 Follow [the data analysis harness](docs/data-analysis-harness.md) for evidence,
-presentation, writing and review. Apply the [public records guide](docs/PUBLIC_RECORDS.md). Before research, follow
-[tool selection](docs/TOOL_SELECTION.md). Use the project-specific scope, source paths,
+presentation, writing and review. Start with [research design](docs/RESEARCH_DESIGN.md).
+Record the plan in the project's research notes before [tool selection](docs/TOOL_SELECTION.md).
+Apply the [public records guide](docs/PUBLIC_RECORDS.md). Use the project-specific scope, source paths,
 build commands and review requirements documented in this repository.
 Create figures in Python by default, including during exploration. Use the Velocity White Papers theme for every graphic. Align bar values below categories or in a right-hand column.
 Keep validated chart inputs in a dedicated folder separate from raw sources.
@@ -67,7 +71,9 @@ on drafts and [resolve attribution questions](docs/templates/comprehension-revie
 [data visualization style guide](docs/DATA_VISUALIZATION_STYLE.md) to final charts.
 ```
 
-The adoption bundle includes the workflow, visualization style guide and preset, tool-selection guide, candidate registry, and pilot plan. The editorial rules and upstream license notice are embedded in the harness. Review updates to this repository before replacing a project's copy.
+The adoption bundle includes the research design guide, report template, review tools, visualization style guide and preset, tool-selection guide, candidate registry and pilot plan. The editorial rules and upstream license notice are embedded in the harness. Review updates to this repository before replacing a project's copy.
+
+When upgrading, migrate the full report and its translations together. Move the abstract’s answer into Key Findings, combine sources and methods under Data, and write a conclusion that revisits the introduction. Move disclosures to the closing note. Replace calls that pass `include_abstract` with `validate(text)` and repeat the review before adopting the new checker. Keep historical releases pinned to their reviewed harness.
 
 ## Release checks
 
@@ -110,6 +116,8 @@ The source attribution, pinned revision and MIT notice appear alongside the copi
 | File | Purpose |
 | --- | --- |
 | [data-analysis-harness.md](data-analysis-harness.md) | Complete portable workflow, GitHub report requirements, and Velocity editorial rules |
+| [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) | Plan the investigation, test alternative explanations and record confidence in each claim |
+| [templates/research-report.md](templates/research-report.md) | Draft a complete report from the opening question through the conclusion |
 | [DATA_VISUALIZATION_STYLE.md](DATA_VISUALIZATION_STYLE.md) | Main visual style reference for chart fonts, colours, layout, tables, and exports |
 | [styles/velocity.mplstyle](styles/velocity.mplstyle) | Default Matplotlib settings for the Velocity chart style |
 | [styles/github-dark.mplstyle](styles/github-dark.mplstyle) | Legacy Matplotlib preset for existing GitHub Dark reports |
