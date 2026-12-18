@@ -18,7 +18,7 @@ Apply the [statistical reporting standard](STATISTICAL_REPORTING.md) before choo
 
 - Follow the [public records guide](PUBLIC_RECORDS.md) to register sources, check comparability and reproduce headline calculations. Run its offline checker for local snapshots.
 - Identify the decision or question, audience, and requested output. Ask only for missing details that would materially change the result.
-- Use official federal or Alberta government datasets and publications only. Record publisher, URL, exact table, series, or page, release or retrieval date, reference period, geography, units, denominator, and status (actual, estimate, preliminary, revised, forecast, or allocation as applicable).
+- For government data reports, use official federal or Alberta government datasets and publications only. For standalone articles, see the [narrative guidance](#narrative-research-article) on other primary records. Record publisher, URL, exact table, series, or page, release or retrieval date, reference period, geography, units, denominator, and status (actual, estimate, preliminary, revised, forecast, or allocation as applicable).
 - Keep the original observations or an authorized reproducible retrieval method. Record filters, transformations, assumptions, and formulae. Match periods, populations and definitions before comparison. Keep gaps distinct from zeros, and do not guess. Report contradictions or missing evidence; do not publish an unverified claim.
 
 ## 2. Agree on how to present the findings
@@ -37,9 +37,13 @@ For every data analysis, including exploratory work, create figures in Python by
 - Follow the [aligned bar values rule](DATA_VISUALIZATION_STYLE.md#aligned-bar-values) for exploratory and published charts. Check the rendered row or column before release.
 - Keep the analytical data separate from styling. Use the repository's documented build and existing tests. Where applicable, verify that coverage, labels, source fields, and values agree across outputs, then inspect the rendered result at its intended reading size.
 
+### Narrative research article
+
+A standalone [narrative article](NARRATIVE_STYLE.md) can draw on a full report and its supporting archive. Use this format’s rules for structure, length, headings, openings, chronology and [citations](CITATION_STYLE.md) wherever they differ from report or white paper rules. For claims about actions and decisions, consult the original records from the people and institutions involved. Preserve statistical checks and use [independent readings](COHERENCE.md#independent-reading) in every language.
+
 ### GitHub README report
 
-When publishing a data analysis on GitHub, use the adopting repository's root `README.md` as the complete report. Follow the [data report standard](PLAIN_LANGUAGE.md#data-report-structure) and [report template](templates/research-report.md) for the exact order. The data report standard governs these publications, including website mirrors. Keep the original length when revising a report. Run the [structure checker](tools/check_structure.py) before release.
+When publishing a full data report on GitHub, use the adopting repository's root `README.md` as the complete report. Follow the [data report standard](PLAIN_LANGUAGE.md#data-report-structure) and [report template](templates/research-report.md) for the exact order. The data report standard governs these publications, including website mirrors. Keep the original length when revising a report. Run the [structure checker](tools/check_structure.py) before release.
 
 - Follow the shared [report and table design guidance](DATA_VISUALIZATION_STYLE.md#reports-and-tables) for headings, captions, and tables. Use native Markdown for the report and apply the Velocity fonts and palette to chart exports.
 - Include every final visualization and results table in the README body where it supports a finding. Use a readable static view for an interactive figure and link to its interactive version.
@@ -53,7 +57,7 @@ When publishing a data analysis on GitHub, use the adopting repository's root `R
 
 **Write in the active voice whenever possible.** Ask “Who did what?” Name the actor and use a direct verb. Follow the [active voice rules](PLAIN_LANGUAGE.md#active-voice) when drafting and reviewing each language edition. Never invent an actor or turn an association into a cause.
 
-**Lead findings about decisions with the people or institutions that acted.** Ask “Who made the decision?” An opening such as “I identified 14 proposals that stopped” names the researcher and hides the decision makers. Reserve first person for the author’s work and the limits of the evidence. Check the opening on its own in every edition.
+**Lead findings about decisions with the people or institutions that acted.** Ask “Who made the decision?” An opening such as “I found three refusals” names the researcher and hides the decision makers. Reserve first person for the author’s work and the limits of the evidence. Check the opening on its own in every edition.
 
 **Verify the disclosure against the work the author and assistants actually did.** Follow the [AI writing review](templates/ai-writing-review.md) in each language. Review stray replies, citation markers, repeated openings, transitions, sentence rhythm and unsupported generalizations in context. Compare personal style only with confirmed independent writing in the same language. Treat optional model output only as a prompt for another reading. Preserve the author’s own phrasing and quotations.
 
@@ -63,7 +67,7 @@ Apply the [plain-language standard](PLAIN_LANGUAGE.md) throughout the report. Wr
 
 Use [compact headings](PLAIN_LANGUAGE.md#compact-headings) for reports and mirrored articles. Give each section a short subject label in sentence case. Keep the main research question in the title and the finding in the opening sentence.
 
-**Put the point first in every paragraph.** Answer a section’s question in the first sentence. Each subsequent paragraph must open with its own finding, reason, method or limit. Keep essential qualifications in that sentence. Follow the [first-sentence review](PLAIN_LANGUAGE.md#read-only-the-first-sentences) before release. Block publication if the openings alone misrepresent the findings or leave the reader guessing. Record the [review evidence](templates/comprehension-review.md#review-the-first-sentences) for each revised report.
+**Put the point first in each report paragraph.** Answer a section’s question in the first sentence. Each subsequent paragraph must open with its own finding, reason, method or limit. Keep essential qualifications in that sentence. Follow the [first-sentence review](PLAIN_LANGUAGE.md#read-only-the-first-sentences) before release. Block publication if the openings alone misrepresent the findings or leave the reader guessing. Record the [review evidence](templates/comprehension-review.md#review-the-first-sentences) for each revised report.
 
 **Check meaning in context.** Build a [source lexicon](LEXICON.md) before drafting. Check the unit, actor, action, object and subsequent outcome. Follow the [semantic review](SEMANTIC_REVIEW.md) for paragraph logic and bilingual checks.
 

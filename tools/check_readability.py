@@ -50,6 +50,13 @@ def prose(text, *, include_labels=False):
             lines = []
         if item:
             row = row[item.end():]
+        # A source-only parenthesis can contain page abbreviations that
+        # resemble sentence endings. Keep ordinary link labels in the sentence.
+        if not include_labels:
+            row = re.sub(r'^(?:</?details>|<summary>.*?</summary>)$', '', row)
+            link = r'\[[^\]]+\]\([^)]+\)'
+            row = re.sub(r'\(' + link + r'(?:\s*·\s*' + link + r')*\)', '', row)
+            row = row.rstrip('*').rstrip()
         # Drop trailing source lists, but retain link labels used within prose.
         if not include_labels:
             row = re.sub(r'(?:\[([^\]]+)\]\([^)]+\)\s*·?\s*)+$', '', row)

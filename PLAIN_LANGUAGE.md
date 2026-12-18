@@ -2,9 +2,11 @@
 
 Write for a colleague who understands the public issue and has no training in statistics. Keep every fact and qualification needed to interpret a finding. Shorten the explanation only when the reader can still tell what changed, by how much and compared with what.
 
+For standalone [narrative articles](NARRATIVE_STYLE.md), follow the essay guidance on structure, length, openings and question headings. Check [citations](CITATION_STYLE.md) and [continuity](COHERENCE.md) alongside the shared rules for attribution, accessible comparisons and accurate language.
+
 ## Data report structure
 
-Use one H1 research question followed by these exact H2 headings in order. The [report template](templates/research-report.md) applies to public data analyses and their mirrored articles. Keep site metadata in the page template. Technical guides, notebooks and the harness overview keep their own layouts.
+Use one H1 research question followed by these exact H2 headings in order. The [report template](templates/research-report.md) applies to complete reports and their direct mirrors. Keep site metadata in the page template. Technical guides, notebooks and the harness overview keep their own layouts.
 
 | Section | What belongs here |
 | --- | --- |
@@ -32,7 +34,7 @@ Match the question to the evidence. If you selected disputed cases, say how many
 
 When a draft says “a group”, ask **“A group of who, or a group of what?”** Apply the same test to “three organizations”, “the authorities”, “the developer” and “someone else”. Name each party where the claim appears. If several cases share a sentence, pair each participant with the right case. Use “the group” later only when a reader can tell which group you mean.
 
-For example, replace “A group stopped a wind farm” with “The Prince Edward County Field Naturalists appealed the Ostrander Point wind farm approval. Ontario’s Environmental Review Tribunal [revoked the approval](https://www.omb.gov.on.ca/e-decisions/ERT_eDecisions/201606/ERT13003d1%20%281%29.pdf#page=48).” If a ruling only reopened a hearing, say so. Identify who made any later decision to withdraw or refuse the project.
+If a ruling only reopened a hearing, say so. Name the applicants and the judges who ruled. Identify who made any later decision. If an official signed on behalf of others, specify that role.
 
 For an aggregate, define who the count includes. If the source withholds names, give the most specific description it supports and state the limit. Withhold unsupported claims of responsibility. Preserve quotations and clarify ambiguous wording outside them.
 
@@ -42,7 +44,7 @@ Read the headline, first sentences and captions alone. Ask a reader to name the 
 
 Prefer active voice in titles, summaries, findings, methods, captions, tables and translations. Ask “Who did what?” Put the person or institution that acted before the verb. For your own calculations, use “I” in English and “je” in French. A measurement can also take an active verb, as in “Spending fell 6%.”
 
-When a finding reports a decision, ask “Who made the decision?” Read the opening on its own. “I identified six proposals that stopped” puts the researcher first and hides the decision. Write “Ministers refused six proposals” if the record supports it. For a mixed total, identify the kinds of decision makers in the opening and immediately give the names, actions and counts for each category. Separate the person who objected from the authority that ruled and anyone who later ended the project. Keep “I” for methods and limits such as “I found no evidence that the objections caused the withdrawal.”
+When a finding reports a decision, ask “Who made the decision?” Read the opening on its own. “I identified six refusals” puts the researcher first and hides the decision. Name the responsible decision makers and say what they refused. For a mixed total, identify the kinds of decision makers in the opening and immediately give the names, actions and counts for each category. Separate the person who objected from the authority that ruled and anyone who later ended the project. Keep “I” for methods and limits such as “I found no evidence that the objections caused the withdrawal.”
 
 | Draft | Revision when the record supports it |
 | --- | --- |
@@ -58,7 +60,7 @@ Keep direct quotations intact. Use passive voice when the evidence leaves the ac
 
 Use one H1 for the research question or report title (5–12 words). Write H2 section headings as short noun phrases (1–4 words). Use H3 for distinct comparisons within a section (2–5 words). Keep figure titles to 3–8 words. Use sentence case throughout and stop at H3. Treat word counts as targets, especially in translation or when a proper name needs more space.
 
-Name the subject in the heading and give the finding in the opening sentence. Reserve questions for the main research question. Keep the distinction that matters, such as “Spending per resident” and “Funding per pupil”. Drop lead-ins such as “A closer look at”. Use a full caption for the result, period, units and qualifications.
+Name the subject in the heading and give the finding in the opening sentence. In full reports, reserve questions for the main research question. Keep the distinction that matters, such as “Spending per resident” and “Funding per pupil”. Drop lead-ins such as “A closer look at”. Use a full caption for the result, period, units and qualifications.
 
 Scan the headings alone for ten seconds. Can a reader locate each comparison and tell adjacent sections apart? Then read the opening sentences alone to check that they convey the findings and limits. Verify links, contents lists and translated headings after renaming a section.
 

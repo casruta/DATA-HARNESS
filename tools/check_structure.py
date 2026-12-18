@@ -7,14 +7,36 @@ SECTIONS = ('Abstract', 'Key findings', 'Introduction', 'Data sources',
             'Statistical methods', 'Results', 'Disclosures')
 
 
-def validate(text):
+def validate_narrative(text, lang='en'):
+    """Check an essay without imposing the full research report's outline."""
+    clean = re.sub(r'(?ms)^(`{3,}|~{3,}).*?^\1[ \t]*$', '', text)
+    heads = list(re.finditer(r'^(#+) +(.+)$', clean, re.M))
+    levels = [h[1] for h in heads]
+    if len(heads) < 4 or levels != ['#'] + ['##'] * (len(heads)-1) or clean[:heads[0].start()].strip():
+        raise ValueError('Use a title, introduction, findings and conclusion')
+    names = [h[2].strip().casefold() for h in heads]
+    if names[1] != 'introduction' or names[-1] != 'conclusion' or len(set(names)) != len(names):
+        raise ValueError('Check narrative order and duplicate headings')
+    for i, h in enumerate(heads[1:], 2):
+        body = clean[h.end():heads[i].start() if i < len(heads) else None].strip()
+        if not body or names[i-1] in {'abstract', 'résumé', 'key findings', 'faits saillants',
+                                      'statistical methods', 'méthodes statistiques', 'appendix', 'annexe'}:
+            raise ValueError('Check essay section ' + h[2])
+    for n, m in enumerate(re.finditer(r'^!\[([^\]]*)\]\((.+)\)$', clean, re.M), 1):
+        caption = clean[m.end():].strip().split('\n\n',1)[0]
+        if not m[1].strip() or not re.match(rf'\*\*Figure\s+{n}\.',caption) or '](' not in caption:
+            raise ValueError(f'{lang}: missing alt, numbered caption or chart data for figure {n}')
+
+
+def validate(text, *, include_abstract=True):
+    sections = SECTIONS if include_abstract else SECTIONS[1:]
     # Mask code examples before checking headings or captions.
     text = re.sub(r'(?ms)^(`{3,}|~{3,})[^\n]*\n.*?^\1[ \t]*$', ' CODE ', text)
     headers = list(re.finditer(r'^(#{1,6})[ \t]+([^\n]+)$', text, re.M))
     if not headers or headers[0][1] != '#' or text[:headers[0].start()].strip():
         raise ValueError('Start with one H1 research question')
-    if [h[2].strip() for h in headers if h[1] == '##'] != list(SECTIONS):
-        raise ValueError('Use these H2 headings in order: ' + ', '.join(SECTIONS))
+    if [h[2].strip() for h in headers if h[1] == '##'] != list(sections):
+        raise ValueError('Use these H2 headings in order: ' + ', '.join(sections))
     current = None
     seen = set()
     topics = 0
@@ -51,9 +73,14 @@ def validate(text):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('report', type=Path)
+    parser.add_argument('--narrative', choices=('en','fr'))
     args = parser.parse_args()
     try:
-        validate(args.report.read_text(encoding='utf-8'))
+        text = args.report.read_text(encoding='utf-8')
+        if args.narrative:
+            validate_narrative(text, args.narrative)
+        else:
+            validate(text)
     except ValueError as exc:
         parser.error(str(exc))
     print(f'{args.report} passes the data report structure check.')

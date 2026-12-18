@@ -1,5 +1,9 @@
 # Reader comprehension review
 
+## Narrative article review
+
+Use the [reverse outline](../COHERENCE.md#reverse-outline) for the editor’s review. Ask a fresh reader what the author set out to learn, how each section builds on the previous one and where the argument requires a leap. Can the reader distinguish a source’s statement from the author’s analysis? Have a separate reviewer check [each attribution](../CITATION_STYLE.md#establish-responsibility) against the evidence. Apply the shared checks below for headings, graphics, layout and first sentences.
+
 ## Data report review
 
 Check the [seven sections](../PLAIN_LANGUAGE.md#data-report-structure) in order. Record the original and final length for revisions. Ask a reader to find the input series, explain one calculation and locate its result. Check translated headings and links. Keep each source qualification with the number it describes.
