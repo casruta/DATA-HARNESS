@@ -39,6 +39,8 @@ For full reports, use [compact headings](PLAIN_LANGUAGE.md#compact-headings) to 
 
 Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends-and-changing-samples) for trend intervals, year-to-year counts, multiple comparisons, fixed geographical weights and changes to earlier findings. The adoption command includes the functions and their regression tests.
 
+The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Run the plan check before collection and check the completed files before drafting.
+
 ## Use in a project
 
 1. Copy the files and directories in the following shell command from a reviewed commit. Run it from the harness root with the target docs directory as DEST. Compare existing project files first and preserve local source registers and project-specific material.

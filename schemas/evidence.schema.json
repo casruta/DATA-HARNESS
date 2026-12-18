@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Located primary or secondary evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "study_id",
+    "records"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "url",
+          "retrieved",
+          "locator",
+          "excerpt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+          },
+          "publisher": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^/\\s]+"
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "locator": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "excerpt": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "event": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actor",
+              "action",
+              "decision_maker",
+              "decision",
+              "observed_effect"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "action": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "decision_maker": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "decision": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "observed_effect": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

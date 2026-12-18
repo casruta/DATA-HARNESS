@@ -12,6 +12,8 @@ For changes over time, follow the [annual trend and sample review](ROBUSTNESS.md
 
 Start each investigation with the [research design guide](RESEARCH_DESIGN.md). In the project notes, define the main question and supporting questions, who or what counts, the primary comparison and the evidence that could change the answer. Record competing explanations and any prior knowledge of the results. Revisit the plan when reviewing each claim.
 
+The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Run the plan check before collection and check the completed files before drafting.
+
 ## Research tool selection
 
 For every research task, follow [the tool-selection guide](TOOL_SELECTION.md). Use the [capability registry](tools/registry.yml) to select relevant tools and record the selection, acceptance checks and escalation decisions in project research notes. Establish tool fitness through [representative pilots](benchmarks/README.md).

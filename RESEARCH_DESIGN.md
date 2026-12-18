@@ -4,6 +4,8 @@ Start each investigation with a dated plan in the project's research notes. Writ
 
 If work has already begun, identify the results you have seen. Keep the initial plan and date subsequent changes. Explain why each change was necessary and how it affected the answer. Label questions prompted by the results as exploratory.
 
+The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Run the plan check before collection and check the completed files before drafting.
+
 ## Planning questions
 
 Copy these questions into the research notes and answer them in proportion to the scope of the study.

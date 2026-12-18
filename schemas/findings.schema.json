@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Disposition of each test and report references",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "study_id",
+    "findings",
+    "key_findings",
+    "conclusion"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "test_id",
+          "verdict",
+          "statement",
+          "inference",
+          "supporting",
+          "contrary",
+          "assessment",
+          "confidence",
+          "uncertainty"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+          },
+          "test_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+          },
+          "verdict": {
+            "enum": [
+              "supported",
+              "qualified",
+              "withheld"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "inference": {
+            "enum": [
+              "description",
+              "association",
+              "contribution",
+              "causal effect",
+              "forecast"
+            ]
+          },
+          "supporting": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+            }
+          },
+          "contrary": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+            }
+          },
+          "assessment": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confidence": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uncertainty": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "counterfactual": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "claim_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+            }
+          }
+        }
+      }
+    },
+    "key_findings": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+      }
+    },
+    "conclusion": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+      }
+    }
+  }
+}
