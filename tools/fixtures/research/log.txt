@@ -1,0 +1,3 @@
+Synthetic access log
+Row A | A extended its hours. Complete weekly entries rose from 100 to 120.
+Row B and method note | B kept its hours. Entries rose from 100 to 120. Repeat visits count separately.

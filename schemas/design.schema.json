@@ -173,6 +173,10 @@
           "change": {
             "type": "string",
             "pattern": "\\S"
+          },
+          "effect": {
+            "type": "string",
+            "pattern": "\\S"
           }
         }
       }

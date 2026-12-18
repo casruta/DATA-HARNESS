@@ -1,5 +1,7 @@
 """Validate a project adapter's typed observations before calculating changes."""
 from math import isclose
+import re
+from unicodedata import normalize
 from metrics import change, number, ratio
 
 FIELDS = ('metric', 'geography', 'unit', 'denominator', 'prices', 'coverage', 'period_basis')
@@ -9,6 +11,10 @@ def compare(a, b, *, small_base=None):
     for field in FIELDS:
         if not a[field].strip() or a[field] != b[field]:
             raise ValueError(f"Incompatible {field}")
+    # Scale zero is arbitrary. Use an absolute trend or difference instead.
+    unit = normalize('NFKC', a['unit']).casefold()
+    if re.search(r'°\s*[cf]\b|\b(?:celsius|fahrenheit|degrees?\s+[cf])\b', unit):
+        raise ValueError('Use absolute differences for Celsius or Fahrenheit, not percent growth')
     if int(a['year']) >= int(b['year']):
         raise ValueError("Expected increasing years")
     for row in (a, b):

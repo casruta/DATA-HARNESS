@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "study_id": "",
+  "original_plan": {
+    "path": "",
+    "sha256": ""
+  },
+  "documents": [
+    {
+      "snapshot": {
+        "path": "",
+        "sha256": ""
+      },
+      "transcript": {
+        "path": "",
+        "sha256": ""
+      },
+      "extraction": ""
+    }
+  ],
+  "transformations": "",
+  "environment": "",
+  "artifacts": [],
+  "history": []
+}

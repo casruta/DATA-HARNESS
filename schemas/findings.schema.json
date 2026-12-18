@@ -108,6 +108,80 @@
               "type": "string",
               "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
             }
+          },
+          "rating": {
+            "enum": [
+              "high",
+              "moderate",
+              "low",
+              "insufficient"
+            ]
+          },
+          "basis": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "quality",
+              "coverage",
+              "consistency",
+              "directness",
+              "robustness",
+              "causality"
+            ],
+            "properties": {
+              "quality": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "coverage": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "consistency": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "directness": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "robustness": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "causality": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "mechanism": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "evidence_ids",
+              "limit"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                }
+              },
+              "limit": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
           }
         }
       }

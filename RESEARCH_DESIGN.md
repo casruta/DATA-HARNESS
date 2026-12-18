@@ -4,7 +4,7 @@ Start each investigation with a dated plan in the project's research notes. Writ
 
 If work has already begun, identify the results you have seen. Keep the initial plan and date subsequent changes. Explain why each change was necessary and how it affected the answer. Label questions prompted by the results as exploratory.
 
-The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Record the project’s motivation alongside its question and audience. Run the plan check before collection. Use the [writing guide](WRITING_GUIDE.md) and shared [editorial guidance](templates/research/writing.json) to prepare a brief from the validated study.
+The optional [research JSON templates](templates/research/README.md) connect each planned question to source files, competing explanations, sensitivity checks and independent review. Set the motivation and audience in each project. Preserve the plan before collecting evidence. Use the [writing guide](WRITING_GUIDE.md) and shared [editorial guidance](templates/research/writing.json) to prepare a brief. Older three-file studies can use `--draft` while migrating to the eight records required for release.
 
 ## Planning questions
 

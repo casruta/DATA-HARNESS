@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "study_id": "example",
+  "original_plan": {
+    "path": "original.json",
+    "sha256": "fb391e927b744b42995678f503f21a26fe852e4d458899712650fd83ee15419e"
+  },
+  "documents": [
+    {
+      "snapshot": {
+        "path": "log.txt",
+        "sha256": "afb8391f0f81651970e4c284b2b6c0842ee69cae5fb1a24301b040c10bf87b45"
+      },
+      "transcript": {
+        "path": "log.txt",
+        "sha256": "afb8391f0f81651970e4c284b2b6c0842ee69cae5fb1a24301b040c10bf87b45"
+      },
+      "extraction": "Direct UTF-8 text with named rows."
+    }
+  ],
+  "transformations": "Subtract first week entries from second week at each branch.",
+  "environment": "Manual integer arithmetic on the fictional log.",
+  "artifacts": [],
+  "history": []
+}

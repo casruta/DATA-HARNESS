@@ -6,7 +6,7 @@ The shared aim is to understand the available evidence and answer the question a
 
 Use [writing.json](templates/research/writing.json) unchanged across repositories. It contains instructions for the writer. Keep the question, motivation, audience, purpose and scope together in the project's [research design](RESEARCH_DESIGN.md). Select the language and format for the current publication. No reader, subject, stance, locale or desired result is built into the writing guidance.
 
-Run the [research checker](templates/research/README.md#prepare-a-writing-brief) to combine the shared instructions with the current study. A plan can guide an opening question. Wait for the findings before writing the answer. Rebuild the brief when the design or evidence changes.
+Run the [research checker](templates/research/README.md#prepare-a-writing-brief) to combine the shared instructions with the current study. A plan can guide an opening question. Wait for the findings before writing the answer. Use `--draft` for work in progress. In the reviewed brief, read the challenges, alternative results and reasons for withholding claims before choosing the lead. Rebuild the brief and repeat affected checks when the design or evidence changes.
 
 ## Decide what the reader needs
 

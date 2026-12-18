@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "study_id": "example",
+  "inputs_sha256": "5689ebacd9c9e884c7e8017033eed6dd558ab2fa9648bc55653b3d06fb2d935f",
+  "researcher": "Synthetic author",
+  "verifier": "Synthetic reviewer",
+  "critic": "Synthetic reviewer",
+  "verified_on": "2026-01-11",
+  "results": [
+    {
+      "finding_id": "F1",
+      "method": "Recount from row A.",
+      "independent_result": "120 minus 100 equals 20 entries.",
+      "decision": "confirmed",
+      "resolution": "Retain the limited count.",
+      "comparisons": []
+    },
+    {
+      "finding_id": "F2",
+      "method": "Compare both rows and the counting rule.",
+      "independent_result": "Both increases were 20. No unique count is possible.",
+      "decision": "withheld",
+      "resolution": "Withhold the causal conclusion.",
+      "comparisons": []
+    }
+  ]
+}

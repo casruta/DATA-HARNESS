@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "study_id": "",
+  "inputs_sha256": "",
+  "researcher": "",
+  "verifier": "",
+  "critic": "",
+  "verified_on": "",
+  "results": [
+    {
+      "finding_id": "",
+      "method": "",
+      "independent_result": "",
+      "decision": "",
+      "resolution": "",
+      "comparisons": []
+    }
+  ]
+}

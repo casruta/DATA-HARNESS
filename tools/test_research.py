@@ -5,7 +5,7 @@ from shutil import copytree
 from tempfile import TemporaryDirectory
 import unittest
 
-from check_research import NAMES, SCHEMAS, TEMPLATES, check, check_release_files, read
+from check_research import EXTRA, NAMES, SCHEMAS, TEMPLATES, check, check_release_files, read
 
 
 @unittest.skipUnless(importlib.util.find_spec('jsonschema'), 'optional research JSON dependency')
@@ -29,7 +29,7 @@ class Research(unittest.TestCase):
 
     def test_schemas_and_example(self):
         from jsonschema import Draft202012Validator
-        for n in (*NAMES, 'writing'):
+        for n in (*NAMES, *EXTRA, 'writing'):
             Draft202012Validator.check_schema(read(SCHEMAS / f'{n}.schema.json'))
         self.assertEqual(check(self.path)['withheld'], ['F2'])
 
@@ -41,7 +41,7 @@ class Research(unittest.TestCase):
                 return all(blank(v) for v in value)
             return value == ''
 
-        for name in NAMES:
+        for name in (*NAMES, *EXTRA):
             self.assertTrue(blank(read(TEMPLATES / f'{name}.json')), name)
         with self.assertRaisesRegex(ValueError, 'design.json'):
             check(TEMPLATES, plan_only=True)
@@ -85,7 +85,7 @@ class Research(unittest.TestCase):
 
     def test_brief_respects_decisions(self):
         self.edit('findings', lambda d: d['findings'][0].update(verdict='qualified'))
-        self.assertEqual(check(self.path, brief=True)['findings'][0]['verdict'], 'qualified')
+        self.assertEqual(check(self.path, brief=True, draft=True)['findings'][0]['verdict'], 'qualified')
         self.edit('findings', lambda d: d['key_findings'].append('F2'))
         with self.assertRaisesRegex(ValueError, 'withheld'):
             check(self.path, brief=True)
@@ -148,9 +148,9 @@ class Research(unittest.TestCase):
         self.edit('findings', lambda d: d['findings'][0].update(claim_ids=['C1']))
         with self.assertRaisesRegex(ValueError, 'numerical'):
             check(self.path)
-        check(self.path, claims=[{'id': 'C1'}])
+        check(self.path, draft=True, claims=[{'id': 'C1'}])
 
     def test_release_coverage(self):
         with self.assertRaisesRegex(ValueError, 'reviewed_files'):
             check_release_files(self.root, {}, [])
-        check_release_files(self.root, {f'research/{n}.json': 'hash' for n in NAMES}, [])
+        check_release_files(self.root, {f'research/{n}.json': 'hash' for n in (*NAMES, *EXTRA)}, [])

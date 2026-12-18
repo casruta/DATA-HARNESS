@@ -12,7 +12,16 @@
       "contrary": [],
       "assessment": "",
       "confidence": "",
-      "uncertainty": ""
+      "uncertainty": "",
+      "rating": "",
+      "basis": {
+        "quality": "",
+        "coverage": "",
+        "consistency": "",
+        "directness": "",
+        "robustness": "",
+        "causality": ""
+      }
     }
   ],
   "key_findings": [],

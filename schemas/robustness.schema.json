@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Completed sensitivity checks",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "study_id",
+    "checks"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "variation",
+          "primary",
+          "alternative",
+          "impact",
+          "resolution"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "variation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "primary": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "alternative": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "impact": {
+            "enum": [
+              "stable",
+              "material",
+              "reversal",
+              "inconclusive"
+            ]
+          },
+          "resolution": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "estimates": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "primary",
+              "alternative",
+              "unit",
+              "material_change"
+            ],
+            "properties": {
+              "primary": {
+                "type": "number"
+              },
+              "alternative": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "material_change": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

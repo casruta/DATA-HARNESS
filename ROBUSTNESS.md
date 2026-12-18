@@ -6,6 +6,8 @@
 4. Examine exceptional periods, breaks and revised series. Compare primary estimates with leave-one-period-out estimates where appropriate. Avoid joining nonconsecutive years when omitting observations. Keep outliers in the primary analysis unless a documented data error requires correction.
 5. Flag any direction reversal, change in leading category, material change in size or inference, or unstable near-zero share. Publish the relevant alternative with its explanation. If the evidence no longer supports the claim, narrow or withdraw it.
 
+For studies using research JSON, record the [variations and outcomes](templates/research/README.md#challenge-each-finding) for each finding. Explain why the chosen changes test a credible alternative. For qualitative findings, describe how the interpretation changed when you varied source selection or classification.
+
 ## Refresh
 
 Retain immutable source snapshots or approved retrieval instructions with hashes. Compare source metadata, keys added or lost, historical values, classifications and denominator revisions before re-running. Keep the previous register until review. Save the before and after records for affected claims, reversals, ranking changes, figures and prose. Rebuild every dependent table, graphic, notebook and export, including outputs with unchanged rounded values. Run the release checks again and retain the diff with review decisions.

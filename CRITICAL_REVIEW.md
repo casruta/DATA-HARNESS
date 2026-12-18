@@ -1,5 +1,7 @@
 # Independent publication review
 
+For studies using research JSON, give the verifier the [replication packet](templates/research/README.md#arrange-independent-reproduction) and original files first. Collect the independent result before showing the analyst’s answer. Ask the critic to examine exclusions, shared sources, contrary evidence and the sensitivity results. Resolve differences in the [study review](templates/research/README.md#verify-the-findings) before approving the publication.
+
 Follow the [agent workflow](AGENT_WORKFLOW.md). Give the analyst the research question, source records, plotted rows and proposed publication. Give the general reader the standalone item first. Record the [reader’s interpretation](templates/comprehension-review.md) before revealing the expected answer. Repeat the affected checks after material changes.
 
 | Perspective | Challenge |

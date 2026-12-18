@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Search and screening record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "study_id",
+    "searches",
+    "stopping_rule",
+    "gaps"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "searches": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "date",
+          "resource",
+          "query",
+          "included",
+          "excluded",
+          "result"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "resource": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "query": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "included": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+            }
+          },
+          "excluded": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "record",
+                "reason"
+              ],
+              "properties": {
+                "record": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          },
+          "result": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "stopping_rule": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "gaps": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

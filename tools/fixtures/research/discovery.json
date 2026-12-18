@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "study_id": "example",
+  "searches": [
+    {
+      "id": "Q1",
+      "date": "2026-01-10",
+      "resource": "Fictional access log",
+      "query": "All branches, including unchanged schedules",
+      "included": [
+        "S1",
+        "S2"
+      ],
+      "excluded": [],
+      "result": "Both branch rows have two complete weeks."
+    }
+  ],
+  "stopping_rule": "All available weeks and branches examined.",
+  "gaps": "No person identifiers or longer time series."
+}

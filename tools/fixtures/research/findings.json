@@ -14,7 +14,16 @@
       "contrary": [],
       "assessment": "Both weeks have complete counts. No contrary observation in the two rows.",
       "confidence": "High for these synthetic totals.",
-      "uncertainty": "Entry counts include repeat visitors."
+      "uncertainty": "Entry counts include repeat visitors.",
+      "rating": "high",
+      "basis": {
+        "quality": "Two complete counts.",
+        "coverage": "Both weeks at A.",
+        "consistency": "One register, no independent counter.",
+        "directness": "Direct counts of entries.",
+        "robustness": "B rose by the same amount. The count at A still stands.",
+        "causality": "Descriptive comparison only."
+      }
     },
     {
       "id": "F2",
@@ -28,7 +37,16 @@
       ],
       "assessment": "The unchanged branch saw the same rise. Neither counter identifies people.",
       "confidence": "Insufficient evidence.",
-      "uncertainty": "Need unique visitor data and a credible comparison."
+      "uncertainty": "Need unique visitor data and a credible comparison.",
+      "rating": "insufficient",
+      "basis": {
+        "quality": "Only counts of entries.",
+        "coverage": "No person-level data.",
+        "consistency": "Both branches grew equally.",
+        "directness": "Unique visitors unobserved.",
+        "robustness": "No additional gain at A relative to B.",
+        "causality": "No credible estimate of a causal effect."
+      }
     }
   ],
   "key_findings": [

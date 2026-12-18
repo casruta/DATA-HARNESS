@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence assessment and competing explanations",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "study_id",
+    "challenges"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "challenges": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "alternative",
+          "contrary_searches",
+          "assessment",
+          "change_if",
+          "scope_limit",
+          "links"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "alternative": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "contrary_searches": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+            }
+          },
+          "assessment": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "change_if": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "scope_limit": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "links": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_id",
+                "role",
+                "reason"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                },
+                "role": {
+                  "enum": [
+                    "supporting",
+                    "contrary"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

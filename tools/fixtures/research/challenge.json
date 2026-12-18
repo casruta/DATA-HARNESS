@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "study_id": "example",
+  "challenges": [
+    {
+      "finding_id": "F1",
+      "alternative": "Counter coverage increased.",
+      "contrary_searches": [
+        "Q1"
+      ],
+      "assessment": "Counter coverage was complete in both weeks.",
+      "change_if": "Evidence of duplicate entries caused by a counter fault.",
+      "scope_limit": "One branch, two weeks.",
+      "links": [
+        {
+          "source_id": "S1",
+          "role": "supporting",
+          "reason": "A rose from 100 to 120."
+        }
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "alternative": "Exam season or repeat visits explain the rise.",
+      "contrary_searches": [
+        "Q1"
+      ],
+      "assessment": "A common cause could explain both increases.",
+      "change_if": "Comparable counts of unique people and a credible comparison group.",
+      "scope_limit": "Entries cannot identify unique visitors.",
+      "links": [
+        {
+          "source_id": "S2",
+          "role": "contrary",
+          "reason": "B grew by 20 without a change in hours."
+        }
+      ]
+    }
+  ]
+}

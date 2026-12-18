@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research verification record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "study_id",
+    "inputs_sha256",
+    "researcher",
+    "verifier",
+    "critic",
+    "verified_on",
+    "results"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "inputs_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "researcher": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "verifier": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "critic": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "verified_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "method",
+          "independent_result",
+          "decision",
+          "resolution",
+          "comparisons"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "method": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "independent_result": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "decision": {
+            "enum": [
+              "confirmed",
+              "resolved",
+              "withheld"
+            ]
+          },
+          "resolution": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "comparisons": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "start",
+                "end"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                },
+                "start": {
+                  "type": "number"
+                },
+                "end": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

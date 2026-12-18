@@ -9,7 +9,14 @@
       "url": "https://example.org/library",
       "retrieved": "2026-01-10",
       "locator": "Row A",
-      "excerpt": "A extended its hours. Complete weekly entries rose from 100 to 120."
+      "excerpt": "A extended its hours. Complete weekly entries rose from 100 to 120.",
+      "kind": "primary",
+      "origin_id": "counter",
+      "interests": "The library operates the counters and sets the hours.",
+      "method_quality": "Counts entries, including repeats. Both weeks complete.",
+      "edition": "Synthetic study log v1",
+      "revision_status": "current",
+      "sha256": "afb8391f0f81651970e4c284b2b6c0842ee69cae5fb1a24301b040c10bf87b45"
     },
     {
       "id": "S2",
@@ -18,7 +25,14 @@
       "url": "https://example.org/library",
       "retrieved": "2026-01-10",
       "locator": "Row B and method note",
-      "excerpt": "B kept its hours. Entries rose from 100 to 120. Repeat visits count separately."
+      "excerpt": "B kept its hours. Entries rose from 100 to 120. Repeat visits count separately.",
+      "kind": "primary",
+      "origin_id": "counter",
+      "interests": "The library operates the counters and sets the hours.",
+      "method_quality": "Counts entries, including repeats. Both weeks complete.",
+      "edition": "Synthetic study log v1",
+      "revision_status": "current",
+      "sha256": "afb8391f0f81651970e4c284b2b6c0842ee69cae5fb1a24301b040c10bf87b45"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "study_id": "example",
+  "checks": [
+    {
+      "finding_id": "F1",
+      "variation": "Compare with B",
+      "primary": "A gained 20 entries.",
+      "alternative": "B also gained 20.",
+      "impact": "stable",
+      "resolution": "Report the A count only."
+    },
+    {
+      "finding_id": "F2",
+      "variation": "Subtract the change at B",
+      "primary": "A gained 20 entries.",
+      "alternative": "The additional change was zero.",
+      "impact": "inconclusive",
+      "resolution": "Withhold the effect on unique visitors."
+    }
+  ]
+}

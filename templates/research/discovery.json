@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "study_id": "",
+  "searches": [
+    {
+      "id": "",
+      "date": "",
+      "resource": "",
+      "query": "",
+      "included": [],
+      "excluded": [],
+      "result": ""
+    }
+  ],
+  "stopping_rule": "",
+  "gaps": ""
+}

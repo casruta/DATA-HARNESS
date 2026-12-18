@@ -98,6 +98,36 @@
                 "pattern": "\\S"
               }
             }
+          },
+          "kind": {
+            "enum": [
+              "primary",
+              "secondary"
+            ]
+          },
+          "origin_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "interests": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "method_quality": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "edition": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "revision_status": {
+            "enum": [
+              "current",
+              "historical",
+              "superseded",
+              "unknown"
+            ]
           }
         }
       }
