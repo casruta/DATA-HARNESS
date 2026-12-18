@@ -1,40 +1,20 @@
 {
   "version": 1,
-  "study_id": "example",
+  "study_id": "",
   "findings": [
     {
-      "id": "F1",
-      "test_id": "T1",
-      "verdict": "supported",
-      "statement": "Branch A recorded 20 more entries in the second week.",
-      "inference": "description",
-      "supporting": [
-        "S1"
-      ],
-      "contrary": [],
-      "assessment": "Both weeks have complete counts. No contrary observation in the two rows.",
-      "confidence": "High for these synthetic totals.",
-      "uncertainty": "Entry counts include repeat visitors."
-    },
-    {
-      "id": "F2",
-      "test_id": "T2",
-      "verdict": "withheld",
-      "statement": "Longer hours caused an increase in unique visitors.",
-      "inference": "causal effect",
+      "id": "",
+      "test_id": "",
+      "verdict": "",
+      "statement": "",
+      "inference": "",
       "supporting": [],
-      "contrary": [
-        "S2"
-      ],
-      "assessment": "The unchanged branch saw the same rise. Neither counter identifies people.",
-      "confidence": "Insufficient evidence.",
-      "uncertainty": "Need unique visitor data and a credible comparison."
+      "contrary": [],
+      "assessment": "",
+      "confidence": "",
+      "uncertainty": ""
     }
   ],
-  "key_findings": [
-    "F1"
-  ],
-  "conclusion": [
-    "F1"
-  ]
+  "key_findings": [],
+  "conclusion": []
 }

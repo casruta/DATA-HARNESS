@@ -34,12 +34,18 @@
       "type": "string",
       "pattern": "\\w.*\\?$"
     },
+    "motivation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Why this project needs an answer and what remains unknown. Leave the outcome open."
+    },
     "audience": {
       "type": "string",
       "pattern": "\\S"
     },
     "purpose": {
       "enum": [
+        "exploration",
         "description",
         "association",
         "causal inference",

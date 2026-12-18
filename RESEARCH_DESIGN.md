@@ -4,13 +4,13 @@ Start each investigation with a dated plan in the project's research notes. Writ
 
 If work has already begun, identify the results you have seen. Keep the initial plan and date subsequent changes. Explain why each change was necessary and how it affected the answer. Label questions prompted by the results as exploratory.
 
-The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Run the plan check before collection and check the completed files before drafting.
+The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Record the project’s motivation alongside its question and audience. Run the plan check before collection. Use the [writing guide](WRITING_GUIDE.md) and shared [editorial guidance](templates/research/writing.json) to prepare a brief from the validated study.
 
 ## Planning questions
 
 Copy these questions into the research notes and answer them in proportion to the scope of the study.
 
-1. Who needs the answer, what is the main question and which supporting questions must we resolve?
+1. What are we trying to understand, why are we asking, who needs the answer and which supporting questions must we resolve?
 2. What do we already know from prior studies and records? Where do they disagree?
 3. Who or what is eligible, where and when? What counts as one observation?
 4. What comparison will answer the question? How will we measure it and account for missing records?
@@ -25,6 +25,7 @@ Choose the purpose before choosing the [measure](STATISTICAL_REPORTING.md) or [t
 
 | Purpose | What the design needs to establish |
 | --- | --- |
+| Exploration | What the records measure, how complete they are, which patterns warrant follow-up and which questions remain open. |
 | Description | Which observations belong in the count, how complete the coverage is and what the count represents. |
 | Association | Which groups or periods are comparable and which other factors could explain the relationship. |
 | Causal inference | What would plausibly have happened without the intervention, how to estimate that alternative and which assumptions the comparison needs. |
@@ -34,7 +35,7 @@ Choose the purpose before choosing the [measure](STATISTICAL_REPORTING.md) or [t
 
 Review relevant prior studies, primary records and definitions. Record where you searched, what earlier work found, where it disagrees and which difference in coverage or method could matter here. Use that work to refine the question and identify gaps. Follow the [source rules](data-analysis-harness.md#1-define-the-question-and-verify-the-evidence) for the chosen publication.
 
-For an explanatory question, state the leading hypothesis, the strongest plausible alternative and the possibility of no effect. Before examining the results, say what evidence would support each account, count against it or leave them indistinguishable. Include a case or comparison where the preferred explanation could fail. For a descriptive question, test competing definitions or sources of error instead of inventing a causal hypothesis.
+For an explanatory question, state the leading hypothesis, the strongest plausible alternative and the possibility of no effect. Before examining the results, say what evidence would support each account, count against it or leave them indistinguishable. Include a case or comparison where the preferred explanation could fail. For an exploratory or descriptive question, test competing definitions or sources of error instead of inventing a causal hypothesis.
 
 Identify factors that could affect both the proposed cause and the outcome. Explain how the design addresses each important confounder and what remains unmeasured. Distinguish a **necessary** condition (the outcome would require it), a **sufficient** condition (it would produce the outcome under the stated conditions) and a **contributing** factor (it helped bring the outcome about). Each claim needs its own evidence. If the design only establishes sequence or association, limit the claim accordingly.
 

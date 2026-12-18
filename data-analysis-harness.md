@@ -12,7 +12,7 @@ For changes over time, follow the [annual trend and sample review](ROBUSTNESS.md
 
 Start each investigation with the [research design guide](RESEARCH_DESIGN.md). In the project notes, define the main question and supporting questions, who or what counts, the primary comparison and the evidence that could change the answer. Record competing explanations and any prior knowledge of the results. Revisit the plan when reviewing each claim.
 
-The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Run the plan check before collection and check the completed files before drafting.
+The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Record the project’s motivation alongside its question and audience. Run the plan check before collection. Use the [writing guide](WRITING_GUIDE.md) and shared [editorial guidance](templates/research/writing.json) to prepare a brief from the validated study.
 
 ## Research tool selection
 

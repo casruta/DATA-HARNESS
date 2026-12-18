@@ -1,37 +1,31 @@
 {
   "version": 1,
-  "study_id": "example",
-  "planned_on": "2026-01-10",
-  "question": "Did longer library hours bring more visitors?",
-  "audience": "Library trustees considering further extensions.",
-  "purpose": "description",
-  "prior_knowledge": "Synthetic example. Counts are known in advance.",
+  "study_id": "",
+  "planned_on": "",
+  "question": "",
+  "motivation": "",
+  "audience": "",
+  "purpose": "",
+  "prior_knowledge": "",
   "scope": {
-    "population": "Branches A and B",
-    "geography": "Example city",
-    "period": "Two consecutive teaching weeks",
-    "unit": "One door entry per crossing, including repeat visits.",
-    "inclusion": "Both full weeks with functioning counters.",
-    "exclusion": "Staff entrances.",
-    "missing_data": "Exclude incomplete weeks and report the gap."
+    "population": "",
+    "geography": "",
+    "period": "",
+    "unit": "",
+    "inclusion": "",
+    "exclusion": "",
+    "missing_data": ""
   },
-  "method": "Compare weekly entries before and after the change at both branches.",
-  "robustness": "Compare the change at the branch with unchanged hours.",
-  "independent_check": "Recount entries and check schedules before using a real case.",
+  "method": "",
+  "robustness": "",
+  "independent_check": "",
   "tests": [
     {
-      "id": "T1",
-      "proposition": "Entries rose at A.",
-      "alternative": "Counter coverage increased.",
-      "distinguishing_evidence": "Complete comparable weeks and a higher second total.",
-      "withhold_if": "Either week is incomplete."
-    },
-    {
-      "id": "T2",
-      "proposition": "The extra hours attracted more unique visitors.",
-      "alternative": "Exam season or repeat visits explain the rise.",
-      "distinguishing_evidence": "Unique visitor counts and a credible comparison without the change.",
-      "withhold_if": "Only door counts are available."
+      "id": "",
+      "proposition": "",
+      "alternative": "",
+      "distinguishing_evidence": "",
+      "withhold_if": ""
     }
   ],
   "amendments": []

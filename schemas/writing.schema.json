@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared editorial guidance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version", "goal", "audience", "opening", "tone", "meaning", "word_choice",
+    "flow", "rhythm", "challenge", "conclusion", "reader_check"
+  ],
+  "$defs": {
+    "instruction": { "type": "string", "pattern": "\\S" }
+  },
+  "properties": {
+    "version": { "const": 1 },
+    "goal": { "$ref": "#/$defs/instruction" },
+    "audience": { "$ref": "#/$defs/instruction" },
+    "opening": { "$ref": "#/$defs/instruction" },
+    "tone": { "$ref": "#/$defs/instruction" },
+    "meaning": { "$ref": "#/$defs/instruction" },
+    "word_choice": { "$ref": "#/$defs/instruction" },
+    "flow": { "$ref": "#/$defs/instruction" },
+    "rhythm": { "$ref": "#/$defs/instruction" },
+    "challenge": { "$ref": "#/$defs/instruction" },
+    "conclusion": { "$ref": "#/$defs/instruction" },
+    "reader_check": { "$ref": "#/$defs/instruction" }
+  }
+}

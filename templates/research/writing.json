@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "goal": "Study the available data and sources. Answer the research question as fully as the evidence allows. Explain what remains uncertain.",
+  "audience": "Use the intended reader and motivation in the research design. Identify what the reader needs to understand, what they may already know and what might mislead them.",
+  "opening": "Introduce the question and why it matters. Choose a concrete observation, a comparison or a gap in knowledge that helps this reader see the problem.",
+  "tone": "Choose a voice suited to the reader and format. Distinguish observations, interpretations and the author's judgments. Match certainty to evidence.",
+  "meaning": "Define the unit of analysis and preserve distinctions that affect the answer. Keep conditions, exceptions and uncertainty beside each claim.",
+  "word_choice": "Prefer familiar, precise words. Explain essential technical terms on first use. Reuse the same term when a synonym would change the meaning.",
+  "flow": "Give each paragraph a purpose. Carry one familiar idea forward and explain the next relationship. Distinguish sequence, comparison, qualification and cause.",
+  "rhythm": "Read the prose aloud. Combine related fragments and split sentences that hide a change of subject. Vary the pace as the explanation requires.",
+  "challenge": "Test the strongest competing interpretation or source of error. Explain what evidence would change the answer.",
+  "conclusion": "Return to the opening question within the original scope. If the evidence cannot resolve it, explain why and identify what would help.",
+  "reader_check": "Ask a fresh reader to restate the question, answer, evidence and main limitation, and to mark the first point where the reasoning became difficult to follow."
+}

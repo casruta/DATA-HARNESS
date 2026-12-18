@@ -39,7 +39,7 @@ For full reports, use [compact headings](PLAIN_LANGUAGE.md#compact-headings) to 
 
 Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends-and-changing-samples) for trend intervals, year-to-year counts, multiple comparisons, fixed geographical weights and changes to earlier findings. The adoption command includes the functions and their regression tests.
 
-The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Run the plan check before collection and check the completed files before drafting.
+The optional [research JSON templates](templates/research/README.md) link each planned test to evidence and a decision. Record the project’s motivation alongside its question and audience. Run the plan check before collection. Use the [writing guide](WRITING_GUIDE.md) and shared [editorial guidance](templates/research/writing.json) to prepare a brief from the validated study.
 
 ## Use in a project
 
@@ -47,7 +47,7 @@ The optional [research JSON templates](templates/research/README.md) link each p
 
     ```sh
     mkdir -p "${DEST:?Set DEST to the target docs directory}"
-    cp -R data-analysis-harness.md RESEARCH_DESIGN.md NARRATIVE_STYLE.md COHERENCE.md CITATION_STYLE.md LEXICON.md SEMANTIC_REVIEW.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
+    cp -R data-analysis-harness.md RESEARCH_DESIGN.md WRITING_GUIDE.md NARRATIVE_STYLE.md COHERENCE.md CITATION_STYLE.md LEXICON.md SEMANTIC_REVIEW.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
     python -B "$DEST/tools/check_release.py"
     ```
 
@@ -59,6 +59,7 @@ The optional [research JSON templates](templates/research/README.md) link each p
 
 Follow [the data analysis harness](docs/data-analysis-harness.md) for evidence,
 presentation, writing and review. Start with [research design](docs/RESEARCH_DESIGN.md).
+Use the [writing guide](docs/WRITING_GUIDE.md) with this project’s question, motivation and audience.
 Record the plan in the project's research notes before [tool selection](docs/TOOL_SELECTION.md).
 Apply the [public records guide](docs/PUBLIC_RECORDS.md). Use the project-specific scope, source paths,
 build commands and review requirements documented in this repository.

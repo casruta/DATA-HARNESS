@@ -5,7 +5,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 NAMES = ('design', 'evidence', 'findings')
-SCHEMAS = Path(__file__).resolve().parents[1] / 'schemas'
+HARNESS = Path(__file__).resolve().parents[1]
+SCHEMAS = HARNESS / 'schemas'
+TEMPLATES = HARNESS / 'templates' / 'research'
 
 
 def unique(pairs):
@@ -39,13 +41,32 @@ def check_file(root, name):
     return data
 
 
-def check(root, *, plan_only=False, claims=None):
+def writing_brief(plan, report=None):
+    """Combine shared instructions with one validated study, without editing either."""
+    brief = {
+        'guidance': check_file(TEMPLATES, 'writing'),
+        'study': {k: plan[k] for k in ('study_id', 'question', 'audience', 'purpose',
+                                      'scope', 'method', 'robustness', 'independent_check')},
+    }
+    # Earlier designs did not record a motivation. Never guess one.
+    brief['study']['motivation'] = plan.get('motivation')
+    if report is not None:
+        brief['findings'] = [f for f in report['findings'] if f['verdict'] != 'withheld']
+        brief['withheld_ids'] = [f['id'] for f in report['findings'] if f['verdict'] == 'withheld']
+        brief['key_findings'] = report['key_findings']
+        brief['conclusion'] = report['conclusion']
+    return brief
+
+
+def check(root, *, plan_only=False, claims=None, brief=False):
     plan = check_file(root, 'design')
     tests = index(plan['tests'])
     dates = [plan['planned_on']] + [a['date'] for a in plan['amendments']]
     if dates != sorted(dates):
         raise ValueError('Amendments must follow the plan in date order')
     if plan_only:
+        if brief:
+            return writing_brief(plan)
         return {'study_id': plan['study_id'], 'tests': len(tests)}
 
     evidence = check_file(root, 'evidence')
@@ -86,6 +107,8 @@ def check(root, *, plan_only=False, claims=None):
     for section in ('key_findings', 'conclusion'):
         if not set(report[section]) <= allowed:
             raise ValueError(f'{section} contains an unknown or withheld finding')
+    if brief:
+        return writing_brief(plan, report)
     return {'study_id': plan['study_id'], 'tests': len(tests), 'records': len(sources),
             'withheld': sorted(findings.keys() - allowed),
             'links': [{'test': t, 'finding': key, 'verdict': findings[key]['verdict'],
@@ -107,9 +130,11 @@ if __name__ == '__main__':
     parser.add_argument('directory', type=Path)
     parser.add_argument('--plan-only', action='store_true')
     parser.add_argument('--claims', type=Path)
+    parser.add_argument('--writing-brief', action='store_true',
+                        help='Combine this study with the shared editorial guidance')
     args = parser.parse_args()
     try:
-        result = check(args.directory, plan_only=args.plan_only,
+        result = check(args.directory, plan_only=args.plan_only, brief=args.writing_brief,
                        claims=read(args.claims) if args.claims else None)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (OSError, ValueError) as error:
