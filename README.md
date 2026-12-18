@@ -41,6 +41,8 @@ Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends
 
 The optional [research JSON templates](templates/research/README.md) connect each planned question to source files, competing explanations, sensitivity checks and independent review. Set the motivation and audience in each project. Preserve the plan before collecting evidence. Use the [writing guide](WRITING_GUIDE.md) and shared [editorial guidance](templates/research/writing.json) to prepare a brief. Older three-file studies can use `--draft` while migrating to the eight records required for release.
 
+Use [sentence-by-sentence composition](templates/research/COMPOSITION.md) by default for research articles. Read the accepted text and reader context before drafting each sentence. Introduce unfamiliar names with their role and relevance. Review each paragraph, section and manuscript, then obtain a fresh reading. For research JSON releases with a report or article, include the four composition records and the reviewed manuscript.
+
 ## Use in a project
 
 1. Copy the files and directories in the following shell command from a reviewed commit. Run it from the harness root with the target docs directory as DEST. Compare existing project files first and preserve local source registers and project-specific material.
@@ -60,6 +62,8 @@ The optional [research JSON templates](templates/research/README.md) connect eac
 Follow [the data analysis harness](docs/data-analysis-harness.md) for evidence,
 presentation, writing and review. Start with [research design](docs/RESEARCH_DESIGN.md).
 Use the [writing guide](docs/WRITING_GUIDE.md) with this project’s question, motivation and audience.
+Use [sequential composition](docs/templates/research/COMPOSITION.md) for research articles.
+Review each sentence in context before writing the next and introduce unfamiliar names at first use.
 Record the plan in the project's research notes before [tool selection](docs/TOOL_SELECTION.md).
 Apply the [public records guide](docs/PUBLIC_RECORDS.md). Use the project-specific scope, source paths,
 build commands and review requirements documented in this repository.

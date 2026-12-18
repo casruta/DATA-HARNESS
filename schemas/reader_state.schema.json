@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reader state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "audience",
+    "assumed_knowledge",
+    "introduced_entities",
+    "knowledge",
+    "open_questions",
+    "resolved_questions"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "audience": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "assumed_knowledge": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "not": {
+          "pattern": "[\\n\\r]"
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "introduced_entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "description",
+          "sentence_id"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "description": {
+            "type": "string",
+            "pattern": "\\S",
+            "not": {
+              "pattern": "[\\n\\r]"
+            }
+          },
+          "sentence_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "knowledge": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sentence_id",
+          "subject",
+          "information"
+        ],
+        "properties": {
+          "sentence_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "\\S",
+            "not": {
+              "pattern": "[\\n\\r]"
+            }
+          },
+          "information": {
+            "type": "string",
+            "pattern": "\\S",
+            "not": {
+              "pattern": "[\\n\\r]"
+            }
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "not": {
+          "pattern": "[\\n\\r]"
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "resolved_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "not": {
+          "pattern": "[\\n\\r]"
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  }
+}

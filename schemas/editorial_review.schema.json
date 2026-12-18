@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Editorial review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "reviews"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scope",
+          "id",
+          "by",
+          "notes",
+          "sha256",
+          "decision"
+        ],
+        "properties": {
+          "scope": {
+            "enum": [
+              "paragraph",
+              "section",
+              "article",
+              "reader"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "by": {
+            "type": "string",
+            "pattern": "\\S",
+            "not": {
+              "pattern": "[\\n\\r]"
+            }
+          },
+          "notes": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "decision": {
+            "const": "pass"
+          },
+          "retelling": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "limits": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "first_difficulty": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "resolution": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "if": {
+          "properties": {
+            "scope": {
+              "const": "reader"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "retelling",
+            "limits",
+            "first_difficulty",
+            "resolution"
+          ]
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  }
+}

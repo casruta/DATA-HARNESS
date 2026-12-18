@@ -2,6 +2,8 @@
 
 Read the complete draft in each language. A paragraph can stand up to fact checking yet leave the reader unsure why it appears here.
 
+Use [the composition workflow](templates/research/COMPOSITION.md) while writing. Compare consecutive sentences as you go, then use the reverse outline below to challenge the structure of the complete draft.
+
 ## Work from the reader's question
 
 - **Within sentences**, put a familiar person, object or fact near the start. Give new information room at the end. Use a pronoun only when the reader can identify its subject. Repeat the precise noun when a synonym would change the meaning.

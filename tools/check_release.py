@@ -7,6 +7,7 @@ import unittest
 
 from check_claims import changes, claim, verify
 from check_editorial import check_editorial
+from check_composition import check_release_composition
 from check_structure import validate
 from check_research import check_release_files, read
 
@@ -27,6 +28,7 @@ def check(root, expected, *, previous=None, previous_study=None):
                 raise ValueError(f"Unresolved {item['id']}: {flag}")
     files = decisions['reviewed_files']
     check_release_files(root, files, expected, previous=previous_study)
+    check_release_composition(root, files, expected)
     if not files or fingerprints(root, files) != files:
         raise ValueError("Reviewed files changed. Inspect the diff before renewing review.")
     if (root / 'README.md').is_file():

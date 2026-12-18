@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Writing workflow",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "unit",
+    "plan",
+    "context",
+    "compose",
+    "introduce",
+    "accept",
+    "paragraph",
+    "section",
+    "article",
+    "reader",
+    "revise"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "unit": {
+      "const": "sentence"
+    },
+    "plan": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "context": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "compose": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "introduce": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "accept": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "paragraph": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "section": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "article": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "reader": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "revise": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

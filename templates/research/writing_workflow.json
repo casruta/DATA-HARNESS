@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "unit": "sentence",
+  "plan": "Set the question, audience, argument and order before drafting. Give each paragraph a purpose and a connection to its neighbours.",
+  "context": "Read the accepted passage, the last sentence, open questions, reader knowledge, next paragraph and relevant source records before proposing one sentence.",
+  "compose": "Carry forward an identifiable idea. Add evidence, context or a useful change of direction. Vary rhythm, preserve voice and omit mechanical connectors.",
+  "introduce": "At first use explain who an unfamiliar participant is and why they matter. Support that description with a source. Record why an assumed name needs no introduction.",
+  "accept": "Check accuracy, clarity, meaning, word choice, tone, rhythm, familiarity and redundancy. Explain how the new sentence follows from the last. Rewrite or discard weak sentences.",
+  "paragraph": "Read the last sentence of the previous paragraph with the first of this one. Check the purpose, development, order, rhythm and handoff.",
+  "section": "Read the section continuously. Cut repetition and check how this part advances the question and prepares the next section.",
+  "article": "Read the complete text. Compare the opening with the answer and verify scope, voice, qualifications and evidence.",
+  "reader": "Give only the manuscript to a fresh reader. Record their account of the question, answer, limits and first confusing passage. Resolve misunderstandings before release.",
+  "revise": "Reopen the earliest affected sentence. Reconsider every subsequent sentence and affected review in order, including after merging or removing lines."
+}

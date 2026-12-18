@@ -14,6 +14,8 @@ Start each investigation with the [research design guide](RESEARCH_DESIGN.md). I
 
 The optional [research JSON templates](templates/research/README.md) connect each planned question to source files, competing explanations, sensitivity checks and independent review. Set the motivation and audience in each project. Preserve the plan before collecting evidence. Use the [writing guide](WRITING_GUIDE.md) and shared [editorial guidance](templates/research/writing.json) to prepare a brief. Older three-file studies can use `--draft` while migrating to the eight records required for release.
 
+Use [sentence-by-sentence composition](templates/research/COMPOSITION.md) by default for research articles. Read the accepted text and reader context before drafting each sentence. Introduce unfamiliar names with their role and relevance. Review each paragraph, section and manuscript, then obtain a fresh reading. For research JSON releases with a report or article, include the four composition records and the reviewed manuscript.
+
 ## Research tool selection
 
 For every research task, follow [the tool-selection guide](TOOL_SELECTION.md). Use the [capability registry](tools/registry.yml) to select relevant tools and record the selection, acceptance checks and escalation decisions in project research notes. Establish tool fitness through [representative pilots](benchmarks/README.md).

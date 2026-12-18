@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sentence register",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "accepted",
+    "pending",
+    "revisions"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "section_id",
+          "paragraph_id",
+          "previous_sentence_id",
+          "sentence",
+          "review"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "section_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "paragraph_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "previous_sentence_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sentence": {
+            "$ref": "#/$defs/sentence"
+          },
+          "review": {
+            "$ref": "#/$defs/review"
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "pending": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sentence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reason",
+          "from_id",
+          "archive_sha256"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "from_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "archive_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "subject",
+        "purpose",
+        "relationship",
+        "inherited_information",
+        "new_information",
+        "requires",
+        "kind",
+        "finding_ids",
+        "evidence_ids",
+        "introductions",
+        "opens",
+        "resolves"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "not": {
+            "pattern": "[\\n\\r]"
+          }
+        },
+        "subject": {
+          "type": "string",
+          "pattern": "\\S",
+          "not": {
+            "pattern": "[\\n\\r]"
+          }
+        },
+        "purpose": {
+          "type": "string",
+          "pattern": "\\S",
+          "not": {
+            "pattern": "[\\n\\r]"
+          }
+        },
+        "relationship": {
+          "enum": [
+            "opening",
+            "elaboration",
+            "explanation",
+            "evidence",
+            "consequence",
+            "qualification",
+            "comparison",
+            "context",
+            "chronology",
+            "counterargument",
+            "resolution",
+            "transition",
+            "synthesis"
+          ]
+        },
+        "inherited_information": {
+          "type": "string",
+          "pattern": "\\S",
+          "not": {
+            "pattern": "[\\n\\r]"
+          }
+        },
+        "new_information": {
+          "type": "string",
+          "pattern": "\\S",
+          "not": {
+            "pattern": "[\\n\\r]"
+          }
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "kind": {
+          "enum": [
+            "claim",
+            "context",
+            "transition",
+            "question"
+          ]
+        },
+        "finding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "introductions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "entity_id",
+              "description"
+            ],
+            "properties": {
+              "entity_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "description": {
+                "type": "string",
+                "pattern": "\\S",
+                "not": {
+                  "pattern": "[\\n\\r]"
+                }
+              }
+            }
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "opens": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "not": {
+              "pattern": "[\\n\\r]"
+            }
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "resolves": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "not": {
+              "pattern": "[\\n\\r]"
+            }
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "continuity",
+        "accuracy",
+        "clarity",
+        "meaning",
+        "word_choice",
+        "tone",
+        "rhythm",
+        "familiarity",
+        "redundancy"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "continuity": {
+          "type": "string",
+          "pattern": "\\S",
+          "not": {
+            "pattern": "[\\n\\r]"
+          }
+        },
+        "accuracy": {
+          "const": true
+        },
+        "clarity": {
+          "const": true
+        },
+        "meaning": {
+          "const": true
+        },
+        "word_choice": {
+          "const": true
+        },
+        "tone": {
+          "const": true
+        },
+        "rhythm": {
+          "const": true
+        },
+        "familiarity": {
+          "const": true
+        },
+        "redundancy": {
+          "const": true
+        }
+      }
+    }
+  }
+}

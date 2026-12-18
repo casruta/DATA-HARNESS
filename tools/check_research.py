@@ -14,6 +14,7 @@ def writing_brief(plan, report=None):
     """Combine shared instructions with one validated study, without editing either."""
     brief = {
         'guidance': check_file(TEMPLATES, 'writing'),
+        'workflow': check_file(TEMPLATES, 'writing_workflow'),
         'study': {k: plan[k] for k in ('study_id', 'question', 'audience', 'purpose',
                                       'scope', 'method', 'robustness', 'independent_check')},
     }

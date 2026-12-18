@@ -10,5 +10,7 @@
   "rhythm": "Read the prose aloud. Combine related fragments and split sentences that hide a change of subject. Vary the pace as the explanation requires.",
   "challenge": "Test the strongest competing interpretation or source of error. Explain what evidence would change the answer.",
   "conclusion": "Return to the opening question within the original scope. If the evidence cannot resolve it, explain why and identify what would help.",
-  "reader_check": "Ask a fresh reader to restate the question, answer, evidence and main limitation, and to mark the first point where the reasoning became difficult to follow."
+  "reader_check": "Ask a fresh reader to restate the question, answer, evidence and main limitation, and to mark the first point where the reasoning became difficult to follow.",
+  "composition": "Use writing_workflow.json. Draft and review one sentence at a time. Read each pair across paragraph and section boundaries. Reopen dependent passages after edits.",
+  "familiarity": "Identify unfamiliar people, organizations, concepts and terms when first needed. Give the reader their role and relevance in proportion to their importance. Verify that context."
 }
