@@ -29,7 +29,7 @@ Give an independent reader the [first sentences](PLAIN_LANGUAGE.md#read-only-the
 
 ## Make the final edit
 
-Run the [final editorial review](templates/final-review.md) separately from the first sentences and figure exercises. The independent editor proposes a competing passage and applies the better version. The critic tests the most plausible misreading. A fresh reader sees only the title, introduction and key findings before reading the full edition. The verifier compares both readings with the evidence. Preserve protected introductions and repeat the affected checks after changes.
+Run the [final editorial review](templates/final-review.md) separately from the first sentences and figure exercises. Give the independent editor authority to reorder cases, combine paragraphs and move background into notes. Have the editor [read across breaks](COHERENCE.md#read-across-breaks), compare a local rewrite with a different arrangement and explain the choice. Keep the strongest accurate version, including an intentional break when it helps. The critic tests the most plausible misreading. A fresh reader sees only the title, introduction and key findings before reading the full edition. Ask where attention drifted, what each example adds and how the ending changes the opening. The verifier compares both readings with the evidence. Preserve protected introductions and repeat the affected checks after changes.
 
 ## Resolve objections before release
 

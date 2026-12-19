@@ -9,7 +9,7 @@ from check_composition import check_release_composition, run, save
 from check_final_review import FILENAME
 from composition import FILES
 from research_integrity import SCHEMAS, TEMPLATES, digest, read
-from test_final_review import example
+from test_final_review import PLAN, example
 
 
 def sentence(**changes):
@@ -40,7 +40,7 @@ class Composition(unittest.TestCase):
         self.question = read(study / 'design.json')['question']
         self.plan = dict(version=1, study_id='example', writer='Synthetic writer', manuscript='article.md',
                          title=self.question, argument='Compare door entries and distinguish people.',
-                         assumed_knowledge=[], entities=[dict(id='A', names=['Branch A'])],
+                         continuity=PLAN.copy(), assumed_knowledge=[], entities=[dict(id='A', names=['Branch A'])],
                          sections=[dict(id='one', heading='Entries', purpose='Count visits.',
                                         paragraphs=[dict(id='p1', purpose='Report entries.',
                                                          bridge='Open with the measured count.'),
@@ -101,6 +101,14 @@ class Composition(unittest.TestCase):
         record['en']['readings'][0]['reader'] = 'Synthetic reader'
         save(self.root / FILENAME, record)
         self.fails('fresh reader', 'check')
+
+    def test_retains_continuity_plan(self):
+        self.complete()
+        self.reader()
+        record = read(self.root / FILENAME)
+        record['en']['plan']['finish'] = 'A different conclusion.'
+        save(self.root / FILENAME, record)
+        self.fails('narrative plan', 'check')
 
     def test_schemas(self):
         from jsonschema import Draft202012Validator

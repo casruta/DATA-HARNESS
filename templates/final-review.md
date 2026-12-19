@@ -2,10 +2,16 @@
 
 Run this review for each article and translation before pushing a release. Start while the prose is still editable. The goal is to improve the article and test what a reader takes away from it. The build checks the saved work and never grants approval.
 
+## Plan and test the order
+
+Before drafting or editing, record the reader’s starting point, intended understanding, discoveries in sequence and material to leave out. Use the [composition plan](research/COMPOSITION.md#set-up-one-manuscript) when available. For an existing article, retain those four notes separately until you generate the candidate record.
+
+Have the independent editor [read across breaks](../COHERENCE.md#read-across-breaks) with the headings and citations hidden. Read the last paragraph before each break with the first two after it. Restore the complete edition and check whether the placement of a table, example or definition asks readers to infer a missing step.
+
 ## Compare two versions
 
 1. The writer states the answer the evidence supports in one sentence. Compare it with the headline, opening, key findings and conclusion. Preserve the author's question, voice, quotations and any protected passages.
-2. An independent editor finds the weakest **editable** passage. Look for a missing definition, a number without a clear denominator, a jump between cases, a buried example or an unsupported implication. Write a competing version, even if the current one is acceptable. Try moving one example forward or placing a qualification beside the number. Compare accuracy, clarity and voice. Choose the stronger passage, put it in the draft and explain the tradeoff.
+2. An independent editor finds the weakest **editable** passage. Look for a missing definition, a number without a clear denominator, a jump between cases, a buried example or an unsupported implication. Keep the original. Compare a sentence-level revision with a version that moves, combines or cuts material. For a short passage, try changing the order of its facts. Which version makes the relationship clearest with the least added explanation? Check accuracy, voice, chronology and the limits on each claim. Choose either version or retain the original, apply the choice and explain the tradeoff.
 3. A separate critic gives the strongest plausible misreading and identifies the words that invite it. The editor addresses it or explains which evidence and wording already rule it out. Check the result against the actual sources. If the issue concerns a protected introduction, clarify the first editable passage and test the opening again. Keep the introduction intact. Escalate a remaining material conflict to the author.
 4. Regenerate the article, citations and translated editions. Repeat affected research, composition, figure and source checks. Keep earlier records. An editor can retain a deliberate stylistic choice when readers interpret it accurately.
 
@@ -35,6 +41,8 @@ Give the reader the title, introduction and key findings. For an essay without a
 
 Then show the full rendered edition. Ask for the main finding, its limits and anything that changed the reader's interpretation. Record which passage made the difference. A narrative can intentionally leave a question open. A later definition that reverses the reader's understanding of an earlier statistic calls for an edit.
 
+Ask the reader to identify the first place they lost the question or their attention drifted (`lost_thread`), why each new example appeared (`examples`), what felt premature or repetitive (`cuts`), where the prose sounded forced or mechanical (`transitions`) and how the ending changed their view of the opening example (`ending`). If nothing was confusing, record what made the reasoning clear. Keep the first answers even when they suggest an edit.
+
 ## Verify and revise
 
 A separate verifier checks both readings against the sources and the intended question. Record the expected answer and cite specific evidence, including the unit, relevant actor and uncertainty. Resolve disagreements before sign-off. Save one entry per language in `final-review.json`. The template supplies the exact fields.
@@ -42,7 +50,10 @@ A separate verifier checks both readings against the sources and the intended qu
 | Field | What to retain |
 | --- | --- |
 | `writer`, `protected_intro_sha256` | Writer identity and the original protected section fingerprint, or null when editable. Protection covers the Introduction H2 through the line before the next H2. |
-| `editor` | Name, weakness, original and alternative passages, choice (`original` or `alternative`) and reason. Copy the chosen Markdown exactly from the final editable text. |
+| `plan` | Record `start`, `finish`, `discoveries` and `cuts`. In sequential composition these must match the narrative plan’s `continuity` object. |
+| `paragraphs` | For each prose line in the template, fill in `inherit`, `add`, `why_now`, `next` and `edit`. Consider removal or relocation. Give the opening its question and the last paragraph its resolution. |
+| `boundaries` | Keep each line and kind in order. State the `question` and locate the `answer`, or explain a deliberate break. |
+| `editor` | Name, weakness, original, `sentence_edit`, structural `alternative`, choice (one of those three keys) and reason. Copy the chosen Markdown exactly from the final editable text. The template pins the structural review to the draft with `sha256`. |
 | `critic` | Name, plausible misreading and response. |
 | `readings` | One entry per attempt with the draft fingerprint, reader identity, unaided opening answers, full reading, verifier identity, expected answer and evidence. |
 | `interpretation`, `decision`, `issues` | The verifier records `accurate`, `pass` and an empty list only when both readings are sound. Record `misleading`, `revise` and each material discrepancy otherwise. |
@@ -58,7 +69,7 @@ For a material issue, retain the original reading. Add an issue such as the foll
 }
 ```
 
-After revising, set the issue status to `corrected` and append the new draft's blank reading from a fresh template. Have another fresh reader repeat both stages. Keep the editor comparison and critic response current. A corrected issue alone cannot close the review. A pass requires a new version and reading. Archive completed reviews before starting a later release. Never generate answers, renew approvals or replace a protected fingerprint in a build.
+After revising, set the issue status to `corrected` and append the new draft's blank reading from a fresh template. Have another fresh reader repeat both stages. Repeat the structural review for the revised draft using its new template. Keep the original protected fingerprint, the earlier readings, the current editor comparison and critic response. A corrected issue alone cannot close the review. A pass requires a new version and reading. Archive completed reviews before starting a later release. Never generate answers, renew approvals or replace a protected fingerprint in a build.
 
 ## Connect to publication
 

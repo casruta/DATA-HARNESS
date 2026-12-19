@@ -5,14 +5,17 @@ import json
 from pathlib import Path
 import re
 
-from check_coherence import narrative
+from check_coherence import narrative, reading_copy
 from research_integrity import read, require, substantive, unique
 
 
 FILENAME = 'final-review.json'
 OPENING = ('question', 'finding', 'number', 'limits', 'difficulty')
-FULL = ('finding', 'limits', 'change')
-EDITOR = ('name', 'weakness', 'original', 'alternative', 'choice', 'reason')
+FULL = ('finding', 'limits', 'change', 'lost_thread', 'examples', 'cuts', 'transitions', 'ending')
+PLAN = ('start', 'finish', 'discoveries', 'cuts')
+PARAGRAPH = ('inherit', 'add', 'why_now', 'next', 'edit')
+BREAK = ('question', 'answer')
+EDITOR = ('name', 'weakness', 'original', 'sentence_edit', 'alternative', 'choice', 'reason')
 CRITIC = ('name', 'misreading', 'response')
 
 
@@ -32,7 +35,8 @@ def introduction(text):
 
 def opening(text):
     """Extract a reader copy without project notes, the reverse outline or later answers."""
-    heads, blocks = narrative(text)
+    heads = narrative(text)[0]
+    blocks = reading_copy(text)[0]
     titles = [title for _, level, title in heads if level == 1]
     sections = [(n, title.strip().casefold()) for n, level, title in heads if level == 2]
     require(len(titles) == 1 and sections and sections[0][1] == 'introduction',
@@ -49,8 +53,12 @@ def opening(text):
 
 def template(text, protect=False):
     """Prepare a candidate, leaving every judgment and sign-off blank."""
-    return dict(writer='', protected_intro_sha256=fingerprint(introduction(text)) if protect else None,
-                editor=dict.fromkeys(EDITOR, ''), critic=dict.fromkeys(CRITIC, ''),
+    blocks, breaks = reading_copy(text)
+    return dict(plan=dict.fromkeys(PLAN, ''),
+                paragraphs=[dict(line=n, **dict.fromkeys(PARAGRAPH, '')) for n, _ in blocks],
+                boundaries=[dict(line=n, kind=k, **dict.fromkeys(BREAK, '')) for n, k in breaks],
+                writer='', protected_intro_sha256=fingerprint(introduction(text)) if protect else None,
+                editor=dict(sha256=fingerprint(text), **dict.fromkeys(EDITOR, '')), critic=dict.fromkeys(CRITIC, ''),
                 readings=[dict(sha256=fingerprint(text), reader='', opening=dict.fromkeys(OPENING, ''),
                                full=dict.fromkeys(FULL, ''), verifier='', expected='', evidence='',
                                interpretation='', decision='', issues=[])])
@@ -68,7 +76,26 @@ def normalized(text):
     return ' '.join(text.casefold().split())
 
 
-def verify_edition(text, record, *, writer=None, participants=()):
+def verify_continuity(text, record, plan):
+    answers(record.get('plan'), PLAN, 'plan')
+    if plan is not None:
+        require(record['plan'] == plan, 'Reconcile final review with the narrative plan')
+    require(record['editor'].get('sha256') == fingerprint(text),
+            'Draft changed since the structural edit')
+    blocks, breaks = reading_copy(text)
+    for key, fields, anchors in [('paragraphs', PARAGRAPH, [(n, None) for n, _ in blocks]),
+                                  ('boundaries', BREAK, breaks)]:
+        rows = record.get(key)
+        require(isinstance(rows, list) and len(rows) == len(anchors),
+                f'Review all current {key} in order')
+        for row, (n, kind) in zip(rows, anchors):
+            label = f'{key} at line {n}'
+            answers(row, fields, label)
+            require(type(row.get('line')) is int and row['line'] == n and row.get('kind') == kind,
+                    f'Expected {label}')
+
+
+def verify_edition(text, record, *, writer=None, participants=(), plan=None):
     """Reviewers judge meaning. This checks the evidence they recorded and its version."""
     answers(record, ('writer',), 'review')
     require(text.strip(), 'Empty manuscript')
@@ -86,9 +113,11 @@ def verify_edition(text, record, *, writer=None, participants=()):
     answers(critic, CRITIC, 'critic')
     team = {normalized(n) for n in (record['writer'], editor['name'], critic['name'])}
     require(len(team) == 3, 'Use a separate writer, independent editor and critic')
-    require(editor['choice'] in ('original', 'alternative'), 'Choose original or alternative')
-    require(normalized(editor['original']) != normalized(editor['alternative']),
-            'Compare distinct wording for the weakest editable passage')
+    options = ('original', 'sentence_edit', 'alternative')
+    require(editor['choice'] in options, 'Choose original, sentence_edit or alternative')
+    require(len({normalized(editor[k]) for k in options}) == len(options),
+            'Compare a sentence edit with a distinct change in order or selection')
+    verify_continuity(text, record, plan)
 
     readings = record.get('readings')
     require(isinstance(readings, list) and readings, 'Obtain an independent reading')

@@ -11,7 +11,7 @@ FILES = ('narrative_plan', 'sentence_register', 'reader_state', 'editorial_revie
 
 
 def outline(plan):
-    substantive(plan['argument'], plan['writer'])
+    substantive(plan['argument'], plan['writer'], plan['continuity'])
     index(plan['sections'])
     pairs = [(s, p) for s in plan['sections'] for p in s['paragraphs']]
     index(p for _, p in pairs)

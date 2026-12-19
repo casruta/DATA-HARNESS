@@ -29,7 +29,7 @@ Check the English outline with `python -B docs/tools/check_structure.py README.m
 | Analysis and output | Keep the full report, visuals, data and methods together. Link the supporting records from a narrative article. |
 | Writing | Use [complete sentences](PLAIN_LANGUAGE.md) and preserve the comparisons and qualifications readers need. |
 | Review | Use the [independent review workflow](AGENT_WORKFLOW.md) to test reader understanding and verify source calculations. |
-| Final edit | [Compare two versions](templates/final-review.md) of the weakest editable passage, test the opening with a fresh reader and verify the final text in every language. |
+| Final edit | Use the [structural edit](COHERENCE.md#read-across-breaks) to compare a sentence edit with a change in order or selection. Test the opening and the whole article with a [fresh reader](templates/final-review.md) in each language. |
 
 ## Point-first writing
 
@@ -90,7 +90,7 @@ When upgrading, migrate the full report and its translations together. Move the 
 
 ## Release checks
 
-**Upgrading article reviews.** Add [the final editorial review](templates/final-review.md#connect-to-publication) to each publication and its translations. Keep `final-review.json` with the reviewed drafts and include it in `reviewed_files`. Composition, report and semantic checks now require this evidence. The writing brief has changed, so follow the [revision instructions](templates/research/COMPOSITION.md#revise-and-verify) for an existing sentence register. A site using a pinned copy needs to adopt the updated bundle before these checks take effect.
+**Upgrading article reviews.** Add [the final editorial review](templates/final-review.md#connect-to-publication) to each publication and its translations. Keep `final-review.json` with the reviewed drafts and include it in `reviewed_files`. Composition, report and semantic checks now require this evidence. Add the four continuity fields to the [narrative plan](templates/research/narrative_plan.json) and use a new working review template for each edition. Preserve the original introduction fingerprint and all prior readings. The writing brief has changed, so follow the [revision instructions](templates/research/COMPOSITION.md#revise-and-verify) for an existing sentence register. A site using a pinned copy needs to adopt the updated bundle before these checks take effect.
 
 Use [statistical reporting](STATISTICAL_REPORTING.md), [robustness tests](ROBUSTNESS.md) and [critical review](CRITICAL_REVIEW.md). Follow the [adapter guide](templates/claims.md) to connect project data. Run `python -B tools/check_release.py` for the harness test suite. The suite tests the software only. Run the adapter on each project release in CI.
 

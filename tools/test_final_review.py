@@ -26,11 +26,22 @@ A visitor could enter twice.
 """
 
 
+PLAN = dict(start='The library changed its hours.', finish='The counter counts entries.',
+            discoveries='Visitors may enter twice.', cuts='Leave out opening ceremonies.')
+
+
 def example(text, chosen, *, protect=False, writer='Author'):
     record = template(text, protect)
     record['writer'] = writer
+    record['plan'] = PLAN.copy()
+    for row in record['paragraphs']:
+        row.update(inherit='Library hours', add='Door counts', why_now='Establish the unit.',
+                   next='Repeat visits', edit='Keep the count beside its definition.')
+    for gap in record['boundaries']:
+        gap.update(question='What did we count?', answer='The register lists door entries.')
     record['editor'].update(name='Copy editor', weakness='The unit was ambiguous.',
-                            original='More people visited.', alternative=chosen,
+                            original='More people visited.', sentence_edit='More visits were logged.',
+                            alternative=chosen,
                             choice='alternative', reason='The counter measures entries.')
     record['critic'].update(name='Critic', misreading='Every entry is a new visitor.',
                             response='A visitor can enter twice.')
@@ -41,7 +52,9 @@ def example(text, chosen, *, protect=False, writer='Author'):
                               number='No count yet.', limits='People can return.',
                               difficulty='No difficulty with the unit.')
     reading['full'].update(finding='There were 120 entries.', limits='No unique count.',
-                           change='The total is now clear.')
+                           change='The total is now clear.', lost_thread='The count kept me oriented.',
+                           examples='One visitor can account for two entries.', cuts='Keep both visits.',
+                           transitions='The comparison follows the count.', ending='I reconsidered the unit.')
     return record
 
 
@@ -90,7 +103,9 @@ class FinalReview(unittest.TestCase):
             self.check(changed)
 
     def test_missing_work(self):
-        for path in ('writer', 'editor.weakness', 'critic.response', 'reader', 'opening.question',
+        for path in ('writer', 'editor.weakness', 'editor.sentence_edit', 'plan.cuts', 'full.examples',
+                     'full.lost_thread', 'full.transitions', 'full.cuts', 'full.ending', 'critic.response',
+                     'reader', 'opening.question',
                      'opening.number', 'opening.difficulty', 'full.change', 'verifier', 'evidence',
                      'expected', 'decision'):
             data = deepcopy(self.record)
@@ -105,6 +120,32 @@ class FinalReview(unittest.TestCase):
                 verify_final({'en': ESSAY}, {'en': data})
         with self.assertRaises(ValueError):
             verify_final({'en': ESSAY}, {'en': template(ESSAY)})
+
+    def test_coverage_and_order(self):
+        for key, field in [('paragraphs', 'why_now'), ('boundaries', 'answer')]:
+            rows = self.record[key]
+            for bad in [rows[1:], rows[::-1], [dict(rows[0], line=1)] + rows[1:],
+                        [rows[0] | {field: 'pending'}] + rows[1:]]:
+                with self.subTest(key=key, bad=bad), self.assertRaises(ValueError):
+                    verify_final({'en': ESSAY}, {'en': self.record | {key: bad}})
+        self.record['boundaries'][0]['kind'] = 'table'
+        with self.assertRaisesRegex(ValueError, 'boundaries'):
+            self.check()
+
+    def test_structural_edit_needs_current_text(self):
+        modified = ESSAY.replace('twice', 'again')
+        self.reading['sha256'] = fingerprint(modified)
+        with self.assertRaisesRegex(ValueError, 'structural edit'):
+            self.check(modified)
+
+    def test_sentence_edit_may_win(self):
+        editor = self.record['editor']
+        editor.update(choice='sentence_edit', sentence_edit=editor['alternative'],
+                      alternative='The library counted repeat entries.')
+        self.check()
+        editor['alternative'] = editor['sentence_edit']
+        with self.assertRaisesRegex(ValueError, 'distinct'):
+            self.check()
 
     def test_independence(self):
         for role, name in [('reader', ' Copy  EDITOR '), ('reader', 'Verifier'),

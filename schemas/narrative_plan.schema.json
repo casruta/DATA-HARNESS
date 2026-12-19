@@ -10,6 +10,7 @@
     "manuscript",
     "title",
     "argument",
+    "continuity",
     "assumed_knowledge",
     "entities",
     "sections"
@@ -53,6 +54,12 @@
       "not": {
         "pattern": "[\\n\\r]"
       }
+    },
+    "continuity": {
+      "type": "object",
+      "required": ["start", "finish", "discoveries", "cuts"],
+      "propertyNames": {"enum": ["start", "finish", "discoveries", "cuts"]},
+      "additionalProperties": {"type": "string", "pattern": "\\S"}
     },
     "assumed_knowledge": {
       "type": "array",

@@ -1,6 +1,6 @@
 import unittest
 
-from check_coherence import narrative, scan, template, verify_outline
+from check_coherence import boundaries, narrative, reading_copy, scan, template, verify_outline
 
 
 class NarrativeReview(unittest.TestCase):
@@ -39,6 +39,64 @@ More hidden content.
             (24, 'Visitors came from several towns.'),
         ])
         self.assertEqual([e['line'] for e in template(text)], [6, 14, 24])
+
+    def test_uninterrupted_reading(self):
+        text = """---
+title: Hidden
+---
+# Opening
+
+## Introduction
+The [council](link) voted (May 1, 2021). ([City (notice), 2021](a_(b)) · [Minutes](c))
+
+## The vote
+The council voted again.
+
+### Results
+| Results |
+| --- |
+| 10 |
+[Records](a) · [Data](b)
+
+![Ten voters](img.png)
+
+**Figure 1. Ten voters.** [Data](csv)
+Another caption line.
+
+A tied vote.[^1]
+
+Then a recount.
+<!--
+## Hidden
+-->
+```
+![Test](img)
+```
+"""
+        blocks, breaks = reading_copy(text)
+        self.assertEqual(blocks, [(7, 'The council voted (May 1, 2021).'),
+                                  (10, 'The council voted again.'), (23, 'A tied vote.'),
+                                  (25, 'Then a recount.')])
+        self.assertEqual(breaks, [(9, 'heading'), (12, 'heading'), (13, 'table'), (18, 'figure')])
+        gaps = list(boundaries(text))
+        self.assertEqual(gaps[0]['before'], blocks[0])
+        self.assertEqual(gaps[0]['after'], blocks[1:3])
+        self.assertEqual(gaps[-1]['after'], blocks[-2:])
+        self.assertEqual(sum('carries across' in w for w in scan(text, 'en')), 4)
+
+    def test_sources_cannot_supply_the_ending(self):
+        text = ('# Who voted?\nThe council voted.\n\nThe council met.\n\n'
+                'Students went home.\n\n[Data](csv) · [Appendix](url)')
+        self.assertFalse(any('ending' in flag for flag in scan(text, 'en')))
+        self.assertEqual(reading_copy('Images ![chart](a) remain.')[0], [(1, 'Images remain.')])
+
+    def test_boundary_near_an_edge(self):
+        text = '![Légende](img)\n\nLe vote.\n## Suite\nLe vote.\n\n| Fin |'
+        first, middle, last = boundaries(text)
+        self.assertIsNone(first['before'])
+        self.assertEqual(middle['after'], [(5, 'Le vote.')])
+        self.assertEqual(last['after'], [])
+        self.assertTrue(any('fr 3, 4, 5 — Quelle question' in w for w in scan(text, 'fr')))
 
     def test_advisory_questions(self):
         text = ('# What did voters decide?\n'

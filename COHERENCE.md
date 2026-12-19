@@ -14,6 +14,23 @@ Use [the composition workflow](templates/research/COMPOSITION.md) while writing.
 
 The [Harvard Writing Center's guide to transitions](https://writingcenter.fas.harvard.edu/transitions) illustrates how familiar information can connect adjacent paragraphs. Try removing a transition word. If the logic disappears, explain the relationship in the sentences themselves.
 
+## Read across breaks
+
+Before drafting, identify what readers already know, what they should understand at the end and what discoveries change their minds along the way. Give every example a job. Decide what can go in a note or disappear. Preserve this plan when revising an existing article.
+
+Read the uninterrupted prose first. Then inspect each break in context, including breaks where adjacent paragraphs share vocabulary.
+
+```sh
+python -B tools/check_coherence.py en article.md --prose
+python -B tools/check_coherence.py en article.md --boundaries
+```
+
+The first command hides headings, parenthetical linked sources, source lists, tables, images and numbered captions. The second shows the last paragraph before each internal heading, table or figure and up to two paragraphs after it. Line numbers refer to the original Markdown. Adjacent breaks may share context. Check each separately with the rendered page in view. Compare the extracts with the original for unusual markup, including HTML or custom captions. Repeat with `fr` for a French edition.
+
+For every paragraph, identify the detail it inherits, what it adds, why it belongs here and what it leaves for the next paragraph. Try cutting or moving it. At each break, identify the question that crosses it and where the reader finds an answer. A change of scene may work without an explicit connection. Record why. Restore headings, citations, captions and figures before testing the final edition.
+
+For instance, a school closed after a public hearing. The next paragraph opens with a new school's budget. A sentence about both schools could smooth the change of subject while leaving a basic question unanswered. Try moving the board's vote and reasons ahead of the budget. If the vote explains the closure and the new school played no part, cut the budget. Check the minutes before attributing the vote to the hearing.
+
 ## Reverse outline
 
 Adapt [Purdue OWL's reverse outline](https://owl.purdue.edu/owl/general_writing/the_writing_process/reverse_outlining.html). After drafting, record one short summary per paragraph and explain what it contributes relative to the preceding one. Describe the opening's purpose in the first row. For example, a paragraph that compares invoices with receipts might test whether an earlier spending authorization led to payment.

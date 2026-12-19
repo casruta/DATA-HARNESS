@@ -13,8 +13,13 @@ from check_readability import prose
 from writing_style import WORD, analyze_style, sentences
 
 
-def narrative(text):
-    """Keep visible words, headings and original line numbers for the report dialect."""
+TARGET = r'(?:\((?:[^()\n]|\([^()\n]*\))*\)|\[[^\]\n]*\])'
+LINK = r'\[[^\]\n]+\]' + TARGET
+SOURCES = LINK + r'(?:[ \t]*·[ \t]*' + LINK + r')*'
+
+
+def visible_markdown(text):
+    """Mask metadata, comments and code without moving any source lines."""
     def blank(match):
         return '\n' * match[0].count('\n')
 
@@ -22,16 +27,66 @@ def narrative(text):
     text = re.sub(r'(?ms)^ *(~{3,}|`{3,})[^\n]*\n.*?^ *\1[ \t]*$', blank, text)
     text = re.sub(r'<!--.*?-->', blank, text, flags=re.S)
     text = re.sub(r'(?im)^[ \t]*(?:</?details[^>]*>|<summary>.*?</summary>|\[[^\n\]]+\]: .*)[ \t]*$', blank, text)
+    return text
+
+
+def narrative(text):
+    """Keep visible words, headings and original line numbers for the report dialect."""
+    text = visible_markdown(text)
     # Keep ordinary link labels, even at the end of a paragraph. Strip linked
     # parenthetical citations, images and footnote references before segmentation.
-    target = r'(?:\((?:[^()\n]|\([^()\n]*\))*\)|\[[^\]\n]*\])'
-    text = re.sub(r'!\[[^\]\n]*\]' + target + r'|\[\^[^\]\n]*\]', '', text)
-    text = re.sub(r'\[([^\]\n]*)\]' + target, r'\1', text)
+    text = re.sub(r'!\[[^\]\n]*\]' + TARGET + r'|\[\^[^\]\n]*\]', '', text)
+    text = re.sub(r'\[([^\]\n]*)\]' + TARGET, r'\1', text)
     text = re.sub(r'\([^()\n]*(?:,\s*(?:18|19|20)\d\d\b|\b(?:pp?|paras?|par)\.)[^()\n]*\)', '', text)
     headings = [(n, len(m[1]), m[2]) for n, line in enumerate(text.splitlines(), 1)
                 if (m := re.match(r'^ *(#{1,6})\s+(.+)', line))]
     paragraphs = [(n, p) for n, p in prose(text) if WORD.search(p)]
     return headings, paragraphs
+
+
+def reading_copy(text):
+    """Return continuous prose and the breaks an editor must read across."""
+    lines, markers = [], []
+    table = caption = False
+    for n, raw in enumerate(visible_markdown(text).splitlines(), 1):
+        row = raw.strip()
+        if row.startswith('|') and not table:
+            markers.append((n, 'table'))
+        table = row.startswith('|')
+        if re.match(r'^#{2,6}\s', row):
+            markers.append((n, 'heading'))
+        image = row.startswith('![')
+        if image:
+            markers.append((n, 'figure'))
+        if not row:
+            caption = False
+        if re.match(r'^(?:\*\*)?(?:Figure|Table|Tableau)\s+\d+[.:]', row, re.I):
+            caption = True
+        if table or image or caption or re.fullmatch(SOURCES, row):
+            lines.append('')
+        else:
+            # Strip the linked citation before unwrapping nested labels and URLs.
+            lines.append(re.sub(r'[ \t]*\(' + SOURCES + r'\)', '', raw))
+    cleaned = re.sub(r'!\[[^\]\n]*\]' + TARGET, '', '\n'.join(lines))
+    cleaned = re.sub(r'\[([^\]\n]*)\]' + TARGET, r'\1', cleaned)
+    cleaned = re.sub(r'\[\^[^\]\n]*\]', '', cleaned)
+    blocks = [(n, re.sub(r'[ \t]{2,}', ' ', p)) for n, p in prose(cleaned) if WORD.search(p)]
+    # Title and initial section heading have no preceding prose to connect.
+    breaks = [(n, kind) for n, kind in markers
+              if kind != 'heading' or (blocks and n > blocks[0][0])]
+    return blocks, breaks
+
+
+def boundaries(text):
+    yield from boundary_context(*reading_copy(text))
+
+
+def boundary_context(blocks, breaks):
+    starts = [n for n, _ in blocks]
+    for line, kind in breaks:
+        i = bisect_right(starts, line)
+        yield dict(line=line, kind=kind, before=blocks[i - 1] if i else None,
+                   after=blocks[i:i + 2])
 
 
 # A repeated word can suggest a link, but its absence proves nothing.
@@ -51,13 +106,19 @@ def scan(text, lang):
     if lang not in ('en', 'fr'):
         raise ValueError('Expected en or fr')
     fr = lang == 'fr'
-    headings, blocks = narrative(text)
+    headings = narrative(text)[0]
+    blocks, breaks = reading_copy(text)
     result = []
 
     def ask(lines, en, french=None):
         prompt = french if fr and french else en
         result.append(f'{lang} {", ".join(map(str, lines))} — {prompt}')
 
+    for gap in boundary_context(blocks, breaks):
+        lines = ([gap['before'][0]] if gap['before'] else []) + [gap['line']]
+        lines.extend(n for n, _ in gap['after'])
+        ask(lines, 'Which question carries across this break, and where is it answered?',
+            'Quelle question relie ces passages et où trouve-t-on la réponse?')
     if not blocks:
         ask([1], 'Where is the narrative?', 'Où est le texte de l’article?')
         return result
@@ -141,10 +202,16 @@ if __name__ == '__main__':
     parser.add_argument('draft', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--template', action='store_true', help='Print an empty JSON outline')
+    mode.add_argument('--prose', action='store_true', help='Read without headings, visuals or source lists')
+    mode.add_argument('--boundaries', action='store_true', help='Show the paragraphs around each break')
     mode.add_argument('--outline', type=Path, help='Check a completed JSON outline')
     args = parser.parse_args()
     draft = args.draft.read_text(encoding='utf8')
-    if args.template:
+    if args.prose:
+        print('\n\n'.join(p for _, p in reading_copy(draft)[0]))
+    elif args.boundaries:
+        print(json.dumps(list(boundaries(draft)), indent=2, ensure_ascii=False))
+    elif args.template:
         print(json.dumps(template(draft), indent=2))
     else:
         for warning in scan(draft, args.language):

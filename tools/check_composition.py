@@ -150,7 +150,8 @@ def run(root, action='context', payload=None, *, reason=None, claims=None):
         language = plan.get('language', 'en')
         require(isinstance(records, dict) and language in records, f'Missing {language} final review')
         participants = research['participants'] + [r['by'] for r in editorial['reviews']]
-        verify_edition(text, records[language], writer=plan['writer'], participants=participants)
+        verify_edition(text, records[language], writer=plan['writer'], participants=participants,
+                       plan=plan['continuity'])
         return dict(status, manuscript=plan['manuscript'], research_status=research['brief']['status'])
     else:
         require(action in ('discard', 'reopen', 'init'), 'Unknown action')

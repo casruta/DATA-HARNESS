@@ -1,14 +1,14 @@
 {
   "version": 1,
   "unit": "sentence",
-  "plan": "Set the question, audience, argument and order before drafting. Give each paragraph a purpose and a connection to its neighbours.",
+  "plan": "Set the question, audience and argument. Plan what the reader knows at the start, what changes by the end, which discoveries and examples get them there and what to leave out.",
   "context": "Read the accepted passage, the last sentence, open questions, reader knowledge, next paragraph and relevant source records before proposing one sentence.",
   "compose": "Carry forward an identifiable idea. Add evidence, context or a useful change of direction. Vary rhythm, preserve voice and omit mechanical connectors.",
   "introduce": "At first use explain who an unfamiliar participant is and why they matter. Support that description with a source. Record why an assumed name needs no introduction.",
   "accept": "Check accuracy, clarity, meaning, word choice, tone, rhythm, familiarity and redundancy. Explain how the new sentence follows from the last. Rewrite or discard weak sentences.",
-  "paragraph": "Read the last sentence of the previous paragraph with the first of this one. Check the purpose, development, order, rhythm and handoff.",
-  "section": "Read the section continuously. Cut repetition and check how this part advances the question and prepares the next section.",
-  "article": "Compare the opening with the answer. Check scope, voice, qualifications and evidence. Preserve protected introductions. Have an independent editor compare two versions of the weakest editable passage and a critic test the most plausible misreading.",
-  "reader": "Give only the manuscript to a fresh reader. Record their account of the question, answer, limits and first confusing passage. Resolve misunderstandings before release.",
+  "paragraph": "Read the neighbouring paragraphs together. Identify what this one inherits, adds and leaves open. Explain why it belongs here. Try moving, combining or cutting it.",
+  "section": "Read without headings, captions or citations. Check the last paragraph before every heading, table or chart against the first two after it. Locate the question and answer or justify a deliberate break.",
+  "article": "Restore all evidence and headings. Compare the opening with the answer. Preserve protected introductions. Have an independent editor compare a sentence rewrite with a different order or selection and a critic test the most plausible misreading.",
+  "reader": "Give only the manuscript to a fresh reader. Ask about the question, answer, limits, first loss of attention, role of each example, premature or repetitive details, forced transitions and how the ending changes the opening.",
   "revise": "Reopen the earliest affected sentence. Reconsider subsequent sentences and reviews in order. Before release, follow templates/final-review.md. Record a fresh reader’s first answers about the opening and key findings, then their full reading. Verify both against the sources. Correct material misunderstandings and repeat with a new reader."
 }
