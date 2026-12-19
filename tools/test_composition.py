@@ -6,8 +6,10 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from check_composition import check_release_composition, run, save
+from check_final_review import FILENAME
 from composition import FILES
 from research_integrity import SCHEMAS, TEMPLATES, digest, read
+from test_final_review import example
 
 
 def sentence(**changes):
@@ -89,6 +91,16 @@ class Composition(unittest.TestCase):
     def reader(self, by='Synthetic reader'):
         self.close(by, retelling='Entries rose at one branch.', limits='Visitors may return.',
                    first_difficulty='I understood the unit at the end.', resolution='Keep the caveat.')
+        save(self.root / FILENAME, {'en': example(self.article.read_text(), sentence()['text'],
+                                                 writer=self.plan['writer'])})
+
+    def test_independent_final_reading(self):
+        self.complete()
+        self.reader()
+        record = read(self.root / FILENAME)
+        record['en']['readings'][0]['reader'] = 'Synthetic reader'
+        save(self.root / FILENAME, record)
+        self.fails('fresh reader', 'check')
 
     def test_schemas(self):
         from jsonschema import Draft202012Validator
@@ -187,6 +199,9 @@ class Composition(unittest.TestCase):
         self.complete()
         self.reader()
         reviewed.update({f'composition/{n}.json':'hash' for n in FILES})
+        with self.assertRaisesRegex(ValueError, FILENAME):
+            check_release_composition(self.root, reviewed, [])
+        reviewed[FILENAME] = 'hash'
         check_release_composition(self.root, reviewed, [])
         del reviewed['article.md']
         with self.assertRaisesRegex(ValueError, 'composed manuscript'):

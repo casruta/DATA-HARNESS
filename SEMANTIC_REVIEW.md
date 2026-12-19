@@ -19,6 +19,8 @@ The second command includes the first scan and adds paragraph questions. Both re
 
 ## Connect the build
 
+Complete the [final editorial review](templates/final-review.md) of every edition with a fresh reader. Store `final-review.json` beside `semantic-review.json` or pass the path as the `final_review` keyword to `verify`. Include both files in the reviewed inventory. Use the same final record for the other checks of these drafts.
+
 Import `check_semantics` from the tools directory. In the project adapter, validate the article’s counts against its data and call `verify(drafts, lexicon, passages, review)`. Supply a mapping of language codes to complete Markdown strings and paths to the three input files. Include the profile, review and data in the project’s reviewed inventory.
 
 After review, record the dictionary from `fingerprints(drafts, lexicon, passages)` as `sha256` in `semantic-review.json`. Add separate `reader` and `verifier` objects with distinct `name` values, a `decision` of `pass` and written `notes`. The build checks the exact decoded drafts, profile and passages. It rejects stale or missing reviews, unsupported excerpts and outstanding questions. Never regenerate approvals during builds.

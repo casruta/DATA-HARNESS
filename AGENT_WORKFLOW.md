@@ -27,8 +27,12 @@ The writer follows the [active voice rules](PLAIN_LANGUAGE.md#active-voice) from
 
 Give an independent reader the [first sentences](PLAIN_LANGUAGE.md#read-only-the-first-sentences) in order before revealing the full draft. Keep this task separate from the isolated figure test so neither exercise gives away the other’s answers. Ask what changed, by how much, and what remains uncertain. The verifier compares that reading with the source data and each complete paragraph. Flag the line number of any missing point or misleading simplification. Return revisions to the author and repeat the reading. Record the result in the [review notes](templates/comprehension-review.md#review-the-first-sentences).
 
+## Make the final edit
+
+Run the [final editorial review](templates/final-review.md) separately from the first sentences and figure exercises. The independent editor proposes a competing passage and applies the better version. The critic tests the most plausible misreading. A fresh reader sees only the title, introduction and key findings before reading the full edition. The verifier compares both readings with the evidence. Preserve protected introductions and repeat the affected checks after changes.
+
 ## Resolve objections before release
 
 A material misunderstanding or a missing answer sends the passage back to its owner. Correct the text or underlying analysis, rebuild affected outputs and repeat the test with a fresh reader. Retain the initial misunderstanding and the revised answer. Withhold a finding that still requires guessing. The coordinator closes the review only after the evidence supports the wording and the release checks pass.
 
-If independent agents are unavailable, use a separate human reader where possible. Otherwise record a self-review, reconstruct the comparison from the data by a separate method and document what remains untested. A readability score cannot demonstrate comprehension. Record a text-only review separately from any visual inspection still needed.
+If independent agents are unavailable, use a separate human reader where possible. Otherwise record a self-review, reconstruct the comparison from the data by a separate method and document what remains untested. Keep an article's independent review pending until a fresh reader participates. A readability score cannot demonstrate comprehension. Record a text-only review separately from any visual inspection still needed.

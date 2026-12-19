@@ -18,6 +18,10 @@
     "version": {
       "const": 1
     },
+    "language": {
+      "enum": ["en", "fr"],
+      "default": "en"
+    },
     "study_id": {
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"

@@ -1,11 +1,14 @@
 from contextlib import redirect_stdout
 from io import StringIO
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from check_editorial import check_editorial
+from check_final_review import FILENAME
 from check_release import fingerprints
+from test_final_review import example
 
 
 class Editorial(unittest.TestCase):
@@ -24,11 +27,22 @@ class Editorial(unittest.TestCase):
         for path in ['plot.png', 'data.csv', 'notes.md']:
             (self.root / path).write_text(self.answer)
 
-    def run_check(self, text):
+    def run_check(self, text, translations=None):
         (self.root / 'README.md').write_text(text)
+        records = {'en': example(text, 'Reported crime rates rose.')}
+        if translations:
+            records['fr'] = example('Le taux a augmenté.', 'Le taux a augmenté.')
+        (self.root / FILENAME).write_text(json.dumps(records))
         files = fingerprints(self.root, [p.name for p in self.root.iterdir()])
         self.record.setdefault('report_sha256', files['README.md'])
-        check_editorial(self.root, dict(reviewed_files=files, editorial=self.record))
+        check_editorial(self.root, dict(reviewed_files=files, editorial=self.record), drafts=translations)
+
+    def test_generated_translation(self):
+        self.run_check(self.text, {'en': self.text, 'fr': 'Le taux a augmenté.'})
+        with self.assertRaisesRegex(ValueError, 'fr: Draft changed'):
+            self.run_check(self.text, {'en': self.text, 'fr': 'Le taux a diminué.'})
+        with self.assertRaisesRegex(ValueError, 'differ'):
+            self.run_check(self.text, {'en': 'Unrelated text', 'fr': 'Le taux a augmenté.'})
 
     def test_group_question_reaches_editor(self):
         with redirect_stdout(StringIO()) as output:

@@ -6,6 +6,8 @@ Before starting an article, follow [question confirmation](RESEARCH_DESIGN.md#co
 
 ## Publication checks
 
+Before pushing an article, complete the [final editorial review](templates/final-review.md) in every language. Compare two versions of the weakest editable passage. Preserve protected introductions. Have a fresh reader interpret the opening before seeing the whole article, then verify both readings against the records. Correct material misunderstandings and test the revised version with another reader. Bind the review to the actual publication text.
+
 Use the [claims adapter](templates/claims.md) for endpoint comparisons. Run the [robustness checks](ROBUSTNESS.md) and [critical review](CRITICAL_REVIEW.md) before publication and after revisions. Connect tools/check_release.py to the project build. Stop publication on mismatches, stale files or unresolved flags. Check independent calculations and prose separately.
 
 For changes over time, follow the [annual trend and sample review](ROBUSTNESS.md#review-annual-trends-and-changing-samples). Record source revisions and changes to previous conclusions before publishing an update.

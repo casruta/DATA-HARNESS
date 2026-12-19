@@ -29,6 +29,7 @@ Check the English outline with `python -B docs/tools/check_structure.py README.m
 | Analysis and output | Keep the full report, visuals, data and methods together. Link the supporting records from a narrative article. |
 | Writing | Use [complete sentences](PLAIN_LANGUAGE.md) and preserve the comparisons and qualifications readers need. |
 | Review | Use the [independent review workflow](AGENT_WORKFLOW.md) to test reader understanding and verify source calculations. |
+| Final edit | [Compare two versions](templates/final-review.md) of the weakest editable passage, test the opening with a fresh reader and verify the final text in every language. |
 
 ## Point-first writing
 
@@ -67,6 +68,8 @@ Start research with [research design](docs/RESEARCH_DESIGN.md).
 Use the [writing guide](docs/WRITING_GUIDE.md) with this project’s question, motivation and audience.
 Use [sequential composition](docs/templates/research/COMPOSITION.md) for research articles.
 Review each sentence in context before writing the next and introduce unfamiliar names at first use.
+Before pushing an article, follow the [final editorial review](docs/templates/final-review.md).
+Preserve protected introductions and test each final edition with a fresh reader.
 Record the plan in the project's research notes before [tool selection](docs/TOOL_SELECTION.md).
 Apply the [public records guide](docs/PUBLIC_RECORDS.md). Use the project-specific scope, source paths,
 build commands and review requirements documented in this repository.
@@ -86,6 +89,8 @@ The adoption bundle includes the research design guide, report template, review 
 When upgrading, migrate the full report and its translations together. Move the abstract’s answer into Key Findings, combine sources and methods under Data, and write a conclusion that revisits the introduction. Move disclosures to the closing note. Replace calls that pass `include_abstract` with `validate(text)` and repeat the review before adopting the new checker. Keep historical releases pinned to their reviewed harness.
 
 ## Release checks
+
+**Upgrading article reviews.** Add [the final editorial review](templates/final-review.md#connect-to-publication) to each publication and its translations. Keep `final-review.json` with the reviewed drafts and include it in `reviewed_files`. Composition, report and semantic checks now require this evidence. The writing brief has changed, so follow the [revision instructions](templates/research/COMPOSITION.md#revise-and-verify) for an existing sentence register. A site using a pinned copy needs to adopt the updated bundle before these checks take effect.
 
 Use [statistical reporting](STATISTICAL_REPORTING.md), [robustness tests](ROBUSTNESS.md) and [critical review](CRITICAL_REVIEW.md). Follow the [adapter guide](templates/claims.md) to connect project data. Run `python -B tools/check_release.py` for the harness test suite. The suite tests the software only. Run the adapter on each project release in CI.
 

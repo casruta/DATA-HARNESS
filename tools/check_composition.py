@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from check_final_review import FILENAME, verify_edition
 from check_research import check as research_check
 from composition import FILES, render, replay
 from research_integrity import TEMPLATES, check_file, digest, index, read, require, substantive
@@ -142,8 +143,14 @@ def run(root, action='context', payload=None, *, reason=None, claims=None):
                     research_status='draft only')
     elif final:
         require(status['status'] == 'reviewed composition', 'Finish the composition and independent reading')
-        require(manuscript.read_text(encoding='utf8') == render(plan, register['accepted']),
+        text = manuscript.read_text(encoding='utf8')
+        require(text == render(plan, register['accepted']),
                 'Published text differs from accepted sentences')
+        records = read(root / FILENAME)
+        language = plan.get('language', 'en')
+        require(isinstance(records, dict) and language in records, f'Missing {language} final review')
+        participants = research['participants'] + [r['by'] for r in editorial['reviews']]
+        verify_edition(text, records[language], writer=plan['writer'], participants=participants)
         return dict(status, manuscript=plan['manuscript'], research_status=research['brief']['status'])
     else:
         require(action in ('discard', 'reopen', 'init'), 'Unknown action')
@@ -168,6 +175,7 @@ def check_release_composition(root, reviewed, claims):
         require(paths <= reviewed.keys(), 'Include all composition records in reviewed_files')
         result = run(root, 'check', claims=claims)
         require(result['manuscript'] in reviewed, 'Include the composed manuscript in reviewed_files')
+        require(FILENAME in reviewed, f'Include {FILENAME} in reviewed_files')
         for name in ('README.md', 'article.md'):
             if (root / name).exists():
                 require(result['manuscript'] == name, 'Compose the manuscript being released')

@@ -2,12 +2,14 @@
 import re
 
 from check_ai_writing import review as writing_review, show_flags
+from check_final_review import check_files
 from check_readability import analyze, ATTRIBUTION_PATTERNS, show_attribution, show_voice
 from check_openings import verify_openings
 
 
-def check_editorial(root, review):
+def check_editorial(root, review, *, drafts=None):
     files = review['reviewed_files']
+    check_files(root, files, review.get('editions'), drafts=drafts)
     if 'README.md' not in files:
         if 'editorial' in review or (root / 'README.md').exists():
             raise ValueError("Include the report in reviewed_files")

@@ -64,6 +64,8 @@ Record the reader’s unaided summary in the notes. For each unclear opening, re
 
 ## Connect the record to release checks
 
+Keep the [final editorial review](final-review.md) with these records. Include `final-review.json` and every published edition in `reviewed_files`. The opening-only reader must see the beginning of the article before any paragraph outline or answer key.
+
 When the release directory contains README.md, add an editorial object to review.json alongside decisions and reviewed_files. Record each standalone Markdown chart by its image path. Follow the report convention of a separate image paragraph followed by a paragraph such as `**Figure 1. District school enrolment rose by 400 students in 2025 compared with 2019.** The bars show annual totals.` Number the charts consecutively starting at one. Keep the number and first sentence together in bold. Link the plotted data in that same paragraph. Choose meaningful, exact excerpts for subject, comparison and unit. A short verified interpretation must appear verbatim in the review notes.
 
 ```json

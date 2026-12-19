@@ -71,6 +71,8 @@ python -B "$tool" "$project" render > "$project/draft.md"
 
 Rendering prints only accepted Markdown. Inspect the result before installing it under the plan’s `manuscript` filename. Keep working records, revisions and reviewer details private where needed.
 
+Before running `check`, complete the [final editorial review](../final-review.md) and put `final-review.json` in the project root. Set `language` in the narrative plan to `fr` for French or leave the default `en` for English. Use a new reader who has seen neither the research nor earlier composition reviews. Reopen the first affected sentence for any edits. Include the final review in the release inventory.
+
 ## Revise and verify
 
 Reopen the earliest sentence affected by a correction, removal, insertion or merge. Use an accepted ID from this manuscript.

@@ -4,7 +4,9 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from build_lexicon import concordance
+from check_final_review import FILENAME
 from check_semantics import fingerprints, scan, verify
+from test_final_review import example
 
 
 class SemanticReview(unittest.TestCase):
@@ -29,6 +31,13 @@ class SemanticReview(unittest.TestCase):
                        "reader": dict(name="R", decision="pass", notes="Understood the counts."),
                        "verifier": dict(name="V", decision="pass", notes="Recounted project IDs.")}
         self.review.write_text(json.dumps(self.record))
+        self.final_review = base / FILENAME
+        self.final_review.write_text(json.dumps({k: example(v, v) for k, v in self.texts.items()}))
+
+    def test_final_review_coverage(self):
+        self.final_review.write_text(json.dumps({'en': example('17 projects', '17 projects')}))
+        with self.assertRaisesRegex(ValueError, 'every edition'):
+            self.check()
 
     def test_rows_and_duplicates(self):
         counts = concordance(self.book, self.sources)

@@ -29,6 +29,8 @@ Read the outline on its own. Where two rows play the same role, consider merging
 
 ## Independent reading
 
+The [final editorial review](templates/final-review.md) tests the opening before the reader sees any later qualifications. An explanation for a coherence prompt can justify retaining a sentence. It cannot close a material misunderstanding in the final review.
+
 Have a fresh reader summarize the first sentences and then the complete article. Record any change in understanding and the passages that caused it. A separate verifier checks the evidence, chart interpretation and the strength of each causal claim. Use the [review workflow](AGENT_WORKFLOW.md) and [reader questions](templates/comprehension-review.md). Resolve material disagreements and review the corrected text again.
 
 Treat automated warnings as reading prompts. A complete outline establishes coverage alone. Preserve the reviewed drafts, outline, evidence and independent readings together. When any of them changes, inspect the diff and renew the affected review before publication.
