@@ -93,7 +93,7 @@ class SemanticReview(unittest.TestCase):
     def test_argument_review_and_staleness(self):
         self.texts = {
             "en": "# Pipelines: approvals reversed\n\n## Introduction\nAn opening.\n\n## Results\n\n### Gateway\nA court set the approval aside.\n\n### Trans Mountain\nCabinet renewed the approval.\n\n## Conclusion\nApprovals and outcomes differ.",
-            "fr": "# Pipelines : autorisations annulées\n\n## Introduction\nUn exemple.\n\n## Résultats\n\n### Trans Mountain\nLe Cabinet a renouvelé l’autorisation.\n\n### Gateway\nLa cour a annulé l’autorisation.\n\n## Conclusion\nLes résultats diffèrent.",
+            "fr": "# Pipelines : autorisations annulées\n\n## Introduction\nUn exemple.\n\n## Faits saillants\nUne synthèse.\n\n## Résultats\n\n### Trans Mountain\nLe Cabinet a renouvelé l’autorisation.\n\n### Gateway\nLa cour a annulé l’autorisation.\n\n## Conclusion\nLes résultats diffèrent.",
         }
         a = dict(id="gateway", line=8, relationship="supports", evidence_ids=["A1"],
                  reason="The ruling changed a legal approval.",
@@ -108,7 +108,7 @@ class SemanticReview(unittest.TestCase):
                        headline_limit="Reversal is not permanent cancellation.", sections=[a, b]),
             "fr": dict(conclusion="Les résultats diffèrent.",
                        headline_limit="L’annulation n’est pas toujours définitive.",
-                       sections=[b | {"line": 8}, a | {"line": 11}]),
+                       sections=[b | {"line": 11}, a | {"line": 14}]),
         }
 
         def check(argument, pattern=None, rehash=True):
@@ -131,6 +131,10 @@ class SemanticReview(unittest.TestCase):
             with self.subTest(pattern=pattern):
                 check(full | {"en": full["en"] | {"sections": rows}}, pattern)
         check(full | {"en": full["en"] | {"headline_limit": "Wrong scope."}}, "changed", rehash=False)
+        self.sources.write_text("wrong,excerpt\nA1,The project opened.\n")
+        check(full, "source_id and excerpt columns")
+        self.sources.write_text("source_id,excerpt\n,The project opened.\n")
+        check(full, "nonempty source_id and excerpt")
 
     def test_legacy_compatible_but_opt_in_requires_map(self):
         self.check()
