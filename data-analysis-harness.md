@@ -300,3 +300,24 @@ SOFTWARE.
 ## Adopt this guide in another repository
 
 Use the adoption command in the harness repository’s README to copy the harness, research design guide, templates and tools together. Link the harness, [research design](RESEARCH_DESIGN.md) and [tool selection](TOOL_SELECTION.md) from the destination repository’s root `AGENTS.md`. Document the local source paths, approved scope, build commands, outputs and review requirements there. Reuse the destination repository's existing checks before adding new ones.
+
+## Protect author-marked prose
+
+To preserve a whole paragraph or group of paragraphs, put standalone
+`<!-- my-words -->` and `<!-- /my-words -->` lines around it. Leave a blank line
+between the marked passage and neighbouring prose. In editable Markdown, standalone
+`#!#` and `\#!#` also work; prefer comments where the published renderer has no
+support for short tags. Inline legacy tags, broken markers and nesting require the
+author to confirm the intended boundary before editing. Use
+`<!-- my-words-file -->` on the first content line, or
+`authorship: human-written` in Markdown front matter, to protect the entire file.
+Keep every marker in the editable source and keep the public authorship label separate
+from permission to edit.
+
+Before delivery, compare the editable draft with the approved original:
+`python -B tools/check_readability.py draft.md --before approved.md`.
+The comparison flags changed, missing or added blocks and movement to another
+heading. Inspect the diff and obtain approval for any flagged change before
+accepting a new baseline. Do not silently strip protection. The command does not
+prove that unchanged text means the same thing after nearby edits, or prevent an
+editor from changing a file. Attribution, voice and evidence review remain active.
