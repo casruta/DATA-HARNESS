@@ -20,7 +20,7 @@ def scan(text, lang, book):
 SUMMARY_HEADINGS = {
     "introduction", "key findings", "conclusion", "data", "sources", "read next",
     "principaux constats", "principaux résultats", "constats clés",
-    "résultats clés", "données", "sources et méthodes", "à lire ensuite",
+    "résultats clés", "faits saillants", "données", "sources et méthodes", "à lire ensuite",
 }
 
 
@@ -43,8 +43,15 @@ def verify_argument(drafts, passages, argument):
     """Check map coverage and valid evidence IDs, not the truth of the argument."""
     if not isinstance(argument, dict) or set(argument) != set(drafts):
         raise ValueError("Argument review must cover every edition")
-    evidence = {row["source_id"].strip()
-                for row in csv.DictReader(StringIO(read_text(passages).lstrip("\ufeff")))}
+    rows = csv.DictReader(StringIO(read_text(passages).lstrip("\ufeff")))
+    if not {"source_id", "excerpt"} <= set(rows.fieldnames or []):
+        raise ValueError("Argument evidence CSV needs source_id and excerpt columns")
+    evidence = set()
+    for row in rows:
+        key, excerpt = ((row.get(field) or "").strip() for field in ("source_id", "excerpt"))
+        if not key or not excerpt:
+            raise ValueError("Argument evidence needs a nonempty source_id and excerpt")
+        evidence.add(key)
     editorial_roles = {"supports", "qualifies", "challenges"}
     shape = None
     for lang, draft in drafts.items():
@@ -100,14 +107,14 @@ def verify(drafts, lexicon, passages, review, *, require_argument=False):
     book = load(lexicon)
     if set(drafts) != set(book["languages"]) or not all(s.strip() for s in drafts.values()):
         raise ValueError("Review every edition")
-    concordance(book, passages)
-    flags = [item for lang, text in drafts.items() for item in scan(text, lang, book)]
-    if flags:
-        raise ValueError(json.dumps(flags, ensure_ascii=False, indent=2))
     record = load(review)
     argument = record.get("argument")
     if require_argument or "argument" in record:
         verify_argument(drafts, passages, argument)
+    concordance(book, passages)
+    flags = [item for lang, text in drafts.items() for item in scan(text, lang, book)]
+    if flags:
+        raise ValueError(json.dumps(flags, ensure_ascii=False, indent=2))
     if fingerprints(drafts, lexicon, passages, argument=argument) != record["sha256"]:
         raise ValueError("Draft, evidence or argument review changed. Repeat the reading and verification.")
     identities = set()
