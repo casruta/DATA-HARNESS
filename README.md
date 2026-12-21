@@ -8,6 +8,12 @@ The harness covers evidence review, presentation choices, analysis, editorial st
 
 [Research design](RESEARCH_DESIGN.md) · [Report template](templates/research-report.md) · [Public records guide](PUBLIC_RECORDS.md) · [Source register](tools/sources.csv) · [Snapshot checker](tools/check_sources.py)
 
+## Research answer and optional publication formats
+
+The research serves the person asking the question. Default to a direct answer to their hypothesis: the finding, the strongest evidence on both sides, and what remains unresolved. Do not require a publication brief or publish the answer by default.
+
+On request, present the same reviewed findings as an **Academic Paper** (the existing full report format) or **News Analysis** (subject-first headline, result first, reporting with inline sources and caveats). A style change does not change the evidence or the conclusion's strength. See [how to choose the output](NARRATIVE_STYLE.md#choose-the-output).
+
 ## Narrative articles
 
 For a standalone essay, use the [narrative standard](NARRATIVE_STYLE.md), [citation guide](CITATION_STYLE.md) and [coherence review](COHERENCE.md). This format permits a personal opening, question headings, an evidence-led conclusion and a shorter article. Retain source and calculation checks in the adopting project. Use the data report structure for complete reports and their direct mirrors.
@@ -72,6 +78,9 @@ Apply the [public records guide](docs/PUBLIC_RECORDS.md). Use the project-specif
 build commands and review requirements documented in this repository.
 Create figures in Python by default, including during exploration. Use the Velocity White Papers theme for every graphic. Align bar values below categories or in a right-hand column.
 Keep validated chart inputs in a dedicated folder separate from raw sources.
+Default to a direct research answer for the person asking. If they request
+Academic Paper or News Analysis, apply [the chosen format](docs/NARRATIVE_STYLE.md#choose-the-output)
+to the same reviewed evidence; do not publish without authorization.
 For narrative articles, use [the essay format](docs/NARRATIVE_STYLE.md) and the
 [coherence review](docs/COHERENCE.md). For complete GitHub data reports, use the root README. Follow the
 [data report standard](docs/PLAIN_LANGUAGE.md#data-report-structure) and run
