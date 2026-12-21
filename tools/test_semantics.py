@@ -89,3 +89,54 @@ class SemanticReview(unittest.TestCase):
         self.review.write_text(json.dumps(self.record))
         with self.assertRaisesRegex(ValueError, "Des projets"):
             self.check()
+
+    def test_argument_review_and_staleness(self):
+        self.texts = {
+            "en": "# Pipelines: approvals reversed\n\n## Introduction\nAn opening.\n\n## Results\n\n### Gateway\nA court set the approval aside.\n\n### Trans Mountain\nCabinet renewed the approval.\n\n## Conclusion\nApprovals and outcomes differ.",
+            "fr": "# Pipelines : autorisations annulées\n\n## Introduction\nUn exemple.\n\n## Faits saillants\nUne synthèse.\n\n## Résultats\n\n### Trans Mountain\nLe Cabinet a renouvelé l’autorisation.\n\n### Gateway\nLa cour a annulé l’autorisation.\n\n## Conclusion\nLes résultats diffèrent.",
+        }
+        a = dict(id="gateway", line=8, relationship="supports", evidence_ids=["A1"],
+                 reason="The ruling changed a legal approval.",
+                 limit="It does not prove the final rejection was inevitable.")
+        b = dict(id="trans-mountain", line=11, relationship="qualifies", evidence_ids=["A2"],
+                 reason="Reapproval is a counterexample to permanent cancellation.",
+                 limit="It cannot establish the outcome without reapproval.")
+        self.sources.write_text("source_id,excerpt\nA1,The project opened. A court set the approval aside.\n"
+                                "A2,Cabinet renewed the approval.\n")
+        full = {
+            "en": dict(conclusion="The status and final outcome differ.",
+                       headline_limit="Reversal is not permanent cancellation.", sections=[a, b]),
+            "fr": dict(conclusion="Les résultats diffèrent.",
+                       headline_limit="L’annulation n’est pas toujours définitive.",
+                       sections=[b | {"line": 11}, a | {"line": 14}]),
+        }
+
+        def check(argument, pattern=None, rehash=True):
+            record = self.record | {"argument": argument,
+                                    "sha256": fingerprints(self.texts, self.lexicon, self.sources,
+                                                           argument=argument if rehash else full)}
+            self.review.write_text(json.dumps(record))
+            if pattern:
+                with self.assertRaisesRegex(ValueError, pattern):
+                    verify(self.texts, self.lexicon, self.sources, self.review, require_argument=True)
+            else:
+                verify(self.texts, self.lexicon, self.sources, self.review, require_argument=True)
+
+        check(full)
+        for rows, pattern in (([a], "missing argument sections"),
+                              ([a, a], "duplicate argument section"),
+                              ([a, b | {"evidence_ids": ["unknown"]}], "known evidence IDs"),
+                              ([a, b | {"limit": ""}], "argument limit"),
+                              ([a, b | {"relationship": "supports"}], "agree on section")):
+            with self.subTest(pattern=pattern):
+                check(full | {"en": full["en"] | {"sections": rows}}, pattern)
+        check(full | {"en": full["en"] | {"headline_limit": "Wrong scope."}}, "changed", rehash=False)
+        self.sources.write_text("wrong,excerpt\nA1,The project opened.\n")
+        check(full, "source_id and excerpt columns")
+        self.sources.write_text("source_id,excerpt\n,The project opened.\n")
+        check(full, "nonempty source_id and excerpt")
+
+    def test_legacy_compatible_but_opt_in_requires_map(self):
+        self.check()
+        with self.assertRaisesRegex(ValueError, "Argument review"):
+            verify(self.texts, self.lexicon, self.sources, self.review, require_argument=True)
