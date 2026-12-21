@@ -3,6 +3,8 @@
 This is a heuristic scan, not a grammar test. Vowel groups approximate syllables.
 Numbers count as one word and one syllable. Check the rendered text separately.
 """
+from author_protection import inspect as inspect_author_protection
+
 import argparse
 import json
 from pathlib import Path
@@ -146,8 +148,9 @@ def syllables(token):
 
 def analyze(text):
     flags, seen = [*attribution_flags(text), *active_voice_flags(text)], set()
+    style_text, _ = inspect_author_protection(text)
     words = sentences = sounds = 0
-    for line, paragraph in prose(text):
+    for line, paragraph in prose(style_text):
         for sentence in re.split(r'(?<=[.!?])\s+', paragraph):
             tokens = WORD.findall(sentence)
             if not tokens:
@@ -191,8 +194,16 @@ if __name__ == '__main__':
                         help='Print attribution questions and exit 1 if any need review.')
     parser.add_argument('--check-active-voice', action='store_true',
                         help='Print possible passive sentences for editorial review (advisory).')
+    parser.add_argument('--before', type=Path, help='Check protected text and its section against an original.')
     args = parser.parse_args()
     text = args.report.read_text(encoding='utf8')
+    try:
+        before = inspect_author_protection(args.before.read_text(encoding='utf8'))[1] if args.before else None
+        current = inspect_author_protection(text)[1]
+    except ValueError as error:
+        parser.error(str(error))
+    if before is not None and before != current:
+        parser.exit(1, 'Review changes to protected author wording or its section.\n')
     questions = list(attribution_flags(text)) if args.check_attribution else []
     if questions:
         show_attribution(args.report, questions)
