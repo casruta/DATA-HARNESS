@@ -4,6 +4,12 @@ A reusable workflow for data-heavy projects using official Government of Canada 
 
 Before starting an article, follow [question confirmation](RESEARCH_DESIGN.md#confirm-the-article-question). Wait for explicit confirmation of the question alone. Apply the user's answers directly without summarizing them or asking for approval of a brief.
 
+## Default research output
+
+The person who asked the research question is the default audience. Test the question or hypothesis before choosing a publication style. Give them the best-supported answer, the strongest evidence for and against, what remains unresolved, and what would change the answer. If evidence is insufficient, say so rather than forcing a verdict.
+
+On request, present the same reviewed findings in [Academic Paper or News Analysis format](NARRATIVE_STYLE.md#choose-the-output). An explicit publication request can select its format in advance, but it cannot change the evidence or the strength of the conclusion. A request to investigate does not authorize publication.
+
 ## Publication checks
 
 Use the [claims adapter](templates/claims.md) for endpoint comparisons. Run the [robustness checks](ROBUSTNESS.md) and [critical review](CRITICAL_REVIEW.md) before publication and after revisions. Connect tools/check_release.py to the project build. Stop publication on mismatches, stale files or unresolved flags. Check independent calculations and prose separately.
@@ -49,7 +55,7 @@ For every data analysis, including exploratory work, create figures in Python by
 
 ### Narrative research article
 
-A standalone [narrative article](NARRATIVE_STYLE.md) can draw on a full report and its supporting archive. Use this format’s rules for structure, length, headings, openings, chronology and [citations](CITATION_STYLE.md) wherever they differ from report or white paper rules. For claims about actions and decisions, consult the original records from the people and institutions involved. Preserve statistical checks and use [independent readings](COHERENCE.md#independent-reading) in every language.
+A standalone [narrative article](NARRATIVE_STYLE.md) can draw on a full report and its supporting archive. Use this format’s rules for structure, length, headings, openings, chronology and [citations](CITATION_STYLE.md) wherever they differ from report or white paper rules. News Analysis follows the adopting site's section headings and visual layout; it is not a direct mirror of a full report. For claims about actions and decisions, consult the original records from the people and institutions involved. Preserve statistical checks and use [independent readings](COHERENCE.md#independent-reading) in every language.
 
 ### GitHub README report
 

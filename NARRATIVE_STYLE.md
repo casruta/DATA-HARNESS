@@ -4,9 +4,29 @@ Choose this format when a reader wants to understand a finding through events, c
 
 [Confirm the question](RESEARCH_DESIGN.md#confirm-the-article-question) before starting. Choose an opening example that makes the user's focus concrete for the intended reader. End by answering the question and explaining what the evidence means for that reader. Do not retell the intake conversation.
 
+## Choose the output
+
+The person who commissioned the research is the default audience. Start with their question or hypothesis, not a publication brief. Return a **research answer** unless a manuscript format was requested. State what the evidence supports, what counts against it, the best alternative explanation, and what would change the judgment. Say when the evidence is inconclusive. Do not publish an exploratory answer.
+
+After establishing the findings, use either of these formats on request:
+
+| Format | What the reader gets |
+| --- | --- |
+| **Academic Paper** | A research question, methods and sources, results, competing interpretations, and limitations. Use the [existing full report template](templates/research-report.md) and its structure checks for GitHub README reports and direct mirrors. |
+| **News Analysis** | A subject-first headline followed by the defensible finding, a direct opening, and reporting that explains who acted, what they did, how the outcome changed, and who made the next decision. Use the adopting site’s existing section headings and visual layout. A standalone Data or Methods section is not required. |
+
+Switching formats does not change the scope, findings, confidence, numerical results or causal claims. Keep the same reviewed evidence and calculations; re-review the final text for each edition. Follow the original research source policy in both formats.
+
+### News analysis
+
+- Write the headline as **Subject: Finding**, not as a teaser. Give the best-supported answer first. Keep the adopting publication’s section labels; apply the new headline format to the article title only.
+- Compare cases on shared terms. Show how each case supports, qualifies or challenges the main finding, including what changed and what did not. Name the relevant actors and decision makers. Separate a request from a ruling, a changed approval from the eventual outcome, and a documented reason from an inference.
+- Keep enough detail to make those links intelligible. Cut repeated summaries before cutting evidence. Include inline primary-source links and any scope, denominator, qualification or uncertainty that materially changes the conclusion. Keep detailed methods, source notes and calculations in the project’s research record; link to supporting material separately where useful.
+- Take structure and attribution cues from published examples such as [Reuters’ comparison of cancelled Canadian pipelines](https://www.reuters.com/business/energy/canadas-cancelled-oil-pipeline-projects-2025-02-26/) and [ProPublica’s separate source notes](https://www.propublica.org/article/how-we-reported-oscars-story). Reuters, AP, CBC and The New York Times are editorial references, not replacements for source verification.
+
 ## Build the argument
 
-1. Open with the author's question and why it mattered. Use “I” for personal observations, methods and changes of mind the author can attest to. A personal opening may pose the question before revealing the answer.
+1. For News Analysis, open with the finding and why it matters. Otherwise, a personal essay may open with the author's question before revealing the answer. Use “I” only for personal observations, methods and changes of mind the author can attest to.
 2. Pick the clearest example or comparison. Explain what someone intended, what actually happened and why the difference matters. Introduce technical details only where they change the reader's interpretation.
 3. Organize the evidence under short, specific headings. Questions work when the text answers them. Move from an example to a broader finding only after explaining whom the data cover, how you selected observations and what counts as one. Test the explanation against a counterexample.
 4. Close with a concise answer, what changed the author's assessment and what remains uncertain. Disclose relevant interests. Link the clean data and methods separately from the original records.
