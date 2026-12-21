@@ -1,6 +1,6 @@
-# Compose a research article one sentence at a time
+# Record and check a research article
 
-A line is one complete sentence, regardless of screen width. Plan the whole article first. Then compose, check and accept each sentence in order. Reconsider the sequence at each paragraph and section boundary. A writer supplies the language and editorial decisions. The tool shows context, records those decisions, checks their consistency and renders the accepted text.
+Plan the whole article first. Then [draft and revise one full section](../../WRITING_GUIDE.md#draft-by-section) in a working file. When the section reads well aloud, enter its sentences here in order and check each one. A line is one complete sentence, regardless of screen width. Reconsider the sequence at each paragraph and section boundary. A writer supplies the language and editorial decisions. The tool shows context, records those decisions, checks their consistency and renders the accepted text.
 
 Use the shared [writing guidance](writing.json) and [workflow](writing_workflow.json) across subjects. The [workflow schema](../../schemas/writing_workflow.schema.json) describes the instructions included in every writing brief. Keep all names, facts and editorial choices in the project.
 
@@ -30,9 +30,9 @@ python -B "$tool" "$project" context
 
 Initialization creates the other three records. A second initialization refuses to replace them. Work with one writer at a time. Keep snapshots under version control.
 
-## Compose and accept one sentence
+## Enter and accept one sentence
 
-Run `context` before each sentence. Read the manuscript, previous sentence, current paragraph, following paragraph, reader knowledge and study brief. Check the relevant source passages and the full documents. Decide which idea the reader needs next. The `forms` field lists available actions with editable JSON objects. Save just the object for the action you intend to take into a working file.
+Work from the section draft. Run `context` before each sentence. Read the manuscript, previous sentence, current paragraph, following paragraph, reader knowledge and study brief. Check the relevant source passages and the full documents. If a check shows that the draft is wrong or out of order, revise the section before continuing. The `forms` field lists available actions with editable JSON objects. Save just the object for the action you intend to take into a working file.
 
 1. Fill `forms.propose`. Supply one sentence in `text`, including any inline links or trailing parenthetical citations. Give its `subject`, `purpose`, `inherited_information` and `new_information`. Opening sentences inherit the reader’s question. Each subsequent sentence must account for the preceding one. Add earlier sentence IDs to `requires` where they supply necessary context.
 2. Choose a `relationship` from the [sentence schema](../../schemas/sentence_register.schema.json). Use explanation, comparison, chronology or another accurate connection. A shift of subject can be deliberate. Carry a familiar detail forward where it helps. Avoid repetitive formulas and unnecessary transition words.
@@ -43,7 +43,7 @@ Run `context` before each sentence. Read the manuscript, previous sentence, curr
 python -B "$tool" "$project" propose sentence.json
 ```
 
-Read the candidate in context. Inspect meaning, accuracy, tone, clarity, familiarity, word choice, rhythm and repetition. Read the adjacent sentences aloud, including across section boundaries. Explain the connection in `continuity`. Complete `forms.accept` using the supplied digest and set each check to true only after resolving concerns. Never automate affirmative answers. If the sentence needs work, run `discard` and propose the revised sentence.
+Read the candidate in context. Inspect meaning, accuracy, tone, clarity, familiarity, word choice, rhythm and repetition. Read the adjacent sentences aloud, including across section boundaries. Explain the connection in `continuity`. Complete `forms.accept` using the supplied digest and set each check to true only after resolving concerns. Never automate affirmative answers. If the sentence needs work, run `discard`, revise it within the section draft, reread the section, and propose the new version.
 
 ```sh
 python -B "$tool" "$project" accept acceptance.json
@@ -61,7 +61,7 @@ python -B "$tool" "$project" review review-step.json
 ```
 
 - **Paragraph** — Read the handoff from the preceding paragraph. Check that the paragraph develops its stated idea and leads naturally to the next one.
-- **Section** — Read the whole sequence. Reorder examples or merge sentences that repeat a point. Review the section before drafting the next one.
+- **Section** — Read the whole sequence. Reorder examples or merge sentences that repeat a point. Compare it with the section draft and restore any rhythm lost along the way. Review the section before drafting the next one.
 - **Article** — Return to the opening question. Account for every open question, preserve uncertainty, and check the manuscript against the research. Follow the [continuity review](../../COHERENCE.md).
 - **Independent reader** — Give a fresh reader only the rendered manuscript. Preserve their response before explaining the intended meaning. Record their `retelling`, the `limits` they understood, `first_difficulty` and the editor’s `resolution`. Explain if nothing was unclear. A writer, research participant or earlier composition reviewer cannot fill this role. Leave the step pending if a fresh reader is unavailable.
 

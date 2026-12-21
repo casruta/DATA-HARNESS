@@ -8,6 +8,8 @@ The coordinator lists the questions, intended readers, publication formats and s
 
 ## Draft and test
 
+Before the steps below, [find the point](WRITING_GUIDE.md#find-the-point) of an article. Ask a reader who has seen only the findings what surprised them, in one sentence. If they cannot say, return to the argument before checking facts or style.
+
 1. The editor revises the prose and captions. The analyst checks the calculations and prepares a separate answer key from the source rows. The coordinator assembles a single candidate and identifies its version.
 2. Give a fresh reader agent each rendered figure or table with its caption in isolation. Omit the author’s brief, earlier discussion, surrounding paragraphs and answer key. Start with a clean conversation if the agent has seen them. For a text-only reading, supply the published alt text, caption and accessible table. Record which format the reader tested.
 3. Ask the reader the [comprehension questions](templates/comprehension-review.md). Save the first answers before sharing the key. Then ask the reader to summarize the report’s main finding and its limits using the full README.

@@ -42,7 +42,7 @@ Record the reader’s summary of the full report, its limits and any unresolved 
 
 Run `python -B docs/tools/check_readability.py --check-attribution README.md` on each Markdown draft, adjusting the path for your project. Exit status 1 means the scan found wording to review. It prints the paragraph’s starting line and the sentence. Check every edition, including summaries, headings, captions and tables, even when the scan finds nothing.
 
-1. Ask **“A group of who, or a group of what?”** Ask the reader to name the party, its action, the decision maker and the result for each case without opening another section.
+1. Ask **“A group of who, or a group of what?”** Ask the reader to name the party, its action, the institution that decided and the result for each case without opening another section.
 2. Check each answer against the primary record. Distinguish filing an objection, winning a ruling and causing the final outcome. A missing name or an unsupported link between events requires a revision or an explicit statement of the evidence limit.
 3. Record the passage, source location, correction and reader’s second answer. If the wording is justified, record why, for example a verbatim quotation or a defined aggregate. Withhold approval while any attribution remains unresolved.
 

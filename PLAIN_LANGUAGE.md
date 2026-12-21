@@ -32,17 +32,27 @@ Match the question to the evidence. If you selected disputed cases, say how many
 
 When a draft says “a group”, ask **“A group of who, or a group of what?”** Apply the same test to “three organizations”, “the authorities”, “the developer” and “someone else”. Name each party where the claim appears. If several cases share a sentence, pair each participant with the right case. Use “the group” later only when a reader can tell which group you mean.
 
-If a ruling only reopened a hearing, say so. Name the applicants and the judges who ruled. Identify who made any later decision. If an official signed on behalf of others, specify that role.
+If a ruling only reopened a hearing, say so. Name the applicants and the court that ruled. Identify who made any later decision. If an official signed on behalf of others, specify that role.
 
 For an aggregate, define who the count includes. If the source withholds names, give the most specific description it supports and state the limit. Withhold unsupported claims of responsibility. Preserve quotations and clarify ambiguous wording outside them.
 
 Read the headline, first sentences and captions alone. Ask a reader to name the actor, the action and the limit on attribution. Check plural pronouns flagged by the English readability scan in context, including quoted speech and collective bylines. Review tables and translations separately.
 
+### When to name a person
+
+Always name the institution that made a decision and the party that asked for it. Name an individual only when at least one of these is true.
+
+- The person appears again later in the article.
+- The person’s own words, reasons or conflict of interest matter to the finding.
+- The person alone held the decision, such as a minister or a president, and the title would leave readers unsure who acted.
+
+Otherwise use the institution or the role, such as “a U.S. appeals court” or “the tribunal”. Keep the full names in the source register and link the record. Leaving out a name must never hide who decided, who asked, or whether anyone dissented.
+
 ## Active voice
 
 Prefer active voice in titles, summaries, findings, methods, captions, tables and translations. Ask “Who did what?” Put the person or institution that acted before the verb. For your own calculations, use “I” in English and “je” in French. A measurement can also take an active verb, as in “Spending fell 6%.”
 
-When a finding reports a decision, ask “Who made the decision?” Read the opening on its own. “I identified six refusals” puts the researcher first and hides the decision. Name the responsible decision makers and say what they refused. For a mixed total, identify the kinds of decision makers in the opening and immediately give the names, actions and counts for each category. Separate the person who objected from the authority that ruled and anyone who later ended the project. Keep “I” for methods and limits such as “I found no evidence that the objections caused the withdrawal.”
+When a finding reports a decision, ask “Who made the decision?” Read the opening on its own. “I identified six refusals” puts the researcher first and hides the decision. Name the responsible institutions and say what they refused. For a mixed total, identify the kinds of decision makers in the opening and immediately give the names, actions and counts for each category. Separate the person who objected from the authority that ruled and anyone who later ended the project. Keep “I” for methods and limits such as “I found no evidence that the objections caused the withdrawal.”
 
 | Draft | Revision when the record supports it |
 | --- | --- |

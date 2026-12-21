@@ -22,7 +22,7 @@ Start each investigation with the [research design guide](RESEARCH_DESIGN.md). I
 
 The optional [research JSON templates](templates/research/README.md) connect each planned question to source files, competing explanations, sensitivity checks and independent review. Set the motivation and audience in each project. Preserve the plan before collecting evidence. Use the [writing guide](WRITING_GUIDE.md) and shared [editorial guidance](templates/research/writing.json) to prepare a brief. Older three-file studies can use `--draft` while migrating to the eight records required for release.
 
-Use [sentence-by-sentence composition](templates/research/COMPOSITION.md) by default for research articles. Read the accepted text and reader context before drafting each sentence. Introduce unfamiliar names with their role and relevance. Review each paragraph, section and manuscript, then obtain a fresh reading. For research JSON releases with a report or article, include the four composition records and the reviewed manuscript.
+Draft research articles [one section at a time](WRITING_GUIDE.md#draft-by-section). Write and revise the whole section before entering its sentences in the [composition record](templates/research/COMPOSITION.md). Introduce unfamiliar names with their role and relevance. Review each paragraph, section and manuscript, then obtain a fresh reading. For research JSON releases with a report or article, include the four composition records and the reviewed manuscript.
 
 ## Research tool selection
 
@@ -74,7 +74,7 @@ When publishing a full data report on GitHub, use the adopting repository's root
 
 **Write in the active voice whenever possible.** Ask “Who did what?” Name the actor and use a direct verb. Follow the [active voice rules](PLAIN_LANGUAGE.md#active-voice) when drafting and reviewing each language edition. Never invent an actor or turn an association into a cause.
 
-**Lead findings about decisions with the people or institutions that acted.** Ask “Who made the decision?” An opening such as “I found three refusals” names the researcher and hides the decision makers. Reserve first person for the author’s work and the limits of the evidence. Check the opening on its own in every edition.
+**Lead findings about decisions with the people or institutions that acted.** Ask “Who made the decision?” The institution is usually enough. [Name individuals](PLAIN_LANGUAGE.md#when-to-name-a-person) only when they help the reader. An opening such as “I found three refusals” names the researcher and hides the decision makers. Reserve first person for the author’s work and the limits of the evidence. Check the opening on its own in every edition.
 
 Follow the [AI writing review](templates/ai-writing-review.md) in each language. Review stray replies, citation markers, repeated openings, transitions, sentence rhythm and unsupported generalizations in context. Compare personal style only with confirmed independent writing in the same language. Treat optional model output only as a prompt for another reading. Preserve the author’s own phrasing and quotations.
 

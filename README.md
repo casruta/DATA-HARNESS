@@ -38,7 +38,7 @@ Check the English outline with `python -B docs/tools/check_structure.py README.m
 
 ## Point-first writing
 
-Use [first-person singular](PLAIN_LANGUAGE.md#author-voice-and-attribution) for a single author’s methods. Name each decision-maker and describe the outcome. Check the wording against the scope of the question, especially when several parties share a result.
+Use [first-person singular](PLAIN_LANGUAGE.md#author-voice-and-attribution) for a single author’s methods. Name the institution behind each decision and describe the outcome. [Name individuals](PLAIN_LANGUAGE.md#when-to-name-a-person) only when they help the reader. Check the wording against the scope of the question, especially when several parties share a result.
 
 For full reports, use [compact headings](PLAIN_LANGUAGE.md#compact-headings) to name the subject. Open each section with its main point. Follow the [paragraph layout](PLAIN_LANGUAGE.md#paragraph-layout) for Markdown and web articles. Start every paragraph with the point the reader should remember. Run `python -B tools/check_openings.py path/to/README.md` to read the openings in sequence. Follow the [writing standard](PLAIN_LANGUAGE.md#write-the-point-first) and [review instructions](templates/comprehension-review.md#review-the-first-sentences). Projects upgrading an existing README release must add the reviewed outline to `reviewed_files` and complete `editorial.point_first` in `review.json` before the next release check.
 
@@ -48,7 +48,7 @@ Follow the [time series and geography checks](ROBUSTNESS.md#review-annual-trends
 
 The optional [research JSON templates](templates/research/README.md) connect each planned question to source files, competing explanations, sensitivity checks and independent review. Set the motivation and audience in each project. Preserve the plan before collecting evidence. Use the [writing guide](WRITING_GUIDE.md) and shared [editorial guidance](templates/research/writing.json) to prepare a brief. Older three-file studies can use `--draft` while migrating to the eight records required for release.
 
-Use [sentence-by-sentence composition](templates/research/COMPOSITION.md) by default for research articles. Read the accepted text and reader context before drafting each sentence. Introduce unfamiliar names with their role and relevance. Review each paragraph, section and manuscript, then obtain a fresh reading. For research JSON releases with a report or article, include the four composition records and the reviewed manuscript.
+Draft research articles [one section at a time](WRITING_GUIDE.md#draft-by-section). Write and revise the whole section before entering its sentences in the [composition record](templates/research/COMPOSITION.md). Introduce unfamiliar names with their role and relevance. Review each paragraph, section and manuscript, then obtain a fresh reading. For research JSON releases with a report or article, include the four composition records and the reviewed manuscript.
 
 ## Use in a project
 
@@ -57,6 +57,7 @@ Use [sentence-by-sentence composition](templates/research/COMPOSITION.md) by def
     ```sh
     mkdir -p "${DEST:?Set DEST to the target docs directory}"
     cp -R data-analysis-harness.md RESEARCH_DESIGN.md WRITING_GUIDE.md NARRATIVE_STYLE.md COHERENCE.md CITATION_STYLE.md LEXICON.md SEMANTIC_REVIEW.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
+    python -m pip install -r "$DEST/tools/test-requirements.txt"
     python -B "$DEST/tools/check_release.py"
     ```
 
@@ -71,8 +72,8 @@ presentation, writing and review.
 Before starting an article, follow [question confirmation](docs/RESEARCH_DESIGN.md#confirm-the-article-question). Wait for explicit confirmation of the question alone. Apply the user's answers directly without summarizing them or asking for approval of a brief.
 Start research with [research design](docs/RESEARCH_DESIGN.md).
 Use the [writing guide](docs/WRITING_GUIDE.md) with this project’s question, motivation and audience.
-Use [sequential composition](docs/templates/research/COMPOSITION.md) for research articles.
-Review each sentence in context before writing the next and introduce unfamiliar names at first use.
+[Find the point](docs/WRITING_GUIDE.md#find-the-point) before drafting an article and start from the author's rough draft when there is one.
+Draft and revise [one section at a time](docs/WRITING_GUIDE.md#draft-by-section), then record it with the [composition workflow](docs/templates/research/COMPOSITION.md). Introduce unfamiliar names at first use.
 Record the plan in the project's research notes before [tool selection](docs/TOOL_SELECTION.md).
 Apply the [public records guide](docs/PUBLIC_RECORDS.md). Use the project-specific scope, source paths,
 build commands and review requirements documented in this repository.
@@ -96,11 +97,11 @@ When upgrading, migrate the full report and its translations together. Move the 
 
 ## Release checks
 
-Use [statistical reporting](STATISTICAL_REPORTING.md), [robustness tests](ROBUSTNESS.md) and [critical review](CRITICAL_REVIEW.md). Follow the [adapter guide](templates/claims.md) to connect project data. Run `python -B tools/check_release.py` for the harness test suite. The suite tests the software only. Run the adapter on each project release in CI.
+Use [statistical reporting](STATISTICAL_REPORTING.md), [robustness tests](ROBUSTNESS.md) and [critical review](CRITICAL_REVIEW.md). Follow the [adapter guide](templates/claims.md) to connect project data. Run `python -B tools/check_release.py` for the harness test suite. Install `tools/test-requirements.txt` first. The command fails if missing packages cause it to skip tests. The suite tests the software only. Run the adapter on each project release in CI.
 
 The release directory adapter treats a README as a full report. For standalone articles, connect the [coherence review](COHERENCE.md) and [semantic review](SEMANTIC_REVIEW.md) to the article build and keep the underlying data checks.
 
-For a file-based report adapter, place observations.json (a list of objects with key, a, b and optional small_base), claims.json, headlines.txt and review.json in a release directory. Run `python -B docs/tools/check_release.py RELEASE_DIR --previous OLD_CLAIMS.json` from the project. Omit the previous file on first use. Alternatively call check(root, expected) from Python with fresh records built from the data. Keep reviewed_files in review.json as a map from relative publication paths to reviewed SHA-256 hashes. Include headlines.txt and all narrative files. Map decisions by claim ID and exact flag to a written resolution. Inspect the diff before changing hashes. Never refresh them as part of routine builds.
+For a file-based report adapter, place observations.json (a list of objects with key, a, b and optional small_base), claims.json, headlines.txt and review.json in a release directory. Run `python -B docs/tools/check_release.py RELEASE_DIR --previous OLD_CLAIMS.json` from the project. Omit the previous file on first use. Alternatively call check(root, expected) from Python with fresh records built from the data. Keep reviewed_files in review.json as a map from relative publication paths to reviewed SHA-256 hashes. Include headlines.txt and every Markdown file in the release directory. The check stops if one is missing. To leave out a file that is not part of the publication, add its name and a reason to `excluded_files` in review.json. You cannot exclude headlines.txt, README.md or article.md. The check does not scan subfolders, so list any narrative files you keep there. Map decisions by claim ID and exact flag to a written resolution. Inspect the diff before changing hashes. Never refresh them as part of routine builds.
 
 A checksum detects edits after review. It cannot establish that prose is true. Record the evidence for other numerical statements and perform a separate [reader review](templates/review.md). Keep the source checker, independent project audits and rendered output checks in the release workflow.
 

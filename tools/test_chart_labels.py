@@ -19,7 +19,7 @@ class LabelTests(unittest.TestCase):
 
     def test_grouped_rows(self):
         values = [1.23, -4, 0, -.001, None, float("nan")]
-        rows = [aligned_values(self.ax, range(6), values, offset=d) for d in (26, 42)]
+        rows = [aligned_values(self.ax, range(6), values, offset=d) for d in (30, 46)]
         check_labels(self.fig, rows[0] + rows[1])
         for row in rows:
             self.assertEqual([t.get_text() for t in row],
