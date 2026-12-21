@@ -60,6 +60,8 @@ Read each passage and ask “Who did what?” When the source supplies an actor,
 
 Run `python -B docs/tools/check_openings.py README.md > review/openings.txt` from the project root after creating the review directory. Adjust the path if the harness lives elsewhere. The tool prints the opening of each prose paragraph in order, with its source line number. It skips Markdown headings, code blocks, images and table rows. Check the output against the rendered report for unusual markup, abbreviations and missing or split sentences. Correct extraction errors before approval.
 
+Give a fresh non-specialist reader the opening alone in each language, without a glossary or the other edition. Ask who the named organization is, what role it plays in the story, and what any unfamiliar term or abbreviation means in context. If the reader can repeat a label but cannot identify the actor, explain the relevance, or tell who made the decision, revise and repeat the opening check. Check later first mentions as they appear in the full draft; not every label needs a definition, but a broad label should not replace a known actor. Check that any first-mention link opens the original source at the relevant passage where feasible and supports the description. Check that later short forms still identify one party.
+
 Record the reader’s unaided summary in the notes. For each unclear opening, record the line number, the point the reader missed, the revision and the retest result. Check that every question receives an immediate answer and each opening faithfully represents its paragraph. A reviewer decides whether the argument holds together. The software checks that the reviewed outline matches the current report.
 
 ## Connect the record to release checks
