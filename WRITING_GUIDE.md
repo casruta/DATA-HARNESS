@@ -21,6 +21,15 @@ Run the [research checker](templates/research/README.md#prepare-a-writing-brief)
 3. For a [full report](templates/research-report.md), keep the research question as the title and use Introduction, Key Findings, Data, Results and Conclusion in that order. For a [narrative](NARRATIVE_STYLE.md), let each example raise the next question. In a signed opinion piece, confirm the author's position and distinguish judgments from reported facts. Never invent personal experience or a change of mind.
 4. Make the strongest competing reading intelligible. Show what would distinguish it from the proposed answer. For exploratory work, examine whether missing observations, changing definitions or uneven coverage could explain a pattern.
 
+## Introduce actors and unfamiliar terms
+
+At first mention, give a named actor's actual name and the shortest verified description that tells a non-specialist why the actor matters here. Then say what the actor did. A general label such as “local naturalists” or “environmentalists” can describe a group, but it cannot replace the named organization that made the request, filed the appeal or issued the ruling. Do not use a group's affiliation, expertise or stance as a substitute for its role in that decision. Shorten the name later only when the reference remains unambiguous.
+
+- **Before:** Local naturalists appealed the wind project's approval.
+- **After:** The [Prince Edward County Field Naturalists](https://pecfieldnaturalists.org/bioblitz/), a local conservation group, [appealed Ontario’s approval of the Ostrander Point wind project](https://www.countylive.ca/wp-content/uploads/2013/07/Tribunal-decision.pdf#page=5).
+
+Explain an unfamiliar term or abbreviation at its first meaningful use, in the sentence or immediately beside it. Avoid an acronym if it is used only once. Use a direct first-mention link in the prose when a primary article, paper or decision establishes the name, meaning or role. Link the term or name itself when that reads naturally, and use the relevant paragraph, page or section when available. Keep the short explanation inline, so the reader never has to follow the link to understand the sentence. Record the original source and locator in the source register. An editorial model is not evidence for the name or description. In English and French, make each opening readable on its own; do not assume the reader has seen a glossary or the other edition.
+
 ## Join the ideas
 
 Before each important turn, ask what the previous paragraph leaves unresolved. Carry forward one familiar detail. Name the relationship to the new information. When explaining a change over time, identify the baseline. When making a comparison, preserve the unit. When suggesting cause, trace the mechanism and check the design. A connector cannot supply missing evidence.
