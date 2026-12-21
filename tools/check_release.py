@@ -16,6 +16,21 @@ def fingerprints(root, paths):
     return {path: hashlib.sha256((root / path).read_bytes()).hexdigest() for path in paths}
 
 
+def check_inventory(root, decisions):
+    """Block Markdown in the release folder that nobody reviewed. Subfolders are not scanned."""
+    files, excluded = decisions['reviewed_files'], decisions.get('excluded_files', {})
+    required = {'headlines.txt', 'README.md', 'article.md'}
+    if invalid := sorted(required & excluded.keys()):
+        raise ValueError('Review these files instead of excluding them: ' + ', '.join(invalid))
+    if blank := sorted(k for k, reason in excluded.items()
+                       if not isinstance(reason, str) or not reason.strip()):
+        raise ValueError('Explain why these files need no review: ' + ', '.join(blank))
+    present = {p.name for p in root.iterdir() if p.is_file() and p.suffix.lower() == '.md'}
+    missing = sorted((present | {'headlines.txt'}) - files.keys() - excluded.keys())
+    if missing:
+        raise ValueError('Add to reviewed_files, or to excluded_files with a reason: ' + ', '.join(missing))
+
+
 def check(root, expected, *, previous=None, previous_study=None):
     saved = read(root / 'claims.json')
     if previous is not None:
@@ -27,6 +42,7 @@ def check(root, expected, *, previous=None, previous_study=None):
             if not decisions['decisions'].get(item['id'], {}).get(flag, '').strip():
                 raise ValueError(f"Unresolved {item['id']}: {flag}")
     files = decisions['reviewed_files']
+    check_inventory(root, decisions)
     check_release_files(root, files, expected, previous=previous_study)
     check_release_composition(root, files, expected)
     if not files or fingerprints(root, files) != files:
@@ -49,5 +65,10 @@ if __name__ == '__main__':
         check(args.directory, expected, previous=prior, previous_study=args.previous_study)
     else:
         suite = unittest.defaultTestLoader.discover(str(Path(__file__).parent))
-        if not suite.countTestCases() or not unittest.TextTestRunner().run(suite).wasSuccessful():
+        result = unittest.TextTestRunner().run(suite)
+        if not result.testsRun or not result.wasSuccessful():
             raise SystemExit(1)
+        # A skipped test means a missing dependency, so the suite has not checked the harness.
+        if result.skipped:
+            raise SystemExit(f'{len(result.skipped)} tests were skipped. '
+                             'Install tools/test-requirements.txt and run the suite again.')

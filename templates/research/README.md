@@ -87,7 +87,7 @@ Use the question as the title. Introduce the uncertainty, present the key findin
 
 Run `python -B tools/check_research.py tools/fixtures/research --writing-brief` to exercise the workflow on the synthetic test records. These records do not certify a real study.
 
-Every brief includes the shared [writing workflow](writing_workflow.json). Use [sentence-by-sentence composition](COMPOSITION.md) to develop the manuscript and check the actual text against a separate set of four composition records. Keep them in a sibling `composition/` directory. A research JSON release with `README.md` or `article.md` requires these records and the reviewed manuscript in `reviewed_files`.
+Every brief includes the shared [writing workflow](writing_workflow.json). Draft [by section](../../WRITING_GUIDE.md#draft-by-section), then use the [composition record](COMPOSITION.md) to check the actual text against a separate set of four composition records. Keep them in a sibling `composition/` directory. A research JSON release with `README.md` or `article.md` requires these records and the reviewed manuscript in `reviewed_files`.
 
 ## Release and refresh
 

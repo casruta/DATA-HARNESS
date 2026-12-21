@@ -10,7 +10,7 @@ def aligned_values(ax, positions, values, *, horizontal=False, offset=None,
     Call check_labels after all panels and text have been placed.
     """
     if offset is None:
-        offset = 54 if horizontal else 26
+        offset = 54 if horizontal else 30
     labels = []
     for pos, value in zip(positions, values, strict=True):
         if value is None or isnan(value):

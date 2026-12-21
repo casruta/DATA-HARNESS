@@ -1,9 +1,9 @@
 {
   "version": 1,
   "unit": "sentence",
-  "plan": "Set the question, audience, argument and order before drafting. Give each paragraph a purpose and a connection to its neighbours.",
-  "context": "Read the accepted passage, the last sentence, open questions, reader knowledge, next paragraph and relevant source records before proposing one sentence.",
-  "compose": "Carry forward an identifiable idea. Add evidence, context or a useful change of direction. Vary rhythm, preserve voice and omit mechanical connectors.",
+  "plan": "Write the point in one sentence. Set the question, audience, argument and order before drafting. Give each paragraph a purpose and a connection to its neighbours.",
+  "context": "Read the accepted passage, the last sentence, open questions, reader knowledge, next paragraph and relevant source records. Draft and revise the whole section in a working file before proposing its first sentence.",
+  "compose": "Enter the section draft one sentence at a time. Carry forward an identifiable idea. Add evidence, context or a useful change of direction. Vary rhythm, preserve voice and omit mechanical connectors.",
   "introduce": "At first use explain who an unfamiliar participant is and why they matter. Support that description with a source. Record why an assumed name needs no introduction.",
   "accept": "Check accuracy, clarity, meaning, word choice, tone, rhythm, familiarity and redundancy. Explain how the new sentence follows from the last. Rewrite or discard weak sentences.",
   "paragraph": "Read the last sentence of the previous paragraph with the first of this one. Check the purpose, development, order, rhythm and handoff.",

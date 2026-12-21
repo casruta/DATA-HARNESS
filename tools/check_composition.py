@@ -1,4 +1,4 @@
-"""Work on a single manuscript sentence by sentence, or verify its final reviewed text."""
+"""Record and check a drafted manuscript, or verify its final reviewed text."""
 import argparse
 import json
 from pathlib import Path

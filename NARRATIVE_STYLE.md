@@ -19,17 +19,19 @@ Switching formats does not change the scope, findings, confidence, numerical res
 
 ### News analysis
 
-- Write the headline as **Subject: Finding**, not as a teaser. Give the best-supported answer first. Keep the adopting publication’s section labels; apply the new headline format to the article title only.
-- Compare cases on shared terms. Show how each case supports, qualifies or challenges the main finding, including what changed and what did not. Name the relevant actors and decision makers. Separate a request from a ruling, a changed approval from the eventual outcome, and a documented reason from an inference.
+- Write the headline as **Subject: Finding**, not as a teaser. Give the best-supported answer in the introduction. The article may open with the author’s own question or first guess when the answer follows within the first three short paragraphs. Keep the adopting publication’s section labels; apply the new headline format to the article title only.
+- Compare cases on shared terms. Show how each case supports, qualifies or challenges the main finding, including what changed and what did not. Name the institutions that decided and the parties that asked. [Name individuals](PLAIN_LANGUAGE.md#when-to-name-a-person) only when they help the reader. Separate a request from a ruling, a changed approval from the eventual outcome, and a documented reason from an inference.
 - Keep enough detail to make those links intelligible. Cut repeated summaries before cutting evidence. Include inline primary-source links and any scope, denominator, qualification or uncertainty that materially changes the conclusion. Keep detailed methods, source notes and calculations in the project’s research record; link to supporting material separately where useful.
 - Take structure and attribution cues from published examples such as [Reuters’ comparison of cancelled Canadian pipelines](https://www.reuters.com/business/energy/canadas-cancelled-oil-pipeline-projects-2025-02-26/) and [ProPublica’s separate source notes](https://www.propublica.org/article/how-we-reported-oscars-story). Reuters, AP, CBC and The New York Times are editorial references, not replacements for source verification.
 
 ## Build the argument
 
-1. For News Analysis, open with the finding and why it matters. Otherwise, a personal essay may open with the author's question before revealing the answer. Use “I” only for personal observations, methods and changes of mind the author can attest to.
-2. Pick the clearest example or comparison. Explain what someone intended, what actually happened and why the difference matters. Introduce technical details only where they change the reader's interpretation.
+[Find the point](WRITING_GUIDE.md#find-the-point) and [start from the author’s draft](WRITING_GUIDE.md#start-from-the-authors-draft) before arranging the evidence.
+
+1. For News Analysis, open with the finding or with the question it answers, and say why it matters. A personal essay may hold the answer longer. Use “I” only for personal observations, methods and changes of mind the author can attest to.
+2. Pick the three or four clearest examples and put the rest in a table. Explain what someone intended, what actually happened and why the difference matters. Introduce technical details only where they change the reader's interpretation.
 3. Organize the evidence under short, specific headings. Questions work when the text answers them. Move from an example to a broader finding only after explaining whom the data cover, how you selected observations and what counts as one. Test the explanation against a counterexample.
-4. Close with a concise answer, what changed the author's assessment and what remains uncertain. Disclose relevant interests. Link the clean data and methods separately from the original records.
+4. Close with a concise answer, what it means for the debate that prompted the question, what changed the author's assessment and what remains uncertain. Disclose relevant interests. Link the clean data and methods separately from the original records.
 
 An essay needs no abstract, list of findings, fixed results headings, standalone methods section or appendix. Keep essential qualifications with the claims. Cut duplicate summaries before cutting evidence. Retain useful links and bookmarks when shortening an existing article.
 

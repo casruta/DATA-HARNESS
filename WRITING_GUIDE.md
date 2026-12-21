@@ -4,9 +4,25 @@ The shared aim is to understand the available evidence and answer the question a
 
 For articles, follow [question confirmation](RESEARCH_DESIGN.md#confirm-the-article-question) first. Use the original answers when deciding what to explain and which evidence to lead with. If parents want to know whether spending kept up with enrolment and prices, compare total spending with inflation-adjusted spending per student and explain why the trends can differ. Report the result even when it contradicts the user's expectation. Keep the writing brief internal and omit any recap of the user's answers.
 
-## Compose one sentence at a time
+## Find the point
 
-Use [sentence-by-sentence composition](templates/research/COMPOSITION.md) by default for research articles. Read the accepted text and reader context before drafting each sentence. Introduce unfamiliar names with their role and relevance. Review each paragraph, section and manuscript, then obtain a fresh reading. For research JSON releases with a report or article, include the four composition records and the reviewed manuscript.
+Before drafting an article, finish one sentence: “I expected ____, but the evidence shows ____.” Use the author’s real expectation, taken from the research plan or their own notes. Never invent one. If nothing was surprising, write what the reader will understand afterwards that they did not before.
+
+Ask someone who has seen only the findings to say it back in one sentence. If they list cases or counts, the article does not have a point yet. Do this before the fact checks and style checks, because those can pass on an article that says nothing. The sentence must still survive the evidence review. Weaken or drop it when the records do not support it.
+
+Build the article around that sentence. Put it in the introduction, choose cases that support or test it, and return to it in the conclusion.
+
+## Start from the author’s draft
+
+Ask the author for a rough opening before writing one. A few spoken or typed lines are enough. Keep their question, their first guess and their phrasing. Change the opening only where it is wrong, unclear or contradicted by the findings, and tell the author what you changed and why. When the findings contradict the author’s first guess, say so in the article. Without a draft, open with the confirmed question and leave out personal history.
+
+## Draft by section
+
+Write a full section before polishing its sentences. Then read the section aloud, cut it, and fix the order. Approving one sentence at a time tends to make every sentence the same weight and pace, so use the [composition record](templates/research/COMPOSITION.md) after the section reads well, to check evidence, introductions and context.
+
+Tell three or four cases fully. Pick the ones that support the point, test it or complicate it. Group cases by what they show, such as who made the final decision, instead of giving each one a paragraph in turn. Put the remaining cases in a table with their outcome and source, and say how you chose the ones in the text. Never drop a case because it weakens the point.
+
+Introduce unfamiliar names with their role and relevance. Review each paragraph, section and manuscript, then obtain a fresh reading. For research JSON releases with a report or article, include the four composition records and the reviewed manuscript.
 
 ## Prepare the brief
 
@@ -23,7 +39,7 @@ Run the [research checker](templates/research/README.md#prepare-a-writing-brief)
 
 ## Introduce actors and unfamiliar terms
 
-At first mention, give a named actor's actual name and the shortest verified description that tells a non-specialist why the actor matters here. Then say what the actor did. A general label such as “local naturalists” or “environmentalists” can describe a group, but it cannot replace the named organization that made the request, filed the appeal or issued the ruling. Do not use a group's affiliation, expertise or stance as a substitute for its role in that decision. Shorten the name later only when the reference remains unambiguous.
+Decide first [whether the reader needs the name](PLAIN_LANGUAGE.md#when-to-name-a-person). At first mention, give a named actor's actual name and the shortest verified description that tells a non-specialist why the actor matters here. Then say what the actor did. A general label such as “local naturalists” or “environmentalists” can describe a group, but it cannot replace the named organization that made the request, filed the appeal or issued the ruling. Do not use a group's affiliation, expertise or stance as a substitute for its role in that decision. Shorten the name later only when the reference remains unambiguous.
 
 - **Before:** Local naturalists appealed the wind project's approval.
 - **After:** The [Prince Edward County Field Naturalists](https://pecfieldnaturalists.org/bioblitz/), a local conservation group, [appealed Ontario’s approval of the Ostrander Point wind project](https://www.countylive.ca/wp-content/uploads/2013/07/Tribunal-decision.pdf#page=5).
@@ -40,7 +56,7 @@ Read the draft aloud. Combine related fragments and pause after a complex explan
 
 ## Check the answer
 
-Read the opening and the conclusion together. Both should address the same question within the same scope. Preserve a qualified finding's uncertainty. If all candidate answers were withheld, explain the gap and what evidence would resolve it.
+Read the opening and the conclusion together. The conclusion should answer the question in plain words, including what the finding means for the decision or debate that prompted it. A summary of the cases is not an answer. Both should address the same question within the same scope. Preserve a qualified finding's uncertainty. If all candidate answers were withheld, explain the gap and what evidence would resolve it.
 
 Use the [reverse outline](COHERENCE.md#reverse-outline) and [meaning review](SEMANTIC_REVIEW.md) on the actual text. Ask a reader to retell the question, answer and limitation, then point to the first sentence they had to reread. Ask a verifier to check the inferences against the evidence. A valid brief verifies the structure of the inputs. Readers judge whether the writing works.
 
