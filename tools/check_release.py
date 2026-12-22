@@ -7,9 +7,37 @@ import unittest
 
 from check_claims import changes, claim, verify
 from check_editorial import check_editorial
+from check_numbers import check_numbers
 from check_composition import check_release_composition
 from check_structure import validate
 from check_research import check_release_files, read
+
+
+CONTENTS = {
+    'observations.json': 'the values to compare, as a list of objects with key, a and b',
+    'claims.json': 'the saved list of claim() results built from those values',
+    'headlines.txt': 'the headline from each claim, one per line',
+    'review.json': 'reviewed_files, with a SHA-256 hash for each file, and decisions',
+}
+
+
+def require_files(root, names):
+    """Name every absent file at once, with what it should contain."""
+    if not root.is_dir():
+        raise FileNotFoundError(f'Release directory not found: {root}')
+    missing = [name for name in names if not (root / name).is_file()]
+    if missing:
+        raise FileNotFoundError('\n'.join([f'Missing from {root}:'] + [
+            f'  {name}' + (f' ({CONTENTS[name]})' if name in CONTENTS else '') for name in missing]))
+
+
+def load(path):
+    if not path.is_file():
+        raise FileNotFoundError(f'File not found: {path}')
+    try:
+        return read(path)
+    except ValueError as error:
+        raise ValueError(f'{path} is not valid JSON: {error}') from error
 
 
 def fingerprints(root, paths):
@@ -32,17 +60,20 @@ def check_inventory(root, decisions):
 
 
 def check(root, expected, *, previous=None, previous_study=None):
-    saved = read(root / 'claims.json')
+    require_files(root, ['claims.json', 'headlines.txt', 'review.json'])
+    saved = load(root / 'claims.json')
     if previous is not None:
         print(json.dumps(list(changes(previous, expected)), indent=2))
     verify(saved, expected, (root / 'headlines.txt').read_text(encoding='utf8'))
-    decisions = read(root / 'review.json')
+    decisions = load(root / 'review.json')
     for item in expected:
         for flag in item['flags']:
             if not decisions['decisions'].get(item['id'], {}).get(flag, '').strip():
                 raise ValueError(f"Unresolved {item['id']}: {flag}")
     files = decisions['reviewed_files']
     check_inventory(root, decisions)
+    require_files(root, files)
+    check_numbers(root, decisions, expected)
     check_release_files(root, files, expected, previous=previous_study)
     check_release_composition(root, files, expected)
     if not files or fingerprints(root, files) != files:
@@ -59,10 +90,13 @@ if __name__ == '__main__':
     parser.add_argument('--previous-study', type=Path)
     args = parser.parse_args()
     if args.directory:
-        pairs = read(args.directory / 'observations.json')
-        expected = [claim(**pair) for pair in pairs]
-        prior = json.loads(args.previous.read_text(encoding='utf8')) if args.previous else None
-        check(args.directory, expected, previous=prior, previous_study=args.previous_study)
+        try:
+            require_files(args.directory, CONTENTS)
+            expected = [claim(**pair) for pair in load(args.directory / 'observations.json')]
+            prior = load(args.previous) if args.previous else None
+            check(args.directory, expected, previous=prior, previous_study=args.previous_study)
+        except (OSError, ValueError) as error:
+            parser.exit(1, f'{error}\n')
     else:
         suite = unittest.defaultTestLoader.discover(str(Path(__file__).parent))
         result = unittest.TextTestRunner().run(suite)
