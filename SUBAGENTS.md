@@ -11,7 +11,7 @@ If the project requires [question confirmation](RESEARCH_DESIGN.md#confirm-the-a
 | One small file, one figure or a quick edit | Do it directly |
 | A large data file | Run [the data steps](DATA_STEPS.md) or a script and read only the output. Never open the whole file, in any agent. |
 | Two or more datasets to download, clean and describe | One [dataset worker](templates/agents/dataset-worker.md) for each dataset |
-| Text over about 40 KB (roughly 10,000 tokens), or a PDF over about 20 pages | One [record reader](templates/agents/record-reader.md). Split a longer record by chapter or page range and give each reader one part. |
+| Text over about 40 KB (roughly 10,000 tokens), or a PDF over about 20 pages | One [record reader](templates/agents/record-reader.md). Over about 50 pages, split the record by chapter or page range and give each reader one part. |
 | A finding that needs an independent calculation | One [independent checker](templates/agents/independent-checker.md) that hasn't seen the answer |
 | A draft that needs a first-time reader | One [fresh reader](templates/agents/fresh-reader.md) that hasn't seen the brief, the data or earlier drafts |
 | Work that depends on the previous step, or needs the person's input along the way | Keep it in the main conversation |
@@ -40,7 +40,7 @@ Leave the expected answer out of a task for an independent checker or a fresh re
 
 ## Get back a short handoff
 
-Dataset workers, record readers and checkers save a JSON handoff and reply with its path and one sentence. Start from [the handoff template](templates/handoff.json). Long tables, extracts and logs stay in files that the handoff lists.
+Dataset workers, record readers and checkers save a JSON handoff and reply with its path and one sentence. Anything longer in the reply fills the main conversation twice. Start from [the handoff template](templates/handoff.json). Long tables, extracts and logs stay in files that the handoff lists.
 
 Every finding names its source file, the place in that file and an exact quote or data row. Check the handoffs from the project root before using them:
 
@@ -48,7 +48,7 @@ Every finding names its source file, the place in that file and an exact quote o
 python docs/tools/check_handoff.py work/handoffs/*.json
 ```
 
-In this repository, use `tools/` in place of `docs/tools/`. The command prints a digest short enough to read in the main conversation. It stops if a handoff is too long, a listed file is missing or a quote isn't in its source. It can't search inside PDFs, workbooks or zip files, so it lists those quotes for you to open and check.
+In this repository, use `tools/` in place of `docs/tools/`. The command prints a digest short enough to read in the main conversation. It stops if a handoff is too long, a listed file is missing or a quote isn't in its source. It searches text files, zip files that hold text and, if `pdftotext` is installed, PDFs. It lists any quote it can't confirm in a PDF or workbook for you to open and check.
 
 A matching quote shows that the words exist. It doesn't show that the claim follows from them. Before a finding reaches the person, open the source at the stated place for every headline number and anything surprising.
 

@@ -8,7 +8,7 @@
     "status": {"enum": ["complete", "partial", "blocked"]},
     "summary": {"type": "string", "pattern": "\\S"},
     "findings": {
-      "type": "array", "maxItems": 20,
+      "type": "array", "maxItems": 10,
       "items": {
         "type": "object",
         "additionalProperties": false,

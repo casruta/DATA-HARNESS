@@ -6,14 +6,20 @@ It does not show that the claim follows from them.
 import argparse
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import sys
+import zipfile
 
 from jsonschema import Draft202012Validator
 
 SCHEMA = Path(__file__).resolve().parents[1] / 'schemas' / 'handoff.schema.json'
 SUMMARY_WORDS = 150
+STRAIGHT = str.maketrans('‘’“”', '\'\'""')
 # Formats whose text cannot be searched as saved. A person or agent opens these.
-OPEN_BY_HAND = {'.pdf', '.xlsx', '.xls', '.zip', '.docx', '.png', '.jpg', '.jpeg'}
+OPEN_BY_HAND = {'.xlsx', '.xls', '.docx', '.png', '.jpg', '.jpeg'}
+ZIP_TEXT = ('.csv', '.tsv', '.txt', '.md', '.json')
+ZIP_LIMIT = 300_000_000  # Unpacked bytes. Larger archives are left for a person or agent.
 
 
 def inside(root, name):
@@ -23,7 +29,32 @@ def inside(root, name):
 
 
 def squash(text):
-    return ' '.join(text.split())
+    """Ignore line breaks, extra spaces and curly quotation marks. Everything else must match."""
+    return ' '.join(text.translate(STRAIGHT).split())
+
+
+def searchable(path):
+    """Return (text, whether a missing quote is an error). Text is None if it can't be searched."""
+    kind = path.suffix.lower()
+    try:
+        if kind in OPEN_BY_HAND:
+            return None, False
+        if kind == '.zip':
+            with zipfile.ZipFile(path) as archive:
+                members = [m for m in archive.infolist() if m.filename.lower().endswith(ZIP_TEXT)]
+                if not members or sum(m.file_size for m in members) > ZIP_LIMIT:
+                    return None, False
+                return squash('\n'.join(archive.read(m).decode('utf-8-sig') for m in members)), True
+        if kind == '.pdf':
+            if not shutil.which('pdftotext'):
+                return None, False
+            result = subprocess.run(['pdftotext', '-enc', 'UTF-8', str(path), '-'],
+                                    capture_output=True, timeout=120)
+            # Columns, tables and scans can scramble PDF text, so a missing quote is not proof of an error.
+            return (squash(result.stdout.decode('utf-8', 'replace')) if not result.returncode else None), False
+        return squash(path.read_text(encoding='utf-8-sig')), True
+    except (UnicodeDecodeError, zipfile.BadZipFile, RuntimeError, NotImplementedError, subprocess.TimeoutExpired):
+        return None, False
 
 
 def check(record, root, texts=None):
@@ -48,17 +79,15 @@ def check(record, root, texts=None):
         path = inside(root, finding['source'])
         if not path:
             problems.append(f'finding {number}: {finding["source"]} is missing or outside the project')
-        elif path.suffix.lower() in OPEN_BY_HAND:
-            by_hand.append(number)
         else:
             if path not in texts:
-                try:
-                    texts[path] = squash(path.read_text(encoding='utf-8-sig'))
-                except UnicodeDecodeError:
-                    texts[path] = None
-            if texts[path] is None:
+                texts[path] = searchable(path)
+            text, conclusive = texts[path]
+            if text is not None and squash(finding['quote']) in text:
+                continue
+            if not conclusive:
                 by_hand.append(number)
-            elif squash(finding['quote']) not in texts[path]:
+            else:
                 problems.append(f'finding {number}: the quote is not in {finding["source"]}')
     return problems, by_hand
 
@@ -66,7 +95,7 @@ def check(record, root, texts=None):
 def digest(name, record, by_hand):
     lines = [f'{name} ({record["status"]}): {record["task"]}', f'  {squash(record["summary"])}']
     for number, finding in enumerate(record['findings'], 1):
-        note = ' [open the source to check this quote]' if number in by_hand else ''
+        note = f'\n     Open the source to check: "{squash(finding["quote"])}"' if number in by_hand else ''
         lines.append(f'  {number}. {finding["claim"]} ({finding["source"]}, {finding["locator"]}){note}')
     lines += [f'  File: {path}' for path in record['files']]
     lines += [f'  Open: {question}' for question in record['open_questions']]

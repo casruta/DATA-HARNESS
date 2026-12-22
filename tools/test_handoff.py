@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
+import zipfile
 
 from check_handoff import check, main
 
@@ -17,7 +19,7 @@ class Handoffs(unittest.TestCase):
         self.root = Path(folder.name) / 'project'
         self.root.mkdir()
         (self.root / 'data.csv').write_text('ref_date,geo,value\n2025,Alberta,4980659\n', encoding='utf-8')
-        (self.root / 'notes.md').write_text('Alberta grew\nfaster than  Canada.\n', encoding='utf-8')
+        (self.root / 'notes.md').write_text('Alberta’s population grew\nfaster than  Canada.\n', encoding='utf-8')
         (self.root / 'report.pdf').write_bytes(b'%PDF-1.7 \xff')
         self.record = {
             'task': 'Find the population', 'status': 'complete', 'summary': 'Alberta had 4,980,659 people.',
@@ -32,15 +34,27 @@ class Handoffs(unittest.TestCase):
 
     def test_quotes_are_found_across_line_breaks(self):
         self.assertEqual(check(self.record, self.root), ([], []))
-        self.assertEqual(self.problems(findings=[self.finding('notes.md', 'grew faster than Canada.')]), [])
+        self.assertEqual(self.problems(findings=[self.finding('notes.md', "Alberta's population grew faster than Canada.")]), [])
 
     def test_an_altered_number_is_rejected(self):
         self.assertIn('quote is not in', self.problems(
             findings=[self.finding('data.csv', '2025,Alberta,4980695')])[0])
 
     def test_quotes_in_pdfs_are_left_for_a_reader(self):
-        self.assertEqual(check(dict(self.record, findings=[self.finding('report.pdf', 'Some exact words')]),
-                               self.root), ([], [1]))
+        record = dict(self.record, findings=[self.finding('report.pdf', 'Some exact words')])
+        self.assertEqual(check(record, self.root), ([], [1]))
+        with mock.patch('check_handoff.shutil.which', return_value='pdftotext'), \
+                mock.patch('check_handoff.subprocess.run') as run:
+            run.return_value = mock.Mock(returncode=0, stdout=b'Some exact\nwords')
+            self.assertEqual(check(record, self.root), ([], []))
+        self.assertIn('"Some exact words"', self.run_main(json.dumps(record))[1])
+
+    def test_quotes_are_searched_inside_zip_files(self):
+        with zipfile.ZipFile(self.root / 'table.zip', 'w') as archive:
+            archive.writestr('table.csv', '2025,Alberta,4980659\n')
+        self.assertEqual(check(dict(self.record, findings=[self.finding('table.zip', '2025,Alberta,4980659')]),
+                               self.root), ([], []))
+        self.assertTrue(self.problems(findings=[self.finding('table.zip', '2025,Alberta,4980695')]))
 
     def test_missing_and_outside_files_are_rejected(self):
         (self.root.parent / 'private.csv').write_text('2025,Alberta,4980659', encoding='utf-8')
@@ -51,7 +65,7 @@ class Handoffs(unittest.TestCase):
 
     def test_long_or_empty_handoffs_are_rejected(self):
         self.assertIn('151 words', self.problems(summary='word ' * 151)[0])
-        self.assertTrue(self.problems(findings=self.record['findings'] * 21))
+        self.assertTrue(self.problems(findings=self.record['findings'] * 11))
         self.assertTrue(self.problems(findings=[], files=[]))
         self.assertTrue(self.problems(findings=[self.finding('data.csv', '2025')]))
         self.assertTrue(self.problems(status='blocked'))
