@@ -32,6 +32,7 @@ For every research task, follow [the tool-selection guide](TOOL_SELECTION.md). U
 
 Use the [research plan](RESEARCH_DESIGN.md#define-the-question) to choose the comparison. Apply the [statistical reporting standard](STATISTICAL_REPORTING.md) before choosing a chart or headline.
 
+- When asked to get, tidy or explain data, follow the [data steps](DATA_STEPS.md). Run only the steps the request needs.
 - Follow the [public records guide](PUBLIC_RECORDS.md) to register sources, check comparability and reproduce headline calculations. Run its offline checker for local snapshots.
 - Identify the decision or question, audience, and requested output. Ask only for missing details that would materially change the result.
 - For government data reports, use official federal or Alberta government datasets and publications only. For standalone articles, see the [narrative guidance](#narrative-research-article) on other primary records. Record publisher, URL, exact table, series, or page, release or retrieval date, reference period, geography, units, denominator, and status (actual, estimate, preliminary, revised, forecast, or allocation as applicable).
