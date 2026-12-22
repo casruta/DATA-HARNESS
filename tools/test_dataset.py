@@ -7,6 +7,7 @@ import zipfile
 from contextlib import redirect_stdout
 from email.message import Message
 from pathlib import Path
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 import dataset
@@ -97,6 +98,19 @@ class DownloadTests(DatasetTests):
             with self.subTest(case=case), self.assertRaises(DataError):
                 self.fetch(**case)
         self.assertEqual(list((self.root / 'evidence/raw').iterdir()), [])
+
+    def test_retries_only_server_errors(self):
+        def error(code):
+            return HTTPError('https://open.alberta.ca/t.csv', code, 'Error', {}, None)
+        for replies, calls in (([error(500), 'page'], 2), ([error(500)] * 3, 3), ([error(404)], 1)):
+            with patch.object(dataset, 'build_opener') as opener, patch.object(dataset.time, 'sleep'):
+                opener.return_value.open.side_effect = replies
+                if replies[-1] == 'page':
+                    self.assertEqual(dataset.open_url('https://open.alberta.ca/t.csv'), 'page')
+                else:
+                    with self.assertRaises(HTTPError):
+                        dataset.open_url('https://open.alberta.ca/t.csv')
+                self.assertEqual(opener.return_value.open.call_count, calls)
 
     def test_redirect_must_stay_on_https(self):
         with self.assertRaises(DataError):

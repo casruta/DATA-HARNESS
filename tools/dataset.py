@@ -12,12 +12,13 @@ import shlex
 import shutil
 import sys
 import tempfile
+import time
 import zipfile
 from collections import Counter
 from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -71,7 +72,14 @@ def require_https(url):
 
 def open_url(url):
     request = Request(url, headers={'User-Agent': 'data-harness'})
-    return build_opener(HttpsOnly).open(request, timeout=60)
+    for wait in (1, 3, None):
+        try:
+            return build_opener(HttpsOnly).open(request, timeout=60)
+        except HTTPError as error:
+            # Government portals sometimes fail for a moment. Other errors won't clear by asking again.
+            if error.code not in {500, 502, 503, 504} or wait is None:
+                raise
+            time.sleep(wait)
 
 
 def tidy_url(url):
