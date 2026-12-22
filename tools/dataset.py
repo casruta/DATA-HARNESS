@@ -1,4 +1,4 @@
-"""Download, clean, explain and register a dataset. Run any step on its own.
+"""Search for, download, clean, explain and register a dataset. Run any step on its own.
 
 The original download is never edited. Cleaning writes a new CSV and a log of every change.
 """
@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import re
+import shlex
 import shutil
 import sys
 import tempfile
@@ -17,12 +18,18 @@ from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 from urllib.error import URLError
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from check_sources import FIELDS, check as check_register
 
 STATCAN = 'https://www150.statcan.gc.ca/n1/tbl/csv/{}-eng.zip'
+STATCAN_LIST = 'https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite'
+OPEN_ALBERTA = 'https://open.alberta.ca/api/3/action/package_search'
+OPEN_CANADA = 'https://open.canada.ca/data/api/3/action/package_search'
+# Words that don't narrow a topic, and places that Statistics Canada leaves out of its table titles.
+FILLER = set('a about an and at by data dataset datasets for from in of on or statistics stats table tables the to with'.split())
+PLACES = set('alberta canada canadian albertan provincial province provinces federal national'.split())
 # Symbols that agencies print in place of a number. None of them means zero.
 MISSING = {'..', '...', 'x', 'f', 'n/a', 'na', 'n.a.', '-', '--', '−', '–', '—', 'null', '*'}
 NUMBER = re.compile(r'[+-]?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?')
@@ -67,12 +74,29 @@ def open_url(url):
     return build_opener(HttpsOnly).open(request, timeout=60)
 
 
+def tidy_url(url):
+    """Encode spaces and accents that some catalogues leave in their links."""
+    return quote(url, safe="%/:?#[]@!$&'()*+,;=~")
+
+
+def file_name(url, headers):
+    """Name the saved file, using the server's own name or type when the link has no usable ending."""
+    options = [unquote(urlsplit(url).path).rsplit('/', 1)[-1], headers.get_filename() or '']
+    kinds = {'text/csv': '.csv', 'application/zip': '.zip',
+             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '.xlsx'}
+    options = [re.sub(r'[^\w.-]', '_', o.replace('\\', '/').rsplit('/', 1)[-1]).lstrip('.') for o in options]
+    for option in options:
+        if Path(option).suffix:
+            return option
+    return (options[0] or 'download') + kinds.get(headers.get_content_type(), '')
+
+
 def resolve(source):
     """Turn a Statistics Canada table number into its full-table address. Pass URLs through."""
     if re.fullmatch(r'\d{2}-?\d{2}-?\d{4}(-?\d{2})?', source):
         return STATCAN.format(source.replace('-', '')[:8])
     require_https(source)
-    return source
+    return tidy_url(source)
 
 
 def download(source, raw):
@@ -93,8 +117,7 @@ def download(source, raw):
         expected = headers.get('Content-Length')
         if not size or (expected and not headers.get('Content-Encoding') and int(expected) != size):
             raise DataError(f'Incomplete download of {url}: received {size} of {expected or "?"} bytes')
-        name = re.sub(r'[^\w.-]', '_', unquote(urlsplit(final).path).rsplit('/', 1)[-1]).lstrip('.')
-        name = name or 'download'
+        name = file_name(final, headers)
         with partial.open('rb') as stream:
             start = stream.read(512).lstrip(b'\xef\xbb\xbf \t\r\n').lower()
         if start.startswith((b'<!doctype html', b'<html')) and not name.endswith(('.html', '.htm')):
@@ -116,6 +139,110 @@ def download(source, raw):
         retrieved_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
         last_modified=headers.get('Last-Modified'), content_type=headers.get('Content-Type')))
     return folder, 'revised' if earlier else 'new'
+
+
+# Search
+
+def words(text):
+    return re.findall(r'\w+', text.lower())
+
+
+def stem(word):
+    """Drop a plural ending, so that rents finds rent and rental."""
+    if len(word) > 4 and word.endswith('ies'):
+        return word[:-3]
+    return word[:-1] if len(word) > 3 and word.endswith('s') and not word.endswith('ss') else word
+
+
+def matches(terms, text):
+    found = words(text)
+    return sum(any(word.startswith(term) for word in found) for term in terms)
+
+
+def fetch_json(url):
+    try:
+        with open_url(url) as response:
+            return json.load(response)
+    except (OSError, ValueError) as error:
+        raise DataError(f'no answer that could be read ({error})') from error
+
+
+def statcan_tables(topic):
+    for cube in fetch_json(STATCAN_LIST):
+        number = str(cube['productId'])
+        yield dict(title=cube['cubeTitleEn'], about='', publisher='Statistics Canada',
+                   updated=(cube.get('releaseTime') or '')[:10], archived=str(cube.get('archived')) == '1',
+                   covers=f'{(cube.get("cubeStartDate") or "?")[:4]} to {(cube.get("cubeEndDate") or "?")[:4]}',
+                   files=[(f'{number[:2]}-{number[2:4]}-{number[4:]}', STATCAN.format(number))])
+
+
+def catalogue(address, topic):
+    query = urlencode(dict(q=' '.join(topic), fq='res_format:(CSV OR XLSX)', rows=100))
+    for item in fetch_json(f'{address}?{query}')['result']['results']:
+        # Open Government Canada also lists other provinces, which the source register doesn't accept.
+        if item.get('jurisdiction') not in (None, 'federal') and 'alberta' not in str(item.get('organization')).lower():
+            continue
+        files = []
+        for file in item.get('resources', []):
+            language = file.get('language') or ['en']
+            kind = (file.get('format') or '').upper()
+            if kind in {'CSV', 'XLSX'} and 'en' in language and (file.get('url') or '').startswith('https://'):
+                files.append((kind, tidy_url(file['url'])))
+        if files:
+            title = item.get('title') or item['name']
+            yield dict(title=title, about=item.get('notes') or '',
+                       publisher=((item.get('organization') or {}).get('title') or 'Unknown').split(' | ')[0],
+                       updated=(item.get('metadata_modified') or '')[:10],
+                       archived=title.lower().startswith('[archived]'), covers='', files=files)
+
+
+def search(query, limit=10):
+    """Return the best matches from three official catalogues, and the catalogues that failed."""
+    asked = [w for w in dict.fromkeys(words(query)) if w not in FILLER]
+    topic = [w for w in asked if w not in PLACES]
+    if not topic:
+        raise DataError('Name a topic to search for, such as "Alberta rent" or "school enrolment"')
+    terms, places = [stem(w) for w in topic], [w for w in asked if w in PLACES]
+    sources = {'Statistics Canada': lambda: statcan_tables(topic),
+               'Open Alberta': lambda: catalogue(OPEN_ALBERTA, topic),
+               'Open Government Canada': lambda: catalogue(OPEN_CANADA, topic)}
+    ranked, failed, seen = [], [], set()
+    for name, find in sources.items():
+        try:
+            items = list(find())
+        except (DataError, KeyError, TypeError) as error:
+            failed.append(f'{name}: {error}')
+            continue
+        for item in items:
+            title, anywhere = matches(terms, item['title']), matches(terms, item['title'] + ' ' + item['about'])
+            urls = {url for _, url in item['files']}
+            # A portal can list the same file as another one, so keep the first listing.
+            if anywhere * 2 < len(terms) or urls & seen:
+                continue
+            seen |= urls
+            local = matches(places, ' '.join([item['title'], item['publisher'], name]))
+            ranked.append(((not item['archived'], title + anywhere, local, item['updated']), dict(item, catalogue=name)))
+    if len(failed) == len(sources):
+        raise DataError('No catalogue answered.\n' + '\n'.join(failed))
+    ranked.sort(key=lambda pair: pair[0], reverse=True)
+    return [item for _, item in ranked[:limit]], len(ranked), failed
+
+
+def show_results(items, total, failed):
+    """List each match with the text to pass to download. Titles are the publisher's words."""
+    lines = [f'Showing {len(items)} of {total} matches.' if items else
+             'No matches with a CSV or Excel file. Try fewer words or another word for the topic.']
+    for n, item in enumerate(items, 1):
+        facts = [item['publisher'], item['catalogue'], item['covers'], f'updated {item["updated"]}' if item['updated'] else '',
+                 'archived, no longer updated' if item['archived'] else '']
+        lines += ['', f'{n}. ' + ' '.join(item['title'].split()),
+                  '   ' + ' | '.join(dict.fromkeys(' '.join(f.split()) for f in facts if f))]
+        for label, url in item['files'][:3]:
+            lines.append(f'   download {label}' if url.startswith('https://www150.statcan.gc.ca/n1/tbl/')
+                         and '-' in label else f'   download {shlex.quote(url)}')
+        if len(item['files']) > 3:
+            lines.append(f'   and {len(item["files"]) - 3} more files')
+    return '\n'.join(lines + [f'\nNot searched: {f}' for f in failed])
 
 
 # Read
@@ -572,6 +699,10 @@ def register(folder, path, **details):
 def parser():
     result = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     steps = result.add_subparsers(dest='step', required=True)
+    p = steps.add_parser('search', help='find official datasets about a topic')
+    p.add_argument('topic', nargs='+', help='a few words, such as: Alberta rent')
+    p.add_argument('--limit', type=int, default=10, help='number of matches to show, 10 by default')
+
     p = steps.add_parser('download', help='save an original file and a record of where it came from')
     p.add_argument('source', help='direct HTTPS file link, or a Statistics Canada table such as 17-10-0005-01')
     p.add_argument('--raw', type=Path, default=Path('evidence/raw'), help='default: evidence/raw')
@@ -611,7 +742,9 @@ def parser():
 def main(arguments=None):
     args = vars(parser().parse_args(arguments))
     step = args.pop('step')
-    if step == 'download':
+    if step == 'search':
+        print(show_results(*search(' '.join(args['topic']), args['limit'])))
+    elif step == 'download':
         folder, state = download(args['source'], args['raw'])
         print({'new': 'Saved', 'unchanged': 'Already saved, and the source has not changed:',
                'revised': 'The source changed. Kept the earlier copy and saved the new one:'}[state],
