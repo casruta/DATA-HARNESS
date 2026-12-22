@@ -53,6 +53,7 @@ class Numbers(unittest.TestCase):
                 ('Spending reached $450 billion.', ['$450 billion']),
                 ('Spending rose $400 million.', ['$400 million']),
                 ('Vacancy fell 3%.', ['3%']),
+                ('Spending rose 0%.', ['0%']),
                 ('| Spending | 400.0 | 99.9 |', ['99.9']),
                 ('![Spending fell 80%](chart.png)', ['80%']),
                 ('Les dépenses ont baissé de 90 %.', ['90 %'])):
@@ -70,7 +71,7 @@ class Numbers(unittest.TestCase):
     def test_dates_and_labels_are_not_findings(self):
         for text in ('Table 17-10-0005-01, Figure 12 and page 40.', 'On March 12, 2025 and 2025-03-12.',
                      'COVID-19 and CO2 in the 1990s, for 2019–20.', 'Of 5 cities, the 2nd grew.',
-                     '12. A list item.', 'A footnote.[^17] A citation [18](notes.md).',
+                     'On this chart, 0% means the same level as in 2015.', '12. A list item.', 'A footnote.[^17] A citation [18](notes.md).',
                      '<!--\n77% hidden\n-->', '`99%` and https://example.ca/88'):
             with self.subTest(text):
                 self.assertEqual(flagged(text), [])

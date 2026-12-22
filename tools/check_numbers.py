@@ -122,6 +122,9 @@ def number_flags(text, claims):
             if bare and not moved and value < 10 and step == 1 and not table:
                 continue
 
+            if value == 0 and step == 1 and not moved:
+                continue  # Captions explain a baseline, as in "0% means no change since 2015".
+
             units = [(kind, scale)]
             if bare and (following := RANGE.match(after)):
                 units.append(unit_of(following))
