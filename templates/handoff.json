@@ -1,0 +1,15 @@
+{
+  "task": "The question or job you were given",
+  "status": "partial",
+  "summary": "The answer in 150 words or fewer, with units and period.",
+  "findings": [
+    {
+      "claim": "One statement the source supports, with its unit and period",
+      "source": "path/from/project/root/to/the/source.csv",
+      "locator": "Page, table and row, or the filters that find the row",
+      "quote": "Exact words or data row from the source"
+    }
+  ],
+  "files": ["path/from/project/root/to/an/output.csv"],
+  "open_questions": ["Anything unresolved, or a choice the main agent has to make"]
+}
