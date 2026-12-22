@@ -54,6 +54,16 @@ Choose verbs that describe what the records support. Repeat a precise term when 
 
 Read the draft aloud. Combine related fragments and pause after a complex explanation. Split a sentence if readers have to work out who took the next action. Use parallel phrasing for comparisons when it makes the difference easier to hear. Avoid sentence-length quotas.
 
+### Cut echoes without changing the claim
+
+On the final edit of AI-assisted prose, flag word echoes and phrases that repeat a fact the reader already knows. Try the shortest precise wording, then compare it against the source. Keep a repeated name or technical term when removing it would blur the actor, action, unit or timing. Don't rewrite author-protected passages; flag the issue separately.
+
+- **Before:** Northern Pulp stopped making pulp on January 12, 2020.
+- **After:** Northern Pulp halted production on January 12, 2020.
+- **Not equivalent:** Northern Pulp closed its doors on January 12, 2020. A production halt does not by itself establish that the mill closed.
+
+Treat repeated words as an editorial prompt, not an automatic rejection or replacement. Check each edition in its own language.
+
 ## Check the answer
 
 Read the opening and the conclusion together. The conclusion should answer the question in plain words, including what the finding means for the decision or debate that prompted it. A summary of the cases is not an answer. Both should address the same question within the same scope. Preserve a qualified finding's uncertainty. If all candidate answers were withheld, explain the gap and what evidence would resolve it.
