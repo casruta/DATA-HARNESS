@@ -1,14 +1,77 @@
 # Data Analysis Harness
 
-A reusable workflow for turning official government data into reproducible findings, clear charts and readable reports.
+Data Analysis Harness helps analysts who work with AI agents turn official Canadian and Alberta government data into findings that other people can check. It is a set of instructions your agent follows, with small Python tools that fetch data and check the work.
 
-When asked, it can [find, download, clean and explain a dataset](DATA_STEPS.md). Each step runs on its own. For large tasks, it tells your AI agent when to [hand work to subagents](SUBAGENTS.md) and how to check what they return.
+[Start in five minutes](#start-in-five-minutes) · [Use it in your project](#use-in-a-project) · [Read the complete harness](data-analysis-harness.md)
 
-The harness also covers evidence review, presentation choices, analysis, editorial style and publication checks. Its sourcing rules focus on Government of Canada and Government of Alberta data.
+## What it does
 
-[Read the complete harness](data-analysis-harness.md) · [Data visualization style](DATA_VISUALIZATION_STYLE.md) · [GitHub README reports](data-analysis-harness.md#github-readme-report) · [Writing and editorial rules](data-analysis-harness.md#writing-and-editorial-style) · [Adoption instructions](#use-in-a-project)
+Ask your agent for one step or the whole analysis:
 
-[Research design](RESEARCH_DESIGN.md) · [Report template](templates/research-report.md) · [Public records guide](PUBLIC_RECORDS.md) · [Source register](tools/sources.csv) · [Snapshot checker](tools/check_sources.py)
+- **Get the data.** [Search, download, clean and explain](DATA_STEPS.md) datasets from Statistics Canada, Open Alberta and Open Government Canada. The original file stays untouched, and a log records every change.
+- **Test the question.** [Plan the research](RESEARCH_DESIGN.md), look for evidence on both sides and [check whether the result holds up](ROBUSTNESS.md).
+- **Show the result.** Make charts in Python with a [shared visual style](DATA_VISUALIZATION_STYLE.md), then write a direct answer, a [full report](templates/research-report.md) or a [news analysis](NARRATIVE_STYLE.md#choose-the-output).
+- **Check before release.** Recalculate the registered claims and [stop the release](#release-checks) if one is wrong or a reviewed file has changed.
+
+For large tasks, the harness tells your agent when to [use subagents](SUBAGENTS.md) and how to check what they return.
+
+## What it doesn't do
+
+- It isn't an app. You need an AI agent that can read files and run commands, or you can run the tools yourself.
+- The data tools read CSV, TSV, Excel and zip files. They don't extract tables from PDFs.
+- Its checks can't prove that a sentence is true or explain why a number changed. A person still compares the writing with the evidence and decides what to publish.
+
+## Start in five minutes
+
+You need Git, Python 3.11 or newer and an internet connection. This example finds out how much Alberta's population grew from 2015 to 2025.
+
+1. Get the harness and install what it needs. On Windows, activate with `.venv\Scripts\activate` instead.
+
+    ```sh
+    git clone https://github.com/casruta/data-harness.git
+    cd data-harness
+    python3 -m venv .venv
+    . .venv/bin/activate
+    python -m pip install -r tools/test-requirements.txt
+    ```
+
+2. Download the population table from Statistics Canada. The command prints where it saved the file.
+
+    ```sh
+    python tools/dataset.py download 17-10-0005-01
+    ```
+
+3. Keep the Alberta totals for those years. If your shell doesn't expand the `*`, use the path from step 2.
+
+    ```sh
+    python tools/dataset.py clean evidence/raw/*/17100005-eng.zip \
+      --output data/population --where GEO=Alberta --where "Gender=Total - gender" \
+      --where "Age group=All ages" --between REF_DATE 2015 2025 --key REF_DATE
+    ```
+
+4. Ask what the data says.
+
+    ```sh
+    python tools/dataset.py explain data/population --value value --period ref_date --group geo
+    ```
+
+The findings begin with the comparison below. Statistics Canada revises its estimates, so your figures may differ slightly.
+
+> **Alberta:** 4,150,147 Persons in 2015 and 5,024,631 Persons in 2025, an increase of 874,484 Persons (21.1%).
+
+To have your agent do the work, open the `data-harness` folder in it and ask a question of your own:
+
+> Follow DATA_STEPS.md. Find official data on average rent in Alberta, download and clean it, and explain what it shows and what it can't show.
+
+When you're ready to use the harness in your own work, [add it to your project](#use-in-a-project).
+
+## Find a guide
+
+- **Research:** [research design](RESEARCH_DESIGN.md), [public records](PUBLIC_RECORDS.md), [source register](tools/sources.csv) and [snapshot checker](tools/check_sources.py)
+- **Charts and reports:** [visual style](DATA_VISUALIZATION_STYLE.md), [report template](templates/research-report.md) and [GitHub README reports](data-analysis-harness.md#github-readme-report)
+- **Writing:** [plain language](PLAIN_LANGUAGE.md) and [editorial rules](data-analysis-harness.md#writing-and-editorial-style)
+
+The rest of this page covers each part in more detail.
 
 ## Research answer and optional publication formats
 
