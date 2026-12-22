@@ -31,6 +31,10 @@ revised,r
 
 Note ID,Note
 1,"Estimates are for July 1."
+2,"The category "Men+", which includes boys, has
+no break. See <a href="https://www.statcan.gc.ca/x">the guide</a>."
+
+"Correction ID","Correction Date","Correction Note"
 '''
 
 
@@ -202,6 +206,17 @@ class CleanTests(DatasetTests):
         self.assertEqual(rows, [{'area': 'AB', 'area_2': 'x', 'total': '1'}])
         self.assertEqual((log['rows_read'], log['rows_written']), (2, 1))
 
+    def test_range_of_periods(self):
+        text = 'month,v\n2014-12,1\n2015-01,2\n2016-12,3\n2017-01,4\n'
+        log, rows = self.clean_text(text, between=['month', '2015', '2016'])
+        self.assertEqual(([r['v'] for r in rows], log['check']), (['2', '3'], []))
+        log, rows = self.clean_text(text, between=['month', '2016-06', '2020'])
+        self.assertEqual([r['v'] for r in rows], ['3', '4'])
+        self.assertIn('these rows cover 2016-12 to 2017-01', log['check'][0])
+        for low, high in (('2016', '2015'), ('2018', '2019'), ('soon', '2019'), ('2015-01-01', '2016')):
+            with self.subTest(low=low), self.assertRaises(DataError):
+                self.clean_text(text, between=['month', low, high])
+
     def test_footnote_row_stops_cleaning(self):
         with self.assertRaisesRegex(DataError, 'line 3'):
             self.clean_text('a,b\n1,2\nSource: Alberta\n')
@@ -267,6 +282,12 @@ class ExplainTests(DatasetTests):
             self.assertIn(expected, text)
         self.assertIn('1.10', (self.root / 'clean/data.csv').read_text())
 
+    def test_keeps_notes_with_stray_quotes(self):
+        text = explain(self.statcan())
+        self.assertIn('2. The category "Men+", which includes boys, has no break. '
+                      'See the guide (https://www.statcan.gc.ca/x).\n', text)
+        self.assertNotIn('Correction', text)
+
     def test_compares_first_and_last(self):
         text = explain(self.statcan(), value='value', period='ref_date', group=['geo'])
         self.assertIn('**Alberta:** 4,000 Persons in 2021 and 4,500 Persons in 2022, '
@@ -280,6 +301,12 @@ class ExplainTests(DatasetTests):
         self.assertIn('an increase of 2 percentage points.', text)
         self.clean_text('year,n\n2021,0\n2022,7\n')
         self.assertIn('no percent change', explain(self.root / 'clean', value='n', period='year'))
+
+    def test_index_units_read_as_points(self):
+        self.clean_text('year,uom,n\n2021,2002=100,120\n2022,2002=100,150\n')
+        text = explain(self.root / 'clean', value='n', period='year')
+        self.assertIn('an increase of 30 index points (25.0%).', text)
+        self.assertIn('The index is set so that 2002=100.', text)
 
     def test_refuses_ambiguous_comparisons(self):
         folder = self.statcan()

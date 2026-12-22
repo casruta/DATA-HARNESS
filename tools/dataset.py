@@ -5,6 +5,7 @@ The original download is never edited. Cleaning writes a new CSV and a log of ev
 import argparse
 import csv
 import hashlib
+import html
 import io
 import json
 import re
@@ -358,7 +359,7 @@ def parse_number(text, decimal_comma=False):
 
 
 def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=None, delimiter=None,
-          where=(), columns=(), key=(), years_to_rows=False, drop_duplicates=False,
+          where=(), between=None, columns=(), key=(), years_to_rows=False, drop_duplicates=False,
           decimal_comma=False):
     """Write data.csv and cleaning.json. Fix only what has one reading and flag the rest."""
     rows, how = load(source, member=member, sheet=sheet, delimiter=delimiter)
@@ -418,6 +419,26 @@ def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=Non
         if not body:
             raise DataError(f'No rows have {condition}')
         changes.append(f'Kept the {len(body)} rows where {names[at]} is "{value}".')
+    if between:
+        at = index(between[0])
+        low, high = (bound.replace('/', '-') for bound in between[1:])
+        dates = [row[at].replace('/', '-') for row in body]
+        if not all(PERIOD.fullmatch(d) for d in [low, high, *dates]):
+            raise DataError(f'--between needs dates such as 2015, 2015-03 or 2015-16, and {names[at]} must hold only dates')
+        if min(map(len, dates)) < max(len(low), len(high)):
+            raise DataError(f'{names[at]} is less precise than the range. Use dates like {dates[0]}.')
+        if low > high:
+            raise DataError(f'The range starts after it ends: {low} to {high}')
+        # Comparing the first characters lets 2025 cover every month of 2025.
+        inside = [low <= d[:len(low)] and d[:len(high)] <= high for d in dates]
+        body = [row for row, keep_row in zip(body, inside) if keep_row]
+        dates = [d for d, keep_row in zip(dates, inside) if keep_row]
+        if not body:
+            raise DataError(f'No rows have {names[at]} from {low} to {high}')
+        changes.append(f'Kept the {len(body)} rows where {names[at]} is from {low} to {high}.')
+        first, last = min(dates), max(dates)
+        if first[:len(low)] > low or last[:len(high)] < high:
+            flags.append(f'{names[at]}: you asked for {low} to {high}, but these rows cover {first} to {last}.')
     if not body:
         raise DataError('The file has column names but no data rows')
     keep = [index(c) for c in columns] or list(range(len(names)))
@@ -496,6 +517,7 @@ def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=Non
         writer.writerows(final)
     log = dict(source=str(source), source_sha256=digest(source), read_as=how,
                options=dict(header_row=header_row, last_row=last_row, where=list(where),
+                            between=list(between or []),
                             columns=list(columns), key=key_names, years_to_rows=years_to_rows, drop_duplicates=drop_duplicates,
                             decimal_comma=decimal_comma),
                rows_read=read, rows_written=len(final), columns=details,
@@ -506,6 +528,12 @@ def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=Non
 
 # Explain
 
+def plain(text):
+    """Turn a publisher's note into one line of text, keeping the address of each link."""
+    text = re.sub(r'(?is)<a\s[^>]*?href="?([^">\s]+)[^>]*>(.*?)</a>', r'\2 (\1)', text.replace('""', '"'))
+    return ' '.join(html.unescape(re.sub(r'</?[a-zA-Z][^>]*>', ' ', text)).split())
+
+
 def statcan_metadata(source):
     """Read the title, symbols and notes that Statistics Canada packs beside a full table."""
     if source.suffix.lower() != '.zip' or not source.is_file():
@@ -514,8 +542,13 @@ def statcan_metadata(source):
         names = [n for n in archive.namelist() if n.lower().endswith('metadata.csv')]
         if len(names) != 1:
             return {}
-        rows = list(csv.reader(io.StringIO(decode(archive.read(names[0]))[0], newline='')))
-    found, header = dict(symbols={}, notes=[]), []
+        text = decode(archive.read(names[0]))[0].replace('\r\n', '\n')
+    # Notes can hold quotation marks that break CSV rules, so read them up to the start of the next note.
+    text, _, notes = text.partition('Note ID')
+    notes = notes.partition('"Correction ID"')[0]
+    found, header = dict(symbols={}, notes=[plain(n) for n in re.findall(
+        r'(?ms)^\d+,"?(.*?)"?\s*(?=^\d+,"|\Z)', notes)]), []
+    rows = csv.reader(io.StringIO(text, newline=''))
     for row in rows:
         cells = [c.strip() for c in row]
         if not any(cells):
@@ -528,8 +561,6 @@ def statcan_metadata(source):
                 found['title'] = item['Cube Title']
             elif item.get('Symbol') and item.get('Description'):
                 found['symbols'][item['Symbol']] = item['Description']
-            elif item.get('Note ID') and item.get('Note'):
-                found['notes'].append(item['Note'])
     return found
 
 
@@ -622,8 +653,12 @@ def explain(folder, *, value=None, period=None, group=(), unit=None):
             unit = unit or {'$': 'dollars', '%': 'percent'}.get(info[value]['unit_mark'], '')
         percent = unit.strip().lower() in {'percent', 'percentage', '%', 'per cent'}
         scaled = f'{unit} ({scale})' if scale and scale.lower() != 'units' else unit
+        base = unit if re.fullmatch(r'\S+=100', unit) else ''
+        scaled = 'index points' if base else scaled
         out += ['', '## What the numbers show', '']
         out += [f'- {line}' for line in compare(rows, value, period, group, scaled, percent)]
+        if base:
+            out += ['', f'The index is set so that {base}.']
         out += ['', 'These sentences describe the numbers. They do not explain why the numbers changed.']
 
     out += ['', '## What each column holds', '',
@@ -661,7 +696,7 @@ def explain(folder, *, value=None, period=None, group=(), unit=None):
     out += [f'- {change}' for change in log['changes']] or ['- Nothing.']
     if meta.get('notes'):
         out += ['', '## Notes from the publisher', '']
-        out += [f'{n}. {re.sub(chr(10), " ", note)}' for n, note in enumerate(meta['notes'], 1)]
+        out += [f'{n}. {note}' for n, note in enumerate(meta['notes'], 1)]
     return '\n'.join(out) + '\n'
 
 
@@ -719,6 +754,8 @@ def parser():
     p.add_argument('source', type=Path, help='CSV, TSV, XLSX or zip file, or a download folder')
     p.add_argument('--output', type=Path, required=True, help='folder for data.csv and cleaning.json')
     p.add_argument('--where', action='append', default=[], metavar='COLUMN=VALUE', help='keep matching rows')
+    p.add_argument('--between', nargs=3, metavar=('COLUMN', 'FIRST', 'LAST'),
+                   help='keep a range of periods, including both ends, such as: REF_DATE 2015 2025')
     p.add_argument('--columns', nargs='+', default=[], help='keep only these columns')
     p.add_argument('--key', nargs='+', default=[], help='columns that should identify one row')
     p.add_argument('--years-to-rows', action='store_true', help='turn columns named 2023, 2024 and so on into rows')
