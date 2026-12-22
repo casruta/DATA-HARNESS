@@ -1,0 +1,72 @@
+{
+  "task": "Independent check: did Alberta's rent prices (CPI Rent) rise faster than its July 1 population from 2015 to 2025? Plus start-year and end-year checks, the All-items change and the break-even population.",
+  "status": "complete",
+  "summary": "Yes. From 2015 to 2025, Alberta's CPI Rent index rose 26.9% (134.0 to 170.0, 2002=100, annual average). Its July 1 population rose 21.1% (4,150,147 to 5,024,631). The gap is 5.8 percentage points. Formula: (end / start - 1) x 100. Rent rose more for every start year from 2010 to 2020 ending in 2025. Starting in 2015, population rose more for every end year from 2016 to 2023, and rent rose more only for 2024 and 2025, so the answer depends on the end year. All-items rose 28.8%, more than rent. The changes would be equal at a 2025 population of about 5,265,112, which is 240,481 (4.8%) above the estimate. No repeated rows, missing values or status flags in the rows used. Index rounding does not change any of the comparisons. I had not seen the analyst's answer.",
+  "findings": [
+    {
+      "claim": "Alberta's Rent index was 134.0 in 2015 (2002=100, annual average).",
+      "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+      "locator": "18100005.csv: GEO=Alberta, Products and product groups=Rent, UOM=2002=100, REF_DATE=2015",
+      "quote": "\"2015\",\"Alberta\",\"2021A000248\",\"Rent\",\"2002=100\",\"17\",\"units\",\"0\",\"v41694660\",\"23.81\",\"134.0\",\"\",\"\",\"\",\"1\""
+    },
+    {
+      "claim": "Alberta's Rent index was 170.0 in 2025, up 26.866% from 2015 (26.78% to 26.95% allowing for index rounding).",
+      "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+      "locator": "18100005.csv: GEO=Alberta, Products and product groups=Rent, UOM=2002=100, REF_DATE=2025",
+      "quote": "\"2025\",\"Alberta\",\"2021A000248\",\"Rent\",\"2002=100\",\"17\",\"units\",\"0\",\"v41694660\",\"23.81\",\"170.0\",\"\",\"\",\"\",\"1\""
+    },
+    {
+      "claim": "Alberta's population was 4,150,147 on July 1, 2015.",
+      "source": "evidence/raw/2026-12-22-fe0199629d63/17100005-eng.zip",
+      "locator": "17100005.csv: GEO=Alberta, Gender=Total - gender, Age group=All ages, REF_DATE=2015",
+      "quote": "\"2015\",\"Alberta\",\"2021A000248\",\"Total - gender\",\"All ages\",\"Persons\",\"249\",\"units\",\"0\",\"v469503\",\"10.1.1\",\"4150147\",\"\",\"\",\"\",\"0\""
+    },
+    {
+      "claim": "Alberta's population was 5,024,631 on July 1, 2025, up 21.071% from 2015.",
+      "source": "evidence/raw/2026-12-22-fe0199629d63/17100005-eng.zip",
+      "locator": "17100005.csv: GEO=Alberta, Gender=Total - gender, Age group=All ages, REF_DATE=2025",
+      "quote": "\"2025\",\"Alberta\",\"2021A000248\",\"Total - gender\",\"All ages\",\"Persons\",\"249\",\"units\",\"0\",\"v469503\",\"10.1.1\",\"5024631\",\"\",\"\",\"\",\"0\""
+    },
+    {
+      "claim": "Alberta's All-items index was 133.7 in 2015 (2002=100, annual average).",
+      "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+      "locator": "18100005.csv: GEO=Alberta, Products and product groups=All-items, UOM=2002=100, REF_DATE=2015",
+      "quote": "\"2015\",\"Alberta\",\"2021A000248\",\"All-items\",\"2002=100\",\"17\",\"units\",\"0\",\"v41694625\",\"23.2\",\"133.7\",\"\",\"\",\"\",\"1\""
+    },
+    {
+      "claim": "Alberta's All-items index was 172.2 in 2025, up 28.796% from 2015.",
+      "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+      "locator": "18100005.csv: GEO=Alberta, Products and product groups=All-items, UOM=2002=100, REF_DATE=2025",
+      "quote": "\"2025\",\"Alberta\",\"2021A000248\",\"All-items\",\"2002=100\",\"17\",\"units\",\"0\",\"v41694625\",\"23.2\",\"172.2\",\"\",\"\",\"\",\"1\""
+    },
+    {
+      "claim": "From 2015 to 2023, the Rent index rose 8.657% while population rose 12.961%, so population rose more. 2024 is the first end year in which rent rose more (22.239% against 18.111%).",
+      "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+      "locator": "18100005.csv: GEO=Alberta, Products and product groups=Rent, UOM=2002=100, REF_DATE=2023",
+      "quote": "\"2023\",\"Alberta\",\"2021A000248\",\"Rent\",\"2002=100\",\"17\",\"units\",\"0\",\"v41694660\",\"23.81\",\"145.6\",\"\",\"\",\"\",\"1\""
+    },
+    {
+      "claim": "Population estimates for 2024 and 2025 are updated postcensal, so they can still be revised.",
+      "source": "evidence/raw/2026-12-22-fe0199629d63/17100005-eng.zip",
+      "locator": "17100005_MetaData.csv, Note ID 2",
+      "quote": "Estimates are final intercensal up to 2020, final postcensal for 2021, 2022 and 2023, updated postcensal for 2024 and 2025, and preliminary postcensal for 2026."
+    },
+    {
+      "claim": "Statistics Canada changed how it estimates the CPI rent component from January 2019, inside the 2015 to 2025 period.",
+      "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+      "locator": "18100005_MetaData.csv, Note ID 32 (attached to Rent)",
+      "quote": "New approach for estimating the rent component (https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2019002-eng.htm) of the Consumer Price Index, beginning with the January 2019 CPI."
+    }
+  ],
+  "files": [
+    "work/check/check.py",
+    "work/check/headline.csv",
+    "work/check/by_start_year.csv",
+    "work/check/by_end_year.csv"
+  ],
+  "open_questions": [
+    "Should the finding state that the answer reverses for end years 2016 to 2023? Those results are in by_end_year.csv.",
+    "Should the finding mention the January 2019 change in the rent method (table note 32)? The files do not show how much it affects the 2015 to 2025 change.",
+    "The Rent index is an annual average and population is a July 1 count. I compared them as defined in the task."
+  ]
+}

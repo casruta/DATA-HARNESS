@@ -1,0 +1,205 @@
+[
+  {
+    "key": "rent-2015-2025",
+    "a": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2015,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2015",
+      "value": 134.0
+    },
+    "b": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2025,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2025",
+      "value": 170.0
+    }
+  },
+  {
+    "key": "population-2015-2025",
+    "a": {
+      "metric": "Population",
+      "unit": "persons",
+      "period_basis": "July 1 of each year",
+      "coverage": "all ages and genders",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2015,
+      "status": "observed",
+      "source": "data/population/data.csv, ref_date=2015",
+      "value": 4150147
+    },
+    "b": {
+      "metric": "Population",
+      "unit": "persons",
+      "period_basis": "July 1 of each year",
+      "coverage": "all ages and genders",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2025,
+      "status": "revised",
+      "source": "data/population/data.csv, ref_date=2025",
+      "value": 5024631
+    }
+  },
+  {
+    "key": "all-items-2015-2025",
+    "a": {
+      "metric": "All-items Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "all consumer products in the basket",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2015,
+      "status": "observed",
+      "source": "data/all-items/data.csv, ref_date=2015",
+      "value": 133.7
+    },
+    "b": {
+      "metric": "All-items Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "all consumer products in the basket",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2025,
+      "status": "observed",
+      "source": "data/all-items/data.csv, ref_date=2025",
+      "value": 172.2
+    }
+  },
+  {
+    "key": "rent-2015-2023",
+    "a": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2015,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2015",
+      "value": 134.0
+    },
+    "b": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2023,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2023",
+      "value": 145.6
+    }
+  },
+  {
+    "key": "population-2015-2023",
+    "a": {
+      "metric": "Population",
+      "unit": "persons",
+      "period_basis": "July 1 of each year",
+      "coverage": "all ages and genders",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2015,
+      "status": "observed",
+      "source": "data/population/data.csv, ref_date=2015",
+      "value": 4150147
+    },
+    "b": {
+      "metric": "Population",
+      "unit": "persons",
+      "period_basis": "July 1 of each year",
+      "coverage": "all ages and genders",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2023,
+      "status": "observed",
+      "source": "data/population/data.csv, ref_date=2023",
+      "value": 4688032
+    }
+  },
+  {
+    "key": "rent-2019-2025",
+    "a": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2019,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2019",
+      "value": 132.7
+    },
+    "b": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2025,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2025",
+      "value": 170.0
+    }
+  },
+  {
+    "key": "population-2019-2025",
+    "a": {
+      "metric": "Population",
+      "unit": "persons",
+      "period_basis": "July 1 of each year",
+      "coverage": "all ages and genders",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2019,
+      "status": "observed",
+      "source": "data/population/data.csv, ref_date=2019",
+      "value": 4355377
+    },
+    "b": {
+      "metric": "Population",
+      "unit": "persons",
+      "period_basis": "July 1 of each year",
+      "coverage": "all ages and genders",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2025,
+      "status": "revised",
+      "source": "data/population/data.csv, ref_date=2025",
+      "value": 5024631
+    }
+  }
+]

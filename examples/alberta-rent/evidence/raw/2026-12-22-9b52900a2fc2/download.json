@@ -1,0 +1,11 @@
+{
+  "url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100005-eng.zip",
+  "final_url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100005-eng.zip",
+  "file": "18100005-eng.zip",
+  "bytes": 1262462,
+  "sha256": "9b52900a2fc26b7e11ac22d819b3164678fe9a2a5ff241c5db085816a5fe8e0a",
+  "retrieved": "2026-12-22",
+  "retrieved_at": "2026-12-22T16:45:25+00:00",
+  "last_modified": "Mon, 19 Jan 2026 13:30:55 GMT",
+  "content_type": "application/zip"
+}

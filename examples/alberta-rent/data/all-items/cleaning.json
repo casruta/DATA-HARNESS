@@ -1,0 +1,149 @@
+{
+  "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+  "source_sha256": "9b52900a2fc26b7e11ac22d819b3164678fe9a2a5ff241c5db085816a5fe8e0a",
+  "read_as": {
+    "member": "18100005.csv",
+    "encoding": "utf-8",
+    "delimiter": ","
+  },
+  "options": {
+    "header_row": 1,
+    "last_row": null,
+    "where": [
+      "GEO=Alberta",
+      "Products and product groups=All-items",
+      "UOM=2002=100"
+    ],
+    "between": [
+      "REF_DATE",
+      "2010",
+      "2025"
+    ],
+    "columns": [],
+    "key": [
+      "ref_date",
+      "geo",
+      "products_and_product_groups"
+    ],
+    "years_to_rows": false,
+    "drop_duplicates": false,
+    "decimal_comma": false
+  },
+  "rows_read": 94195,
+  "rows_written": 16,
+  "columns": [
+    {
+      "name": "ref_date",
+      "original": "REF_DATE",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "geo",
+      "original": "GEO",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "dguid",
+      "original": "DGUID",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "products_and_product_groups",
+      "original": "Products and product groups",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "uom",
+      "original": "UOM",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "uom_id",
+      "original": "UOM_ID",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "scalar_factor",
+      "original": "SCALAR_FACTOR",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "scalar_id",
+      "original": "SCALAR_ID",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "vector",
+      "original": "VECTOR",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "coordinate",
+      "original": "COORDINATE",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "value",
+      "original": "VALUE",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "status",
+      "original": "STATUS",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "symbol",
+      "original": "SYMBOL",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "terminated",
+      "original": "TERMINATED",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "decimals",
+      "original": "DECIMALS",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    }
+  ],
+  "changes": [
+    "Kept the 6271 rows where geo is \"Alberta\".",
+    "Kept the 47 rows where products_and_product_groups is \"All-items\".",
+    "Kept the 47 rows where uom is \"2002=100\".",
+    "Kept the 16 rows where ref_date is from 2010 to 2025."
+  ],
+  "check": [],
+  "output_sha256": "3c5371b7cd9289970d82afe54a814caa5353e2761f1736b8c8a0d9a4b630c985"
+}

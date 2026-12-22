@@ -1,0 +1,17 @@
+ref_date,geo,dguid,gender,age_group,uom,uom_id,scalar_factor,scalar_id,vector,coordinate,value,status,symbol,terminated,decimals
+2010,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,3732104,,,,0
+2011,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,3787705,,,,0
+2012,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,3871947,,,,0
+2013,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,3978532,,,,0
+2014,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4081271,,,,0
+2015,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4150147,,,,0
+2016,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4195427,,,,0
+2017,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4237310,,,,0
+2018,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4292556,,,,0
+2019,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4355377,,,,0
+2020,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4407495,,,,0
+2021,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4431531,,,,0
+2022,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4513589,,,,0
+2023,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4688032,,,,0
+2024,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4901795,,,,0
+2025,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,5024631,,,,0

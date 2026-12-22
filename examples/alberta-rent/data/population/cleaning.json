@@ -1,0 +1,155 @@
+{
+  "source": "evidence/raw/2026-12-22-fe0199629d63/17100005-eng.zip",
+  "source_sha256": "fe0199629d63a98b410d8a2a9300a1a94fe7f575d55f7dd99f27d49993ad45b9",
+  "read_as": {
+    "member": "17100005.csv",
+    "encoding": "utf-8",
+    "delimiter": ","
+  },
+  "options": {
+    "header_row": 1,
+    "last_row": null,
+    "where": [
+      "GEO=Alberta",
+      "Gender=Total - gender",
+      "Age group=All ages"
+    ],
+    "between": [
+      "REF_DATE",
+      "2010",
+      "2025"
+    ],
+    "columns": [],
+    "key": [
+      "ref_date",
+      "geo"
+    ],
+    "years_to_rows": false,
+    "drop_duplicates": false,
+    "decimal_comma": false
+  },
+  "rows_read": 308448,
+  "rows_written": 16,
+  "columns": [
+    {
+      "name": "ref_date",
+      "original": "REF_DATE",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "geo",
+      "original": "GEO",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "dguid",
+      "original": "DGUID",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "gender",
+      "original": "Gender",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "age_group",
+      "original": "Age group",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "uom",
+      "original": "UOM",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "uom_id",
+      "original": "UOM_ID",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "scalar_factor",
+      "original": "SCALAR_FACTOR",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "scalar_id",
+      "original": "SCALAR_ID",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "vector",
+      "original": "VECTOR",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "coordinate",
+      "original": "COORDINATE",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "value",
+      "original": "VALUE",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "status",
+      "original": "STATUS",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "symbol",
+      "original": "SYMBOL",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "terminated",
+      "original": "TERMINATED",
+      "type": "text",
+      "symbols": {},
+      "unit_mark": ""
+    },
+    {
+      "name": "decimals",
+      "original": "DECIMALS",
+      "type": "number",
+      "symbols": {},
+      "unit_mark": ""
+    }
+  ],
+  "changes": [
+    "Kept the 22572 rows where geo is \"Alberta\".",
+    "Kept the 7524 rows where gender is \"Total - gender\".",
+    "Kept the 56 rows where age_group is \"All ages\".",
+    "Kept the 16 rows where ref_date is from 2010 to 2025."
+  ],
+  "check": [],
+  "output_sha256": "4f3e70090531ec40976e17b3a28c3a59c4030858a8ad0c2d7fda9d8ad2ac0f61"
+}
