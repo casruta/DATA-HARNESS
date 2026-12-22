@@ -1,11 +1,13 @@
 import csv
 import io
+import json
 import tempfile
 import unittest
 import zipfile
 from contextlib import redirect_stdout
 from email.message import Message
 from pathlib import Path
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 import dataset
@@ -97,6 +99,19 @@ class DownloadTests(DatasetTests):
                 self.fetch(**case)
         self.assertEqual(list((self.root / 'evidence/raw').iterdir()), [])
 
+    def test_retries_only_server_errors(self):
+        def error(code):
+            return HTTPError('https://open.alberta.ca/t.csv', code, 'Error', {}, None)
+        for replies, calls in (([error(500), 'page'], 2), ([error(500)] * 3, 3), ([error(404)], 1)):
+            with patch.object(dataset, 'build_opener') as opener, patch.object(dataset.time, 'sleep'):
+                opener.return_value.open.side_effect = replies
+                if replies[-1] == 'page':
+                    self.assertEqual(dataset.open_url('https://open.alberta.ca/t.csv'), 'page')
+                else:
+                    with self.assertRaises(HTTPError):
+                        dataset.open_url('https://open.alberta.ca/t.csv')
+                self.assertEqual(opener.return_value.open.call_count, calls)
+
     def test_redirect_must_stay_on_https(self):
         with self.assertRaises(DataError):
             dataset.HttpsOnly().redirect_request(None, None, 302, '', {}, 'http://example.com/')
@@ -104,6 +119,59 @@ class DownloadTests(DatasetTests):
     def test_file_name_stays_in_its_folder(self):
         folder, _ = self.fetch(b'a\n1\n', source='https://open.alberta.ca/x/..%2F..%2Fup.csv')
         self.assertEqual(sorted(p.name for p in folder.iterdir()), ['download.json', 'up.csv'])
+
+
+class SearchTests(DatasetTests):
+    def answer(self, url):
+        def cube(number, title, archived='2'):
+            return dict(productId=number, cubeTitleEn=title, archived=archived, releaseTime='2026-01-01T00',
+                        cubeStartDate='2020-01-01', cubeEndDate='2025-01-01')
+
+        def package(title, *links, **other):
+            return dict(title=title, metadata_modified='2026-02-01', organization=dict(title='Housing'),
+                        resources=[dict(format=k, url=u) for k, u in links], **other)
+        shared = ('CSV', 'https://open.alberta.ca/shared.csv')
+        if url == dataset.STATCAN_LIST:
+            data = [cube(46100092, 'Asking rent prices'), cube(18100121, 'Farm rent', '1'), cube(17100005, 'Births')]
+        else:
+            federal = [package('Average rent', shared, jurisdiction='federal'),
+                       package('Rent in Ontario', ('CSV', 'https://o.ca/r.csv'), jurisdiction='provincial')]
+            local = [package('Rents by town', shared), package('Rent report', ('PDF', 'https://open.alberta.ca/r.pdf')),
+                     package('Rental costs', ('XLSX', 'https://open.alberta.ca/Rent Costs.xlsx'))]
+            data = dict(result=dict(results=federal if url.startswith(dataset.OPEN_CANADA) else local))
+        return Response(json.dumps(data).encode(), url)
+
+    def test_ranks_and_filters_matches(self):
+        with patch.object(dataset, 'open_url', self.answer):
+            items, total, failed = dataset.search('Alberta rents data')
+        titles = [i['title'] for i in items]
+        self.assertEqual(set(titles), {'Asking rent prices', 'Farm rent', 'Rents by town', 'Rental costs'})
+        self.assertEqual((titles[-1], total, failed), ('Farm rent', 4, []))
+        text = dataset.show_results(items, total, failed)
+        self.assertIn('download 46-10-0092', text)
+        self.assertIn('Rent%20Costs.xlsx', text)
+
+    def test_reports_a_catalogue_that_fails(self):
+        def partial(url):
+            if url.startswith(dataset.OPEN_ALBERTA):
+                raise OSError('offline')
+            return self.answer(url)
+        with patch.object(dataset, 'open_url', partial):
+            self.assertIn('Not searched: Open Alberta', dataset.show_results(*dataset.search('rent')))
+        with patch.object(dataset, 'open_url', side_effect=OSError('offline')), \
+                self.assertRaisesRegex(DataError, 'No catalogue answered'):
+            dataset.search('rent')
+
+    def test_needs_a_topic(self):
+        with self.assertRaisesRegex(DataError, 'Name a topic'):
+            dataset.search('Alberta data')
+
+    def test_names_files_from_headers(self):
+        url = 'https://open.alberta.ca/export/Average Rent/csvs'
+        folder, _ = self.fetch(b'a\n1\n', source=url, headers={'Content-Type': 'text/csv'})
+        self.assertTrue((folder / 'csvs.csv').is_file())
+        folder, _ = self.fetch(b'a\n2\n', source=url, headers={'Content-Disposition': 'attachment; filename="../r.csv"'})
+        self.assertTrue((folder / 'r.csv').is_file())
 
 
 class CleanTests(DatasetTests):

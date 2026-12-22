@@ -32,7 +32,7 @@ For every research task, follow [the tool-selection guide](TOOL_SELECTION.md). U
 
 Use the [research plan](RESEARCH_DESIGN.md#define-the-question) to choose the comparison. Apply the [statistical reporting standard](STATISTICAL_REPORTING.md) before choosing a chart or headline.
 
-- When asked to get, tidy or explain data, follow the [data steps](DATA_STEPS.md). Run only the steps the request needs.
+- When asked to find, get, tidy or explain data, follow the [data steps](DATA_STEPS.md). Run only the steps the request needs.
 - For long records, several datasets or an independent check, follow the [subagent guide](SUBAGENTS.md). Do small tasks directly.
 - Follow the [public records guide](PUBLIC_RECORDS.md) to register sources, check comparability and reproduce headline calculations. Run its offline checker for local snapshots.
 - Identify the decision or question, audience, and requested output. Ask only for missing details that would materially change the result.
