@@ -2,7 +2,7 @@
 
 A reusable workflow for turning official government data into reproducible findings, clear charts and readable reports.
 
-When asked, it can [download, clean and explain a dataset](DATA_STEPS.md). Each step runs on its own.
+When asked, it can [download, clean and explain a dataset](DATA_STEPS.md). Each step runs on its own. For large tasks, it tells your AI agent when to [hand work to subagents](SUBAGENTS.md) and how to check what they return.
 
 The harness also covers evidence review, presentation choices, analysis, editorial style and publication checks. Its sourcing rules focus on Government of Canada and Government of Alberta data.
 
@@ -33,6 +33,7 @@ Check the English outline with `python -B docs/tools/check_structure.py README.m
 | Article question | [Confirm the question](RESEARCH_DESIGN.md#confirm-the-article-question) before work begins. Invite the user to suggest a focus, purpose and claim to test. Use their answers directly. |
 | Research design | [Plan the investigation](RESEARCH_DESIGN.md) before choosing tools or inspecting results. Define the question, scope, competing explanations and evidence that would change the answer. |
 | Data, if asked | [Download, clean or explain](DATA_STEPS.md) a dataset. Keep the original file and a log of every change. |
+| Large tasks | [Give long reading and separate datasets to subagents](SUBAGENTS.md). Do small tasks directly. |
 | Evidence | Record sources, periods, units, coverage, exclusions and data status. Seek evidence for and against each explanation. |
 | Presentation | Create figures in Python using the [Velocity White Papers style](DATA_VISUALIZATION_STYLE.md) for every analysis, including exploration. |
 | Analysis and output | Keep the full report, visuals, data and methods together. Link the supporting records from a narrative article. |
@@ -59,13 +60,14 @@ Draft research articles [one section at a time](WRITING_GUIDE.md#draft-by-sectio
 
     ```sh
     mkdir -p "${DEST:?Set DEST to the target docs directory}"
-    cp -R data-analysis-harness.md DATA_STEPS.md RESEARCH_DESIGN.md WRITING_GUIDE.md NARRATIVE_STYLE.md COHERENCE.md CITATION_STYLE.md LEXICON.md SEMANTIC_REVIEW.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
+    cp -R data-analysis-harness.md DATA_STEPS.md SUBAGENTS.md RESEARCH_DESIGN.md WRITING_GUIDE.md NARRATIVE_STYLE.md COHERENCE.md CITATION_STYLE.md LEXICON.md SEMANTIC_REVIEW.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
     python -m pip install -r "$DEST/tools/test-requirements.txt"
     python -B "$DEST/tools/check_release.py"
     ```
 
 2. Add the following instruction to the project's root `AGENTS.md`.
-3. Record the project's source paths, approved scope, build commands and review requirements in its local instructions.
+3. If your AI tool supports subagents, [copy the agent files](SUBAGENTS.md#set-up-the-agents).
+4. Record the project's source paths, approved scope, build commands and review requirements in its local instructions.
 
 ```markdown
 ## Data analysis
@@ -79,6 +81,7 @@ Use the [writing guide](docs/WRITING_GUIDE.md) with this project’s question, m
 Draft and revise [one section at a time](docs/WRITING_GUIDE.md#draft-by-section), then record it with the [composition workflow](docs/templates/research/COMPOSITION.md). Introduce unfamiliar names at first use.
 Record the plan in the project's research notes before [tool selection](docs/TOOL_SELECTION.md).
 When asked to get, tidy or explain data, follow [the data steps](docs/DATA_STEPS.md).
+Before opening a long record, or working on two or more datasets, follow [the subagent guide](docs/SUBAGENTS.md).
 Apply the [public records guide](docs/PUBLIC_RECORDS.md). Use the project-specific scope, source paths,
 build commands and review requirements documented in this repository.
 Create figures in Python by default, including during exploration. Use the Velocity White Papers theme for every graphic. Align bar values below categories or in a right-hand column.
@@ -141,6 +144,7 @@ The source attribution, pinned revision and MIT notice appear alongside the copi
 | --- | --- |
 | [data-analysis-harness.md](data-analysis-harness.md) | Complete portable workflow, GitHub report requirements, and Velocity editorial rules |
 | [DATA_STEPS.md](DATA_STEPS.md) | Download, clean, explain and register a dataset with [tools/dataset.py](tools/dataset.py) |
+| [SUBAGENTS.md](SUBAGENTS.md) | Decide when to use subagents, what to give them and how to [check their handoffs](tools/check_handoff.py) |
 | [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) | Plan the investigation, test alternative explanations and record confidence in each claim |
 | [templates/research-report.md](templates/research-report.md) | Draft a complete report from the opening question through the conclusion |
 | [DATA_VISUALIZATION_STYLE.md](DATA_VISUALIZATION_STYLE.md) | Main visual style reference for chart fonts, colours, layout, tables, and exports |
