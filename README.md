@@ -59,6 +59,7 @@ Draft research articles [one section at a time](WRITING_GUIDE.md#draft-by-sectio
     cp -R data-analysis-harness.md RESEARCH_DESIGN.md WRITING_GUIDE.md NARRATIVE_STYLE.md COHERENCE.md CITATION_STYLE.md LEXICON.md SEMANTIC_REVIEW.md DATA_VISUALIZATION_STYLE.md TOOL_SELECTION.md PUBLIC_RECORDS.md STATISTICAL_REPORTING.md PLAIN_LANGUAGE.md AGENT_WORKFLOW.md CRITICAL_REVIEW.md ROBUSTNESS.md styles tools benchmarks templates schemas "$DEST/"
     python -m pip install -r "$DEST/tools/test-requirements.txt"
     python -B "$DEST/tools/check_release.py"
+    cp LICENSE "$DEST/DATA-HARNESS-LICENSE"
     ```
 
 2. Add the following instruction to the project's root `AGENTS.md`.
@@ -154,3 +155,9 @@ The workflow was developed in the Alberta population and education spending proj
 [Selection guide](TOOL_SELECTION.md) · [Candidate registry](tools/registry.yml) · [Pilot plan and next steps](benchmarks/README.md)
 
 Agents select tools for the question and source format, record acceptance criteria, and escalate after observed gaps. Registry candidates require project benchmarks before becoming validated defaults.
+
+## Licence
+
+You can use, change and share the harness under the [MIT licence](LICENSE). Keep the copyright and permission notice with any copy. The adoption command saves it as `DATA-HARNESS-LICENSE`, so it doesn't replace your project's own licence.
+
+The copied Velocity editorial sections belong to the Government of Alberta and keep [their own MIT notice](data-analysis-harness.md#writing-and-editorial-style). Government data isn't covered by the harness licence. Follow the terms of the publisher that released it.
