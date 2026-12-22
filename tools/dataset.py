@@ -24,7 +24,7 @@ from check_sources import FIELDS, check as check_register
 
 STATCAN = 'https://www150.statcan.gc.ca/n1/tbl/csv/{}-eng.zip'
 # Symbols that agencies print in place of a number. None of them means zero.
-MISSING = {'..', '...', 'x', 'f', 'n/a', 'na', 'n.a.', '-', '−', '–', '—', 'null', '*'}
+MISSING = {'..', '...', 'x', 'f', 'n/a', 'na', 'n.a.', '-', '--', '−', '–', '—', 'null', '*'}
 NUMBER = re.compile(r'[+-]?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?')
 PERIOD = re.compile(r'\d{4}([-/]\d{2}([-/]\d{2})?|[-/]\d{4})?')
 
@@ -223,7 +223,8 @@ def parse_number(text, decimal_comma=False):
 
 
 def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=None, delimiter=None,
-          where=(), columns=(), key=(), drop_duplicates=False, decimal_comma=False):
+          where=(), columns=(), key=(), years_to_rows=False, drop_duplicates=False,
+          decimal_comma=False):
     """Write data.csv and cleaning.json. Fix only what has one reading and flag the rest."""
     rows, how = load(source, member=member, sheet=sheet, delimiter=delimiter)
     if not 1 <= header_row <= len(rows):
@@ -234,7 +235,7 @@ def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=Non
     if not original:
         raise DataError(f'Row {header_row} is empty. Give the row of column names with --header-row.')
     names, changes, flags = snake(original), [], []
-    body, blank, trimmed = [], 0, 0
+    body, notes, blank, trimmed = [], [], 0, 0
     for line, cells in rows[header_row:last_row]:
         stripped = [c.strip() for c in cells]
         while len(stripped) > len(names) and not stripped[-1]:
@@ -246,11 +247,26 @@ def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=Non
             raise DataError(f'{source.name}, line {line}: {len(stripped)} cells under {len(names)} column '
                             'names. Set --header-row, or leave out footnotes with --last-row.')
         trimmed += sum(a != b for a, b in zip(cells, stripped))
+        if len(names) > 2 and sum(map(bool, stripped)) == 1 and parse_number(max(stripped)) is None:
+            notes.append(line)
         body.append(stripped)
     if blank:
         changes.append(f'Removed {blank} blank rows.')
     if trimmed:
         changes.append(f'Removed spaces around the text in {trimmed} cells.')
+    if notes:
+        flags.append(f'Row numbers {", ".join(map(str, notes[:5]))}{" and others" if len(notes) > 5 else ""} have text in '
+                     'one cell only. They may be headings or footnotes. Leave out footnotes with --last-row.')
+    read = len(body)
+    if years_to_rows:
+        years = [i for i, label in enumerate(original) if PERIOD.fullmatch(label)]
+        if not years:
+            raise DataError('No column is named after a year or date, so --years-to-rows has nothing to move')
+        fixed = [i for i in range(len(names)) if i not in years]
+        body = [[*(row[i] for i in fixed), original[y], row[y]] for row in body for y in years]
+        original = [*(original[i] for i in fixed), 'Period', 'Value']
+        names = snake(original)
+        changes.append(f'Turned {len(years)} year columns into rows, in {names[-2]} and {names[-1]}.')
 
     def index(name):
         for options in (original, names):
@@ -258,7 +274,6 @@ def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=Non
                 return options.index(name)
         raise DataError(f'No single column named {name}. Choose from: {", ".join(names)}')
 
-    read = len(body)
     for condition in where:
         name, equals, value = condition.partition('=')
         if not equals:
@@ -321,6 +336,10 @@ def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=Non
                 reason = (f'some cells are not numbers, such as {", ".join(repr(w) for w in list(dict.fromkeys(words))[:3])}'
                           if words else 'the numbers carry different unit signs')
                 flags.append(f'{name}: left as text because {reason}.')
+            starred = {v for v in values if v.endswith('*') and v.lower() not in MISSING}
+            if starred:
+                flags.append(f'{name}: {len(starred)} names end in *, such as {min(starred)}. Look up the mark, '
+                             'because the same name without it counts as a different group.')
             table.append((name, values))
         details.append(info)
 
@@ -342,7 +361,7 @@ def clean(source, output, *, header_row=1, last_row=None, member=None, sheet=Non
         writer.writerows(final)
     log = dict(source=str(source), source_sha256=digest(source), read_as=how,
                options=dict(header_row=header_row, last_row=last_row, where=list(where),
-                            columns=list(columns), key=key_names, drop_duplicates=drop_duplicates,
+                            columns=list(columns), key=key_names, years_to_rows=years_to_rows, drop_duplicates=drop_duplicates,
                             decimal_comma=decimal_comma),
                rows_read=read, rows_written=len(final), columns=details,
                changes=changes, check=flags, output_sha256=digest(target))
@@ -366,8 +385,8 @@ def statcan_metadata(source):
         cells = [c.strip() for c in row]
         if not any(cells):
             header = []
-        elif not header:
-            header = cells
+        elif not header or header == ['Symbol Legend']:  # A title line sits above this section's names
+            header = [c for c in cells if c] if len([c for c in cells if c]) == 1 else cells
         else:
             item = dict(zip(header, cells))
             if item.get('Cube Title') and 'title' not in found:
@@ -563,6 +582,7 @@ def parser():
     p.add_argument('--where', action='append', default=[], metavar='COLUMN=VALUE', help='keep matching rows')
     p.add_argument('--columns', nargs='+', default=[], help='keep only these columns')
     p.add_argument('--key', nargs='+', default=[], help='columns that should identify one row')
+    p.add_argument('--years-to-rows', action='store_true', help='turn columns named 2023, 2024 and so on into rows')
     p.add_argument('--header-row', type=int, default=1, help='row that holds the column names')
     p.add_argument('--last-row', type=int, help='last row of data, to leave out footnotes')
     p.add_argument('--member', help='file to read inside a zip file')

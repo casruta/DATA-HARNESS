@@ -22,6 +22,7 @@ DATA = '''"REF_DATE","GEO","UOM","SCALAR_FACTOR","COORDINATE","VALUE","STATUS"
 METADATA = '''Cube Title,Product Id
 "Population estimates",17100005
 
+Symbol Legend
 Description,Symbol
 "suppressed to meet confidentiality",x
 revised,r
@@ -136,6 +137,20 @@ class CleanTests(DatasetTests):
     def test_footnote_row_stops_cleaning(self):
         with self.assertRaisesRegex(DataError, 'line 3'):
             self.clean_text('a,b\n1,2\nSource: Alberta\n')
+
+    def test_padded_footnotes_are_flagged(self):
+        log, _ = self.clean_text('Town,Units,Rate\nBanff,1,2\nBassano*,3,4\n* Few units,,\n')
+        self.assertIn('Row numbers 4 have text in one cell only', log['check'][0])
+        self.assertTrue(any('such as * Few' in f or 'Bassano*' in f for f in log['check']))
+
+    def test_years_to_rows(self):
+        text = 'Code,2023/2024,2024/2025\n10,5,--\n20,7,8\n'
+        log, rows = self.clean_text(text, years_to_rows=True, key=['code', 'period'])
+        self.assertEqual([(r['code'], r['period'], r['value']) for r in rows],
+                         [('10', '2023/2024', '5'), ('10', '2024/2025', ''),
+                          ('20', '2023/2024', '7'), ('20', '2024/2025', '8')])
+        self.assertEqual(log['rows_read'], 2)
+        self.assertIn('increase of 1 ', explain(self.root / 'clean', value='value', period='period', group=['code']))
 
     def test_duplicates_and_keys(self):
         text = 'year,v\n2021,1\n2021,1\n2021,2\n'

@@ -36,9 +36,9 @@ Cleaning accepts a download folder or a CSV, TSV, XLSX or zip file. It writes `d
 | --- | --- |
 | Column names, blank rows and stray spaces | Repeated rows, unless you add `--drop-duplicates` |
 | Thousands separators, brackets for negatives, and `$` or `%` signs | Columns that mix numbers with words or units |
-| Symbols such as `x` or `..` in number columns, which move to their own column | What those symbols mean, and blank cells |
+| Symbols such as `x`, `..` or `--` in number columns, which move to their own column | What those symbols mean, blank cells, names ending in `*`, and rows that look like footnotes |
 
-A blank cell never becomes zero. Use `--header-row` and `--last-row` for titles above the table and footnotes below it. The command stops when a row has the wrong number of cells. Statistics Canada values stay in the published scale, so check `scalar_factor` before you state a total. In Excel files, formulas use the last value that Excel saved.
+A blank cell never becomes zero. Use `--header-row` and `--last-row` for titles above the table and footnotes below it. If each year has its own column, add `--years-to-rows` so the years can be compared. The command stops when a row has the wrong number of cells. Statistics Canada values stay in the published scale, so check `scalar_factor` before you state a total. In Excel files, formulas use the last value that Excel saved.
 
 Read every line marked `Check` before using the data. Correct a value only with evidence from the source, and record the reason in the research notes.
 
