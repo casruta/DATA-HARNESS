@@ -17,3 +17,5 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r tools/test-requirements.txt
       - run: python -B tools/check_release.py
+      - run: python -B tools/check_sources.py examples/alberta-rent/evidence/sources.csv
+      - run: python -B tools/check_release.py examples/alberta-rent

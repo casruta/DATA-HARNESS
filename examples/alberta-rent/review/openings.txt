@@ -1,0 +1,18 @@
+5. Alberta's rents and its population have both grown quickly in recent years, so it is natural to ask which grew faster.
+7. The answer could depend on the years chosen, because rents and population need not rise at the same time.
+11. Alberta's rent prices rose faster than its population from 2015 to 2025, by 26.9% compared with 21.1%.
+12. Rent prices had risen less than population, measured from 2015, in every year up to and including 2023.
+13. Rent prices rose slightly less than consumer prices overall from 2015 to 2025, by 26.9% compared with 28.8%.
+17. The rent and population figures come from Statistics Canada.
+19. The rent index tracks the price of renting similar homes over time, and it is set so that 2002 equals 100.
+21. Each rent figure is an average for the calendar year, and each population figure is an estimate for July 1, the middle of that year.
+23. A 2019 change in how rent is estimated and possible revisions to the population figures limit how exact the comparison can be.
+29. Rent prices in Alberta grew more than population over the full decade.
+33. Rent prices in Alberta grew more than population from 2015 to 2025, but 2024 was the first year they were ahead.
+37. Almost all of the rise in rent prices came after 2021.
+39. The answer depends on the last year of the comparison, because population had grown more until rent prices overtook it in 2024.
+41. Changing the first year to any year from 2010 to 2020 does not change the answer.
+45. Rent prices rose slightly less than consumer prices overall from 2015 to 2025.
+49. Yes, Alberta's rent prices rose faster than its population from 2015 to 2025, by 26.9% compared with 21.1%.
+51. The comparison does not show why rent prices rose, and it does not test whether population growth raised them.
+53. Claude, an AI model, prepared this report as a worked example for the Data Analysis Harness.

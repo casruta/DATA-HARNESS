@@ -1,0 +1,39 @@
+{
+  "decisions": {
+    "population-2015-2025": {
+      "check vintage": "Statistics Canada labels the 2025 estimate updated postcensal, so it can still be revised. The report says so. The estimate would have to be 4.8% higher to reverse the 2015 to 2025 result."
+    },
+    "population-2019-2025": {
+      "check vintage": "Statistics Canada labels the 2025 estimate updated postcensal, so it can still be revised. The report says so. The estimate would have to be 4.8% higher to reverse the 2015 to 2025 result."
+    }
+  },
+  "reviewed_files": {
+    "README.md": "5db604e24dac2e0abe2e92544c6d4f39133b83575a2a31042ac70366b7c3df6b",
+    "headlines.txt": "53e69addc1d839c998fb85401ead7aacda7622a21c40ef93cff5eb642f0ccf5f",
+    "review/openings.txt": "d1a823749a54ae940d611a27939068cba5000bfa4ebde91314d7c635911c298f",
+    "review/reading.md": "13606e4ffea316d0eefb938d380b5aab4c3661e001ef8551885cb7e5f509657d",
+    "figures/rent-population.png": "30b6e347a223f2a8c4959444c6e70ce47e9f4794f5b58fbb850fa3b8416cb3cb",
+    "tables/growth-since-2015.csv": "12b14d0759b5be4e99ec57080d2fc591019ec3fcd1fb16366081bad19ce0824b",
+    "tables/by-start-year.csv": "04ec9ad28a8d41257fbe49a544f60fa045872f4e9c3911d86534c6bf31eabb29",
+    "tables/by-end-year.csv": "e62d5374a26e630aa93dcee11de7c1b24b84884344fb48fa656f581c9bd6f78b"
+  },
+  "editorial": {
+    "decision": "pass",
+    "report_sha256": "5db604e24dac2e0abe2e92544c6d4f39133b83575a2a31042ac70366b7c3df6b",
+    "record": "review/reading.md",
+    "point_first": {
+      "outline": "review/openings.txt",
+      "decision": "pass",
+      "reading": "Rent prices outgrew population over the decade, although they trailed through 2023 and almost all their rise came after 2021; they rose slightly less than consumer prices overall, and the cause is not shown."
+    },
+    "figures": {
+      "figures/rent-population.png": {
+        "subject": "Rent prices in Alberta grew more than population",
+        "comparison": "from 2015 to 2025",
+        "unit": "percentage change since 2015",
+        "data": "tables/growth-since-2015.csv",
+        "reading": "Rent prices ended 2025 further above their 2015 level than population did, after trailing population in every year from 2016 to 2023."
+      }
+    }
+  }
+}

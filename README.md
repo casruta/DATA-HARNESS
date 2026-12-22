@@ -208,6 +208,7 @@ The source attribution, pinned revision and MIT notice appear alongside the copi
 | [data-analysis-harness.md](data-analysis-harness.md) | Complete portable workflow, GitHub report requirements, and Velocity editorial rules |
 | [DATA_STEPS.md](DATA_STEPS.md) | Find, download, clean, explain and register a dataset with [tools/dataset.py](tools/dataset.py) |
 | [SUBAGENTS.md](SUBAGENTS.md) | Decide when to use subagents, what to give them and how to [check their handoffs](tools/check_handoff.py) |
+| [examples/alberta-rent](examples/alberta-rent/README.md) | See a finished report, with its original data, chart, agent handoffs and [review notes](examples/alberta-rent/review/reading.md) |
 | [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) | Plan the investigation, test alternative explanations and record confidence in each claim |
 | [templates/research-report.md](templates/research-report.md) | Draft a complete report from the opening question through the conclusion |
 | [DATA_VISUALIZATION_STYLE.md](DATA_VISUALIZATION_STYLE.md) | Main visual style reference for chart fonts, colours, layout, tables, and exports |

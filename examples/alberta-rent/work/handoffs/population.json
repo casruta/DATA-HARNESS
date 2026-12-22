@@ -1,0 +1,44 @@
+{
+  "task": "Clean and describe Statistics Canada table 17-10-0005-01 for Alberta, total gender, all ages, 2010 to 2025. Report the 2015 and 2025 rows and anything that affects comparing them, including preliminary years.",
+  "status": "complete",
+  "summary": "Statistics Canada estimates Alberta's population on July 1 at 4,150,147 persons in 2015 and 5,024,631 in 2025, an increase of 874,484 (21.1%). All 16 years from 2010 to 2025 are present, one row each, with no missing values or symbols. Cleaning only filtered rows and raised no checks. No year in this range is preliminary; the publisher gives that label only to 2026, which is outside the range. The two years still have different standing: 2015 is a final intercensal estimate and 2025 is an updated postcensal estimate, as is 2024. The status column is blank for every row, so this difference appears only in the publisher's notes. The gender concept replaced sex at birth from 2021, but the publisher says this causes no significant break in the trend.",
+  "findings": [
+    {
+      "claim": "Alberta's estimated population on July 1, 2015 was 4,150,147 persons.",
+      "source": "data/population/data.csv",
+      "locator": "ref_date=2015, geo=Alberta, gender=Total - gender, age_group=All ages",
+      "quote": "2015,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,4150147,,,,0"
+    },
+    {
+      "claim": "Alberta's estimated population on July 1, 2025 was 5,024,631 persons.",
+      "source": "data/population/data.csv",
+      "locator": "ref_date=2025, geo=Alberta, gender=Total - gender, age_group=All ages",
+      "quote": "2025,Alberta,2021A000248,Total - gender,All ages,Persons,249,units,0,v469503,10.1.1,5024631,,,,0"
+    },
+    {
+      "claim": "2015 is a final intercensal estimate and 2025 an updated postcensal one. In 2010 to 2025, 2010 to 2020 are final intercensal, 2021 to 2023 final postcensal, and 2024 and 2025 updated postcensal. None is preliminary; only 2026 is.",
+      "source": "evidence/raw/2026-12-22-fe0199629d63/17100005-eng.zip",
+      "locator": "17100005_MetaData.csv, note 2",
+      "quote": "Estimates are final intercensal up to 2020, final postcensal for 2021, 2022 and 2023, updated postcensal for 2024 and 2025, and preliminary postcensal for 2026."
+    },
+    {
+      "claim": "The 2015 and 2025 estimates use different methods: intercensal estimates use two consecutive censuses and postcensal estimates; postcensal estimates use the 2021 Census plus later growth components.",
+      "source": "evidence/raw/2026-12-22-fe0199629d63/17100005-eng.zip",
+      "locator": "17100005_MetaData.csv, note 1",
+      "quote": "Intercensal estimates are produced using counts from two consecutive censuses adjusted for CNU (including IERS) and postcensal estimates."
+    },
+    {
+      "claim": "Estimates before 2021 rest on sex at birth and later ones on gender. The publisher says this does not cause a significant break in the trend.",
+      "source": "evidence/raw/2026-12-22-fe0199629d63/17100005-eng.zip",
+      "locator": "17100005_MetaData.csv, note 8",
+      "quote": "Although gender and sex at birth are two different concepts, this change does not cause a significant break in the trend because the two concepts produce very similar distributions."
+    }
+  ],
+  "files": [
+    "data/population/data.csv",
+    "data/population/cleaning.json"
+  ],
+  "open_questions": [
+    "The download has no revision history and does not say when the 2025 estimate becomes final, or how much it could change. When citing the 2015 to 2025 change, the main agent should decide how to word the updated postcensal status of 2025."
+  ]
+}

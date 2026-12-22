@@ -1,0 +1,682 @@
+[
+  {
+    "id": "rent-2015-2025",
+    "metric": "Rent component of the Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "rented dwellings",
+    "period_basis": "annual average",
+    "years": [
+      2015,
+      2025
+    ],
+    "sources": [
+      "data/rent/data.csv, ref_date=2015",
+      "data/rent/data.csv, ref_date=2025"
+    ],
+    "observations": [
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2015,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2015",
+        "value": 134.0
+      },
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2025,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2025",
+        "value": 170.0
+      }
+    ],
+    "start": 134.0,
+    "end": 170.0,
+    "difference": 36.0,
+    "percent": 26.865671641791046,
+    "flags": [],
+    "headline": "Alberta, 2015–2025 | Rent component of the Consumer Price Index (index, 2002=100) +26.9%"
+  },
+  {
+    "id": "population-2015-2025",
+    "metric": "Population",
+    "geography": "Alberta",
+    "unit": "persons",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "all ages and genders",
+    "period_basis": "July 1 of each year",
+    "years": [
+      2015,
+      2025
+    ],
+    "sources": [
+      "data/population/data.csv, ref_date=2015",
+      "data/population/data.csv, ref_date=2025"
+    ],
+    "observations": [
+      {
+        "metric": "Population",
+        "unit": "persons",
+        "period_basis": "July 1 of each year",
+        "coverage": "all ages and genders",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2015,
+        "status": "observed",
+        "source": "data/population/data.csv, ref_date=2015",
+        "value": 4150147
+      },
+      {
+        "metric": "Population",
+        "unit": "persons",
+        "period_basis": "July 1 of each year",
+        "coverage": "all ages and genders",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2025,
+        "status": "revised",
+        "source": "data/population/data.csv, ref_date=2025",
+        "value": 5024631
+      }
+    ],
+    "start": 4150147.0,
+    "end": 5024631.0,
+    "difference": 874484.0,
+    "percent": 21.07115723852673,
+    "flags": [
+      "check vintage"
+    ],
+    "headline": "Alberta, 2015–2025 | Population (persons) +21.1%"
+  },
+  {
+    "id": "all-items-2015-2025",
+    "metric": "All-items Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "all consumer products in the basket",
+    "period_basis": "annual average",
+    "years": [
+      2015,
+      2025
+    ],
+    "sources": [
+      "data/all-items/data.csv, ref_date=2015",
+      "data/all-items/data.csv, ref_date=2025"
+    ],
+    "observations": [
+      {
+        "metric": "All-items Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "all consumer products in the basket",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2015,
+        "status": "observed",
+        "source": "data/all-items/data.csv, ref_date=2015",
+        "value": 133.7
+      },
+      {
+        "metric": "All-items Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "all consumer products in the basket",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2025,
+        "status": "observed",
+        "source": "data/all-items/data.csv, ref_date=2025",
+        "value": 172.2
+      }
+    ],
+    "start": 133.7,
+    "end": 172.2,
+    "difference": 38.5,
+    "percent": 28.79581151832461,
+    "flags": [],
+    "headline": "Alberta, 2015–2025 | All-items Consumer Price Index (index, 2002=100) +28.8%"
+  },
+  {
+    "id": "rent-2015-2023",
+    "metric": "Rent component of the Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "rented dwellings",
+    "period_basis": "annual average",
+    "years": [
+      2015,
+      2023
+    ],
+    "sources": [
+      "data/rent/data.csv, ref_date=2015",
+      "data/rent/data.csv, ref_date=2023"
+    ],
+    "observations": [
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2015,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2015",
+        "value": 134.0
+      },
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2023,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2023",
+        "value": 145.6
+      }
+    ],
+    "start": 134.0,
+    "end": 145.6,
+    "difference": 11.599999999999994,
+    "percent": 8.656716417910443,
+    "flags": [],
+    "headline": "Alberta, 2015–2023 | Rent component of the Consumer Price Index (index, 2002=100) +8.7%"
+  },
+  {
+    "id": "population-2015-2023",
+    "metric": "Population",
+    "geography": "Alberta",
+    "unit": "persons",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "all ages and genders",
+    "period_basis": "July 1 of each year",
+    "years": [
+      2015,
+      2023
+    ],
+    "sources": [
+      "data/population/data.csv, ref_date=2015",
+      "data/population/data.csv, ref_date=2023"
+    ],
+    "observations": [
+      {
+        "metric": "Population",
+        "unit": "persons",
+        "period_basis": "July 1 of each year",
+        "coverage": "all ages and genders",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2015,
+        "status": "observed",
+        "source": "data/population/data.csv, ref_date=2015",
+        "value": 4150147
+      },
+      {
+        "metric": "Population",
+        "unit": "persons",
+        "period_basis": "July 1 of each year",
+        "coverage": "all ages and genders",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2023,
+        "status": "observed",
+        "source": "data/population/data.csv, ref_date=2023",
+        "value": 4688032
+      }
+    ],
+    "start": 4150147.0,
+    "end": 4688032.0,
+    "difference": 537885.0,
+    "percent": 12.96062525014174,
+    "flags": [],
+    "headline": "Alberta, 2015–2023 | Population (persons) +13.0%"
+  },
+  {
+    "id": "rent-2019-2025",
+    "metric": "Rent component of the Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "rented dwellings",
+    "period_basis": "annual average",
+    "years": [
+      2019,
+      2025
+    ],
+    "sources": [
+      "data/rent/data.csv, ref_date=2019",
+      "data/rent/data.csv, ref_date=2025"
+    ],
+    "observations": [
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2019,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2019",
+        "value": 132.7
+      },
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2025,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2025",
+        "value": 170.0
+      }
+    ],
+    "start": 132.7,
+    "end": 170.0,
+    "difference": 37.30000000000001,
+    "percent": 28.108515448379816,
+    "flags": [],
+    "headline": "Alberta, 2019–2025 | Rent component of the Consumer Price Index (index, 2002=100) +28.1%"
+  },
+  {
+    "id": "population-2019-2025",
+    "metric": "Population",
+    "geography": "Alberta",
+    "unit": "persons",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "all ages and genders",
+    "period_basis": "July 1 of each year",
+    "years": [
+      2019,
+      2025
+    ],
+    "sources": [
+      "data/population/data.csv, ref_date=2019",
+      "data/population/data.csv, ref_date=2025"
+    ],
+    "observations": [
+      {
+        "metric": "Population",
+        "unit": "persons",
+        "period_basis": "July 1 of each year",
+        "coverage": "all ages and genders",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2019,
+        "status": "observed",
+        "source": "data/population/data.csv, ref_date=2019",
+        "value": 4355377
+      },
+      {
+        "metric": "Population",
+        "unit": "persons",
+        "period_basis": "July 1 of each year",
+        "coverage": "all ages and genders",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2025,
+        "status": "revised",
+        "source": "data/population/data.csv, ref_date=2025",
+        "value": 5024631
+      }
+    ],
+    "start": 4355377.0,
+    "end": 5024631.0,
+    "difference": 669254.0,
+    "percent": 15.366155444178542,
+    "flags": [
+      "check vintage"
+    ],
+    "headline": "Alberta, 2019–2025 | Population (persons) +15.4%"
+  },
+  {
+    "id": "rent-2015-2021",
+    "metric": "Rent component of the Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "rented dwellings",
+    "period_basis": "annual average",
+    "years": [
+      2015,
+      2021
+    ],
+    "sources": [
+      "data/rent/data.csv, ref_date=2015",
+      "data/rent/data.csv, ref_date=2021"
+    ],
+    "observations": [
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2015,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2015",
+        "value": 134.0
+      },
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2021,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2021",
+        "value": 134.8
+      }
+    ],
+    "start": 134.0,
+    "end": 134.8,
+    "difference": 0.8000000000000114,
+    "percent": 0.5970149253731428,
+    "flags": [],
+    "headline": "Alberta, 2015–2021 | Rent component of the Consumer Price Index (index, 2002=100) +0.6%"
+  },
+  {
+    "id": "rent-2015-2024",
+    "metric": "Rent component of the Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "rented dwellings",
+    "period_basis": "annual average",
+    "years": [
+      2015,
+      2024
+    ],
+    "sources": [
+      "data/rent/data.csv, ref_date=2015",
+      "data/rent/data.csv, ref_date=2024"
+    ],
+    "observations": [
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2015,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2015",
+        "value": 134.0
+      },
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2024,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2024",
+        "value": 163.8
+      }
+    ],
+    "start": 134.0,
+    "end": 163.8,
+    "difference": 29.80000000000001,
+    "percent": 22.23880597014926,
+    "flags": [],
+    "headline": "Alberta, 2015–2024 | Rent component of the Consumer Price Index (index, 2002=100) +22.2%"
+  },
+  {
+    "id": "rent-2021-2022",
+    "metric": "Rent component of the Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "rented dwellings",
+    "period_basis": "annual average",
+    "years": [
+      2021,
+      2022
+    ],
+    "sources": [
+      "data/rent/data.csv, ref_date=2021",
+      "data/rent/data.csv, ref_date=2022"
+    ],
+    "observations": [
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2021,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2021",
+        "value": 134.8
+      },
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2022,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2022",
+        "value": 137.6
+      }
+    ],
+    "start": 134.8,
+    "end": 137.6,
+    "difference": 2.799999999999983,
+    "percent": 2.0771513353115596,
+    "flags": [],
+    "headline": "Alberta, 2021–2022 | Rent component of the Consumer Price Index (index, 2002=100) +2.1%"
+  },
+  {
+    "id": "rent-2022-2023",
+    "metric": "Rent component of the Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "rented dwellings",
+    "period_basis": "annual average",
+    "years": [
+      2022,
+      2023
+    ],
+    "sources": [
+      "data/rent/data.csv, ref_date=2022",
+      "data/rent/data.csv, ref_date=2023"
+    ],
+    "observations": [
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2022,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2022",
+        "value": 137.6
+      },
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2023,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2023",
+        "value": 145.6
+      }
+    ],
+    "start": 137.6,
+    "end": 145.6,
+    "difference": 8.0,
+    "percent": 5.813953488372093,
+    "flags": [],
+    "headline": "Alberta, 2022–2023 | Rent component of the Consumer Price Index (index, 2002=100) +5.8%"
+  },
+  {
+    "id": "rent-2023-2024",
+    "metric": "Rent component of the Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "rented dwellings",
+    "period_basis": "annual average",
+    "years": [
+      2023,
+      2024
+    ],
+    "sources": [
+      "data/rent/data.csv, ref_date=2023",
+      "data/rent/data.csv, ref_date=2024"
+    ],
+    "observations": [
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2023,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2023",
+        "value": 145.6
+      },
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2024,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2024",
+        "value": 163.8
+      }
+    ],
+    "start": 145.6,
+    "end": 163.8,
+    "difference": 18.200000000000017,
+    "percent": 12.50000000000001,
+    "flags": [],
+    "headline": "Alberta, 2023–2024 | Rent component of the Consumer Price Index (index, 2002=100) +12.5%"
+  },
+  {
+    "id": "rent-2024-2025",
+    "metric": "Rent component of the Consumer Price Index",
+    "geography": "Alberta",
+    "unit": "index, 2002=100",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "rented dwellings",
+    "period_basis": "annual average",
+    "years": [
+      2024,
+      2025
+    ],
+    "sources": [
+      "data/rent/data.csv, ref_date=2024",
+      "data/rent/data.csv, ref_date=2025"
+    ],
+    "observations": [
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2024,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2024",
+        "value": 163.8
+      },
+      {
+        "metric": "Rent component of the Consumer Price Index",
+        "unit": "index, 2002=100",
+        "period_basis": "annual average",
+        "coverage": "rented dwellings",
+        "geography": "Alberta",
+        "denominator": "none",
+        "prices": "none",
+        "year": 2025,
+        "status": "observed",
+        "source": "data/rent/data.csv, ref_date=2025",
+        "value": 170.0
+      }
+    ],
+    "start": 163.8,
+    "end": 170.0,
+    "difference": 6.199999999999989,
+    "percent": 3.785103785103778,
+    "flags": [],
+    "headline": "Alberta, 2024–2025 | Rent component of the Consumer Price Index (index, 2002=100) +3.8%"
+  }
+]

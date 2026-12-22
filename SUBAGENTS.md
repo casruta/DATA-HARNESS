@@ -68,4 +68,6 @@ mkdir -p .claude/agents work/handoffs
 cp -n docs/templates/agents/*.md .claude/agents/
 ```
 
+Start a new Claude Code session after copying them. A session that is already open doesn't pick up new agent files. To check that they loaded, ask for an agent that doesn't exist, such as `claude --agent list-agents -p hello`. The error lists every agent Claude Code found.
+
 In another tool that has subagents, use the text below each file's header as the subagent's instructions. If the tool has none, do the parts one at a time, save a handoff after each and start a clean conversation for the independent check and the fresh reading. Record when that wasn't possible, as the [review workflow](AGENT_WORKFLOW.md#resolve-objections-before-release) asks.

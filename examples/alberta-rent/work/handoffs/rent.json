@@ -1,0 +1,59 @@
+{
+  "task": "Clean and describe Statistics Canada table 18-10-0005-01 for Alberta, 2010 to 2025, 2002=100, for Rent and All-items. Report the 2015 and 2025 rows and any symbol or note that affects comparing them.",
+  "status": "complete",
+  "summary": "Annual average Consumer Price Index for Alberta, not seasonally adjusted, 2002=100. From 2015 to 2025, Rent went from 134.0 to 170.0 (up 36.0 points, 26.9%). All-items went from 133.7 to 172.2 (up 38.5 points, 28.8%). Each product has 16 rows, one for every year from 2010 to 2025, with no blank values. The status, symbol and terminated columns are empty in every row, and cleaning raised no Check lines. One publisher's note attached to Rent matters: a new approach for estimating the rent component began with the January 2019 CPI, inside the 2015 to 2025 span. The note does not say whether years before and after are comparable. The downloaded notes do not define what the Rent index measures; they only link to methodology papers, which were not opened.",
+  "findings": [
+    {
+      "claim": "The Alberta Rent index was 134.0 in 2015 (annual average, 2002=100).",
+      "source": "data/rent/data.csv",
+      "locator": "ref_date=2015, geo=Alberta, products_and_product_groups=Rent",
+      "quote": "2015,Alberta,2021A000248,Rent,2002=100,17,units,0,v41694660,23.81,134.0,,,,1"
+    },
+    {
+      "claim": "The Alberta Rent index was 170.0 in 2025 (annual average, 2002=100), 26.9% above 2015.",
+      "source": "data/rent/data.csv",
+      "locator": "ref_date=2025, geo=Alberta, products_and_product_groups=Rent; change = 170.0/134.0 - 1",
+      "quote": "2025,Alberta,2021A000248,Rent,2002=100,17,units,0,v41694660,23.81,170.0,,,,1"
+    },
+    {
+      "claim": "The Alberta All-items index was 133.7 in 2015 (annual average, 2002=100).",
+      "source": "data/all-items/data.csv",
+      "locator": "ref_date=2015, geo=Alberta, products_and_product_groups=All-items",
+      "quote": "2015,Alberta,2021A000248,All-items,2002=100,17,units,0,v41694625,23.2,133.7,,,,1"
+    },
+    {
+      "claim": "The Alberta All-items index was 172.2 in 2025 (annual average, 2002=100), 28.8% above 2015.",
+      "source": "data/all-items/data.csv",
+      "locator": "ref_date=2025, geo=Alberta, products_and_product_groups=All-items; change = 172.2/133.7 - 1",
+      "quote": "2025,Alberta,2021A000248,All-items,2002=100,17,units,0,v41694625,23.2,172.2,,,,1"
+    },
+    {
+      "claim": "Statistics Canada began a new approach for estimating the rent component with the January 2019 CPI, between the two comparison years.",
+      "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+      "locator": "18100005_MetaData.csv, note 32, attached to member Rent (81)",
+      "quote": "New approach for estimating the rent component (https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2019002-eng.htm) of the Consumer Price Index, beginning with the January 2019 CPI."
+    },
+    {
+      "claim": "Some sub-indexes were imputed in one or more months from April 2020 to November 2021 and January to February 2022. The note's list does not name rent.",
+      "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+      "locator": "18100005_MetaData.csv, note 35, attached to the whole table",
+      "quote": "From April 2020 to November 2021, and from January 2022 to February 2022, certain sub-indexes and components thereof were imputed using special approaches in either one, or more months."
+    },
+    {
+      "claim": "The publisher says the CPI is not a cost-of-living index; it is based on a fixed basket.",
+      "source": "evidence/raw/2026-12-22-9b52900a2fc2/18100005-eng.zip",
+      "locator": "18100005_MetaData.csv, note 2, attached to the whole table",
+      "quote": "The Consumer Price Index (CPI) is not a cost-of-living index."
+    }
+  ],
+  "files": [
+    "data/rent/data.csv",
+    "data/rent/cleaning.json",
+    "data/all-items/data.csv",
+    "data/all-items/cleaning.json"
+  ],
+  "open_questions": [
+    "Does the January 2019 change in estimating rent break the series between 2015 and 2025? Note 32 does not say. The linked paper 62f0014m2019002 may answer it; it was not downloaded or opened.",
+    "What exactly does the Rent index measure? The downloaded notes give no definition. notes/plan.md says it measures price change for a fixed quality of dwelling; nothing in this download confirms that, so it needs a source."
+  ]
+}
