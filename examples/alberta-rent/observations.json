@@ -201,5 +201,179 @@
       "source": "data/population/data.csv, ref_date=2025",
       "value": 5024631
     }
+  },
+  {
+    "key": "rent-2015-2021",
+    "a": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2015,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2015",
+      "value": 134.0
+    },
+    "b": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2021,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2021",
+      "value": 134.8
+    }
+  },
+  {
+    "key": "rent-2015-2024",
+    "a": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2015,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2015",
+      "value": 134.0
+    },
+    "b": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2024,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2024",
+      "value": 163.8
+    }
+  },
+  {
+    "key": "rent-2021-2022",
+    "a": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2021,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2021",
+      "value": 134.8
+    },
+    "b": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2022,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2022",
+      "value": 137.6
+    }
+  },
+  {
+    "key": "rent-2022-2023",
+    "a": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2022,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2022",
+      "value": 137.6
+    },
+    "b": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2023,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2023",
+      "value": 145.6
+    }
+  },
+  {
+    "key": "rent-2023-2024",
+    "a": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2023,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2023",
+      "value": 145.6
+    },
+    "b": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2024,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2024",
+      "value": 163.8
+    }
+  },
+  {
+    "key": "rent-2024-2025",
+    "a": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2024,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2024",
+      "value": 163.8
+    },
+    "b": {
+      "metric": "Rent component of the Consumer Price Index",
+      "unit": "index, 2002=100",
+      "period_basis": "annual average",
+      "coverage": "rented dwellings",
+      "geography": "Alberta",
+      "denominator": "none",
+      "prices": "none",
+      "year": 2025,
+      "status": "observed",
+      "source": "data/rent/data.csv, ref_date=2025",
+      "value": 170.0
+    }
   }
 ]

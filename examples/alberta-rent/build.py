@@ -105,7 +105,10 @@ if __name__ == '__main__':
              for name, start, end in [('rent', 2015, 2025), ('population', 2015, 2025),
                                       ('all-items', 2015, 2025), ('rent', 2015, 2023),
                                       ('population', 2015, 2023), ('rent', 2019, 2025),
-                                      ('population', 2019, 2025)]]
+                                      ('population', 2019, 2025), ('rent', 2015, 2021),
+                                      ('rent', 2015, 2024), ('rent', 2021, 2022),
+                                      ('rent', 2022, 2023), ('rent', 2023, 2024),
+                                      ('rent', 2024, 2025)]]
     claims = [claim(**pair) for pair in pairs]
     for name, content in [('observations.json', pairs), ('claims.json', claims)]:
         (HERE / name).write_text(json.dumps(content, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
