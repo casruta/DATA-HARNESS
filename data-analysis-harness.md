@@ -8,6 +8,8 @@ Before starting an article, follow [question confirmation](RESEARCH_DESIGN.md#co
 
 The person who asked the research question is the default audience. Test the question or hypothesis before choosing a publication style. Give them the best-supported answer, the strongest evidence for and against, what remains unresolved, and what would change the answer. If evidence is insufficient, say so rather than forcing a verdict.
 
+[Signal whether the question needs a short answer or a full report](RESEARCH_DESIGN.md#signal-a-short-answer-or-a-full-report) before starting research. Give the reason in one sentence and continue without waiting for approval.
+
 On request, present the same reviewed findings in [Academic Paper or News Analysis format](NARRATIVE_STYLE.md#choose-the-output). An explicit publication request can select its format in advance, but it cannot change the evidence or the strength of the conclusion. A request to investigate does not authorize publication.
 
 ## Publication checks

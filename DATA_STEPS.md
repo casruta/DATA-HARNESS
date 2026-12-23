@@ -68,7 +68,7 @@ python docs/tools/dataset.py explain data/population --value value --period ref_
 
 The first command says what each column holds, which periods it covers, what the symbols mean and what to check. For Statistics Canada tables it adds the publisher's title and notes. The second also compares the first and last period for each group and gives the lowest and highest values. It stops if a comparison would mix units or count more than one row for a period.
 
-Give the person a short answer in plain words, built from that output:
+Give the person a short answer in plain words, built from that output. If their question needs more than the output can settle, [signal a full report](RESEARCH_DESIGN.md#signal-a-short-answer-or-a-full-report) and say why.
 
 1. Say what the data measures, for whom, where and when, with its unit.
 2. Answer their question with the figures that matter.
