@@ -6,7 +6,7 @@ Choose this format when a reader wants to understand a finding through events, c
 
 ## Choose the output
 
-The person who commissioned the research is the default audience. Start with their question or hypothesis, not a publication brief. Return a **research answer** unless a manuscript format was requested. State what the evidence supports, what counts against it, the best alternative explanation, and what would change the judgment. Say when the evidence is inconclusive. Do not publish an exploratory answer.
+The person who commissioned the research is the default audience. Start with their question or hypothesis, not a publication brief. [Signal whether the question needs a short answer or a full report](RESEARCH_DESIGN.md#signal-a-short-answer-or-a-full-report). Return a **research answer** unless a manuscript format was requested. State what the evidence supports, what counts against it, the best alternative explanation, and what would change the judgment. Say when the evidence is inconclusive. Do not publish an exploratory answer.
 
 After establishing the findings, use either of these formats on request:
 

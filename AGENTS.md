@@ -10,4 +10,6 @@ Before publishing documentation changes, review the complete diff, check Markdow
 
 Before starting an article, follow [question confirmation](RESEARCH_DESIGN.md#confirm-the-article-question). Wait for explicit confirmation of the question alone. Apply the user's answers directly without summarizing them or asking for approval of a brief.
 
+Before starting research, [signal whether the question needs a short answer or a full report](RESEARCH_DESIGN.md#signal-a-short-answer-or-a-full-report). Give the reason in one sentence and continue without waiting for approval.
+
 For research tasks, start with [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) and follow [TOOL_SELECTION.md](TOOL_SELECTION.md) before choosing tools. Consult relevant entries in [tools/registry.yml](tools/registry.yml), document selection and acceptance criteria, and use [benchmarks/README.md](benchmarks/README.md) before promoting a candidate to a default.

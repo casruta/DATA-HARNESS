@@ -94,6 +94,7 @@ Check the English outline with `python -B docs/tools/check_structure.py README.m
 | Stage | What the harness asks you to do |
 | --- | --- |
 | Article question | [Confirm the question](RESEARCH_DESIGN.md#confirm-the-article-question) before work begins. Invite the user to suggest a focus, purpose and claim to test. Use their answers directly. |
+| Answer or report | [Signal whether the question needs a short answer or a full report](RESEARCH_DESIGN.md#signal-a-short-answer-or-a-full-report), with a one-sentence reason. Continue without waiting for approval. |
 | Research design | [Plan the investigation](RESEARCH_DESIGN.md) before choosing tools or inspecting results. Define the question, scope, competing explanations and evidence that would change the answer. |
 | Data, if asked | [Find, download, clean or explain](DATA_STEPS.md) a dataset. Keep the original file and a log of every change. |
 | Large tasks | [Give long reading and separate datasets to subagents](SUBAGENTS.md). Do small tasks directly. |
@@ -139,6 +140,7 @@ Draft research articles [one section at a time](WRITING_GUIDE.md#draft-by-sectio
 Follow [the data analysis harness](docs/data-analysis-harness.md) for evidence,
 presentation, writing and review.
 Before starting an article, follow [question confirmation](docs/RESEARCH_DESIGN.md#confirm-the-article-question). Wait for explicit confirmation of the question alone. Apply the user's answers directly without summarizing them or asking for approval of a brief.
+Before starting research, [signal whether the question needs a short answer or a full report](docs/RESEARCH_DESIGN.md#signal-a-short-answer-or-a-full-report). Give the reason in one sentence and continue without waiting for approval.
 Start research with [research design](docs/RESEARCH_DESIGN.md).
 Use the [writing guide](docs/WRITING_GUIDE.md) with this project’s question, motivation and audience.
 [Find the point](docs/WRITING_GUIDE.md#find-the-point) before drafting an article and start from the author's rough draft when there is one.

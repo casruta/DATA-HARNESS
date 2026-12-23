@@ -16,6 +16,23 @@ Use the original answers throughout the work. Let the angle guide the choice of 
 
 Record the exact question and confirmation date in the research notes. Resume an unchanged question without asking again. Apply later guidance directly unless it materially changes the question or scope. In that case pause and confirm only the revised question.
 
+## Signal a short answer or a full report
+
+Before starting research, tell the person whether their question calls for a short answer or a full report, and why. One sentence is enough. Judge by what the question needs, without setting a word count.
+
+| Signal | When it fits | Example |
+| --- | --- | --- |
+| **Short answer** | One measure or comparison from a source that covers it, with limits you can explain in a sentence or two | “This needs a short answer. One Statistics Canada table covers Alberta’s population in both years.” |
+| **Full report** | A question about causes, a disputed claim, sources that must be reconciled, or a conclusion that depends on the method | “This needs a full report. Rent, income and population could each explain the change, so I have to test them against each other.” |
+
+Send the signal and continue without waiting for approval. If you can answer immediately, open the answer with it. If the person has already chosen a format, use it. Mention a mismatch once if their format would leave out something that changes the answer.
+
+A full report signal describes what the question needs. By itself, it doesn't authorize writing or publishing a report. Unless the person has already asked for one, give the direct answer first, say what it leaves unsettled and offer the [full report](templates/research-report.md). A short answer still needs its source, unit, period and any limit that changes its meaning.
+
+For a new article, [confirm the question](#confirm-the-article-question) first, then signal in your next message. The article is still what you deliver. The signal tells the person how much evidence the article needs behind it, so don't replace it with a short answer or a report. When rewriting an article, signal only if the rewrite needs new research. An edit to the wording doesn't need one.
+
+If the evidence changes your judgment, say so once and give the reason. For example, a definition that changed partway through the period can turn a short answer into a full report.
+
 ## Plan the investigation
 
 Start each investigation with a dated plan in the project's research notes. Write it before inspecting outcomes or choosing a headline. A short comparison can use a few sentences. Use the same plan for a [full report](templates/research-report.md) and any [narrative article](NARRATIVE_STYLE.md) drawn from it.
