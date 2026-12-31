@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 import dataset
 from check_sources import check as check_register
-from dataset import DataError, clean, download, explain, parse_number, read_json, register
+from dataset import DataError, clean, download, explain, load, parse_number, read_json, register
 
 DATA = '''"REF_DATE","GEO","UOM","SCALAR_FACTOR","COORDINATE","VALUE","STATUS"
 "2021","Alberta","Persons","units","1.10","4,000",""
@@ -260,6 +260,20 @@ class CleanTests(DatasetTests):
         log = clean(path, self.root / 'clean', sheet='Sheet')
         self.assertEqual((self.root / 'clean/data.csv').read_text(), 'year,rate\n2021,12.5\n')
         self.assertEqual(log['columns'][1]['unit_mark'], '%')
+
+    def test_workbook_percent_signs(self):
+        from openpyxl import Workbook
+        # A plain % multiplies by 100. A quoted or escaped one is only printed, and _% is only a space.
+        cases = [('0.0%', 0.125, '12.5%'), ('0.0%;[Red]-0.0%', -0.125, '-12.5%'), ('0.0"%"', 12.5, '12.5%'),
+                 (r'0.0\%', 12.5, '12.5%'), ('0.0_%', 12.5, '12.5'), ('0.0%_)', 0.125, '12.5%'),
+                 ('"100% basis" 0.0', 12.5, '12.5')]
+        book = Workbook()
+        for row, (style, value, _) in enumerate(cases, 1):
+            book.active.cell(row, 1, value).number_format = style
+        path = self.root / 'book.xlsx'
+        book.save(path)
+        rows, _ = load(path)
+        self.assertEqual([cells for _, cells in rows], [[text] for _, _, text in cases])
 
     def test_original_is_protected(self):
         source = self.root / 'data.csv'

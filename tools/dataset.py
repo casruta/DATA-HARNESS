@@ -314,14 +314,26 @@ def load(path, *, member=None, sheet=None, delimiter=None):
         raise DataError(f'{path.name}, line {reader.line_num}: {error}') from error
 
 
+# The parts of an Excel number format that print or space text without changing the number.
+FORMAT_TEXT = re.compile(r'"([^"]*)"|\\(.)|[_*].|\[[^]]*\]')
+
+
+def number_text(value, style):
+    """Write a workbook number with the percent sign that its reader sees."""
+    if '%' in FORMAT_TEXT.sub('', style):  # Excel stores a cell that reads 12.5% as 0.125.
+        scaled = f'{Decimal(str(value)) * 100:f}'
+        return (scaled.rstrip('0').rstrip('.') if '.' in scaled else scaled) + '%'
+    # A quoted or escaped sign is only printed, so the stored number is already 12.5.
+    printed = any((quoted or escaped).strip() == '%' for quoted, escaped in FORMAT_TEXT.findall(style))
+    return str(value) + ('%' if printed else '')
+
+
 def cell_text(cell):
     value = cell.value
     if value is None:
         return ''
-    # Excel stores a cell that reads 12.5% as 0.125. Return what the reader of the workbook sees.
-    if isinstance(value, (int, float)) and not isinstance(value, bool) and '%' in (cell.number_format or ''):
-        scaled = f'{Decimal(str(value)) * 100:f}'
-        return (scaled.rstrip('0').rstrip('.') if '.' in scaled else scaled) + '%'
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return number_text(value, cell.number_format or '')
     if isinstance(value, datetime):
         return (value.date() if value.time() == datetime.min.time() else value).isoformat()
     return str(value)
